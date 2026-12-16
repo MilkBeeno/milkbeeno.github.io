@@ -133,14 +133,67 @@
         }
       })
     }
-    function weather(name,latitude,longitude){
-      cities.hidden=true
-      $('.more')?.remove()
-      input.value=''
+    function weatherIcon(code,daylight=true){
+      if(!daylight&&code<2)return '<path fill="#cbdcff" stroke="none" d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/>'
+      const sunny='<circle cx="12" cy="12" r="5" fill="#ffcd77" stroke="#ffcd77"/><path stroke="#ffcd77" d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>'
+      const cloud='<path fill="#8faad4" stroke="#c4dafa" d="M6 16a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7Z"/>'
+      const extra=code>=95?'M13 14l-3 5h4l-3 4':code>48?'M7 19l-1 2m6-2-1 2m6-2-1 2':code>3?'M5 20h14':''
+      return code<2?sunny:(code===2&&daylight?'<circle cx="16" cy="6" r="5" fill="#ffcd77" stroke="none"/>':'')+cloud+(extra?'<path d="'+extra+'"/>':'')
+    }
+    function drawHours(hourly,time){
+      const panel=$('#hourly'),chart=$('.hour-chart')
+      panel.hidden=true
+      const hours=hourly?.time?.slice(0,24)
+      const temps=hourly?.temperature_2m?.slice(0,24)
+      const now=hours?.indexOf(time.slice(0,13)+':00')
+      if(hours?.length!==24||temps?.length!==24||!temps.every(Number.isFinite)||now<0)return
+      const low=Math.min(...temps),high=Math.max(...temps)
+      const points=temps.map((t,i)=>({
+        x:i*36+18,y:72-(t-(high+low)/2)*52/Math.max(4,high-low)
+      }))
+      let line='M18 '+points[0].y
+      for(let i=1;i<24;i++){
+        const {x,y}=points[i]
+        line+=' C'+(x-18)+' '+points[i-1].y+' '+(x-18)+' '+y+' '+x+' '+y
+      }
+      const split=points[now].x/864
+      chart.innerHTML=`<svg class="curve" viewBox="0 0 864 120" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="trend"><stop offset="${split}" stop-color="#929aa7"/><stop offset="${split}" stop-color="#79e5ef"/></linearGradient>
+          <linearGradient id="fade" x2="0" y2="1"><stop stop-color="white"/><stop offset="1" stop-color="black"/></linearGradient>
+          <mask id="under"><rect width="864" height="120" fill="url(#fade)" stroke="none"/></mask>
+        </defs>
+        <path d="${line} V120 H18 Z" fill="url(#trend)" mask="url(#under)" opacity=".34" stroke="none"/>
+        <path d="${line}" stroke="url(#trend)" stroke-width="2.5"/>
+      </svg>`
+      points.forEach(({y},i)=>{
+        const code=hourly.weather_code?.[i],hour=hours[i].slice(11,13)
+        const cell=document.createElement('div')
+        cell.className='hour'+(i<now?' past':i===now?' now':'')
+        cell.style.setProperty('--y',y+'px')
+        cell.title=hour+':00 · '+temps[i]+'°C'+(Number.isInteger(code)?' · '+sky(code):'')
+        cell.setAttribute('aria-label',cell.title)
+        cell.innerHTML='<b>'+Math.round(temps[i])+'°</b><i></i><svg viewBox="0 0 24 24">'+
+          (Number.isInteger(code)?weatherIcon(code,hourly.is_day?.[i]!==0):'')+'</svg><span>'+
+          (i===now?'现在':hour+'时')+'</span>'
+        chart.append(cell)
+      })
+      panel.hidden=false
+      const viewport=chart.parentElement
+      viewport.scrollLeft=chart.clientWidth*split-viewport.clientWidth*.4
+    }
+    let refresh
+    function weather(name,latitude,longitude,automatic=false){
+      if(!automatic){
+        cities.hidden=true
+        $('.more')?.remove()
+        input.value=''
+      }
       const params=new URLSearchParams({latitude,longitude,timezone:'auto',forecast_days:5,
         current:'temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m',
+        hourly:'temperature_2m,weather_code,is_day',
         daily:'weather_code,temperature_2m_min,temperature_2m_max'})
-      fetchJSON('https://api.open-meteo.com/v1/forecast?'+params,({current:c,daily:d})=>{
+      fetchJSON('https://api.open-meteo.com/v1/forecast?'+params,({current:c,daily:d,hourly,utc_offset_seconds=0})=>{
         forecast.replaceChildren()
         try{localStorage.setItem('milkbeeno.city',JSON.stringify([name,latitude,longitude]))}catch{}
         $('#city').textContent=name.split(' · ')[0]
@@ -151,15 +204,24 @@
         $('.reading small').textContent='当地时间 '+c.time.slice(11)+' · °C'
         $('.stats span').append('湿度 '+c.relative_humidity_2m+'%')
         $('.stats span:last-child').append('风速 '+c.wind_speed_10m+' km/h')
+        drawHours(hourly,c.time)
+        clearTimeout(refresh)
+        // Align the next update with the selected city's hour, including fractional time zones.
+        const localTime=Date.now()+utc_offset_seconds*1000
+        function update(){
+          if(document.hidden||input.matches(':focus')||!cities.hidden||message.textContent==='查询中…'){
+            refresh=setTimeout(update,30000)
+            return
+          }
+          weather(name,latitude,longitude,true)
+        }
+        refresh=setTimeout(update,3600000-localTime%3600000+1000)
         $('#outlook').replaceChildren()
         d.time.forEach((date,i)=>{
           const day=document.createElement('div')
           day.className='day'
           const code=d.weather_code[i]
-          const sunny='<circle cx="12" cy="12" r="5" fill="#ffcd77" stroke="#ffcd77"/><path stroke="#ffcd77" d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>'
-          const cloud='<path fill="#8faad4" stroke="#c4dafa" d="M6 16a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7Z"/>'
-          const extra=code>=95?'M13 14l-3 5h4l-3 4':code>48?'M7 19l-1 2m6-2-1 2m6-2-1 2':code>3?'M5 20h14':''
-          const icon=code<2?sunny:(code===2?'<circle cx="16" cy="6" r="5" fill="#ffcd77" stroke="none"/>':'')+cloud+(extra?'<path d="'+extra+'"/>':'')
+          const icon=weatherIcon(code)
           day.innerHTML='<b></b><span><svg viewBox="0 0 24 24">'+icon+'</svg></span><div></div>'
           day.querySelector('b').textContent=i?date.slice(5).replace('-','/'):'今天'
           day.querySelector('span').append(sky(code))
