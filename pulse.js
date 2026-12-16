@@ -5,20 +5,21 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const mobile = matchMedia('(max-width:740px)')
 const {sin,cos,PI,exp} = Math
 const tau=2*PI
-let running=!reduced.matches, visible=true, frame, last=0, t=0
+let running=!reduced.matches, frame, last=0, t=0
 let tilt=0, yaw=0, targetTilt=0, targetYaw=0
-let cx,cy,r,points=[]
+let cx,cy,r,rows,points=[]
 const glyphs=Array.from('01{}[]<>/+=*#%&;:λπΣΔ∫∂∞φ√θαβΩ≠≈±×∇0123456789')
 const fract=x=>x-Math.floor(x)
 function resize(){
   const w=canvas.clientWidth,h=canvas.clientHeight
-  const ratio=Math.min(devicePixelRatio,2)
+  const ratio=Math.min(devicePixelRatio,1.6)
   canvas.width=w*ratio;canvas.height=h*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
-  cx=w*(mobile.matches?.5:.746)
-  cy=mobile.matches?(h+126)/2:h*.48
-  r=mobile.matches?Math.min(w*.36,(h-131)*.387):Math.min(w*.174,h*.391)
-  const rows=Math.round(Math.min(48,r*.193+10))
+  // The sphere is anchored to the viewport, independent of document height.
+  cx=w*(mobile.matches?.5:.73)
+  cy=mobile.matches?Math.min(h*.63,Math.max(378,w*.80)):Math.min(h*.45,Math.max(340,h*.39))
+  r=mobile.matches?Math.min(w*.48,h*.30):Math.min(w*.259,h*.377)
+  rows=Math.round(Math.min(65,r*.152+12))
   points=[]
   for(let j=1;j<rows;j++){
     const lat=PI*(j/rows-.5), ring=cos(lat)
@@ -36,6 +37,16 @@ function draw(){
   ctx.clearRect(0,0,w,h)
   if(!r)return
   ctx.save()
+  // A sparse field of drifting points extends across the full background.
+  ctx.fillStyle='#9ccffc'
+  for(let i=1;i<=Math.min(560,w*h/4300);i++){
+    const x=w*fract(i*.754877666)+6*sin(t*.16+i)
+    const y=h*fract(i*.56984029)+4*cos(t*.19+i)
+    const d=.6+fract(i*.4142)*1.1
+    ctx.globalAlpha=.23+.15*sin(t*.62+i*11)
+    ctx.fillRect(x,y,d,d)
+  }
+  ctx.globalAlpha=1
   ctx.translate(cx,cy)
   const halo=ctx.createRadialGradient(0,0,.1*r,0,0,1.20*r)
   for(const [at,color] of [[0,'#06101f'],[.74,'#071c36'],[.83,'#0b376485'],[.92,'#0a28512a'],[1,'#134ca000']])halo.addColorStop(at,color)
@@ -67,7 +78,7 @@ function draw(){
   ctx.fill()
   const incline=.34+tilt+.07*sin(.58*t)
   const ca=cos(incline),sa=sin(incline),rot=t*.21+yaw
-  const size=Math.max(7.5,PI*r/(r*.193+10)*.82)
+  const size=Math.max(7.5,PI*r/rows*.81)
   ctx.textAlign='center';ctx.textBaseline='middle'
   ctx.font=size+'px Menlo,monospace'
   for(const dot of points){
@@ -105,21 +116,23 @@ function tick(now){
 }
 function sync(){
   cancelAnimationFrame(frame)
-  if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
+  if(running&&!document.hidden)frame=requestAnimationFrame(tick)
   motion.textContent=running?'Ⅱ':'▶'
   motion.setAttribute('aria-label',running?'暂停字符球动画':'播放字符球动画')
 }
-const hero=canvas.parentElement
-hero.onpointermove=e=>{
+const page=document.documentElement
+page.onpointermove=e=>{
   const box=canvas.getBoundingClientRect()
   targetYaw=.32*Math.tanh((e.clientX-box.left-cx)/r)
   targetTilt=.24*Math.tanh((e.clientY-box.top-cy)/r)
 }
-hero.onpointerleave=()=>{targetYaw=0;targetTilt=0}
+page.onpointerleave=()=>{targetYaw=0;targetTilt=0}
 motion.hidden=false
 motion.onclick=()=>{running=!running;sync()}
 reduced.onchange=()=>{running=!reduced.matches;sync()}
 new ResizeObserver(resize).observe(canvas)
-new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
+function onScroll(){document.body.classList.toggle('scrolled',window.scrollY>90)}
+window.addEventListener('scroll',onScroll,{passive:true})
+onScroll()
 document.addEventListener('visibilitychange',sync)
 sync()
