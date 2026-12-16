@@ -111,12 +111,18 @@ let meteors=[], nextMeteor=2+Math.random()*2
 function drawMeteor(){
   if(!running)return
   if(time>=nextMeteor){
-    const near=Math.random(), x=.48+.47*Math.random()
-    const slope=.36+.47*Math.random()
-    meteors=[{start:time,near,x,y:.03+.36*Math.random(),slope}]
-    if(Math.random()<.35){
-      meteors.push({start:time+.25+.35*Math.random(),near:1-near,
-        x:x>.71?x-.23:x+.23,y:.03+.36*Math.random(),slope:slope*.92})
+    const roll=Math.random()
+    const count=roll<.5?2:roll<.85?3:4
+    const slope=.38+.4*Math.random()
+    const offset=Math.floor(Math.random()*count)
+    let start=time
+    meteors=[]
+    for(let i=0;i<count;i++){
+      const lane=(offset+i)%count
+      const x=.36+.62*(lane+.15+.7*Math.random())/count
+      const near=(lane+Math.random())/count
+      meteors.push({start,near,x,y:.02+.36*Math.random(),slope:slope+.14*(Math.random()-.5)})
+      start+=.19+.29*Math.random()
     }
     nextMeteor=time+5+Math.random()*7
   }
