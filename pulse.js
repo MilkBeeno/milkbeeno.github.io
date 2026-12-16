@@ -77,6 +77,71 @@ function makeCloud(layer){
   g.putImageData(pixels,0,0)
   return c
 }
+// Cache shaded spheres and rings once. Only their positions change per frame.
+function planetTexture(kind,base,sky){
+  const r=kind===0?176:84
+  const image=surface(r*5,r*5),g=image.getContext('2d')
+  g.translate(r*2.5,r*2.5)
+  g.rotate(kind===0?-.32:.21)
+  const halo=g.createRadialGradient(0,0,r*.9,0,0,r*1.48)
+  halo.addColorStop(0,sky+'55');halo.addColorStop(.36,sky+'18');halo.addColorStop(1,sky+'00')
+  g.fillStyle=halo;g.fillRect(-2*r,-2*r,4*r,4*r)
+  function rings(front){
+    if(kind!==0)return
+    const light=g.createLinearGradient(-2*r,0,2*r,0)
+    light.addColorStop(0,'#83caff');light.addColorStop(.36,'#eafaff')
+    light.addColorStop(.69,'#617ac2');light.addColorStop(1,'#b4d8ff')
+    g.strokeStyle=light
+    g.save()
+    g.scale(1,.225)
+    for(let i=0;i<176;i++){
+      const orbit=1.28+i*.005
+      if(i>105&&i<114||i>155&&i<161)continue
+      g.globalAlpha=(.44+.17*sin(i*4)+.12*sin(i*.61))*(i<50?i/55:i<106?1:.62)
+      g.lineWidth=1.35
+      g.beginPath();g.arc(0,0,r*orbit,front?0:PI,front?PI:tau);g.stroke()
+    }
+    g.restore()
+  }
+  rings(false)
+  const disk=surface(2*r,2*r),d=disk.getContext('2d')
+  const pixels=d.createImageData(2*r,2*r)
+  for(let j=0;j<2*r;j++)for(let i=0;i<2*r;i++){
+    const x=(i+.5)/r-1,y=(j+.5)/r-1,z2=1-x*x-y*y
+    if(z2<=0)continue
+    const z=sqrt(z2),sun=-.72*x-.65*y+.19*z
+    const clouds=mist(x*4+kind*8,y*5+z)
+    const lat=y-.16*z+.033*clouds
+    const texture=kind===0?1+.16*sin(lat*26)+.07*sin(lat*91)+.12*noise(x*3,lat*182)+.14*clouds:
+      1+.57*clouds+.23*mist(19*x,19*y)
+    const shade=.042+Math.max(0,sun)**.68*texture
+    const edge=(1-z)**3*(.14+Math.max(0,sun))
+    const k=(j*2*r+i)*4
+    for(let c=0;c<3;c++)pixels.data[k+c]=[3,8,21][c]+base[c]*shade+edge*[155,205,255][c]
+    pixels.data[k+3]=255
+  }
+  d.putImageData(pixels,0,0)
+  g.drawImage(disk,-r,-r)
+  rings(true)
+  return image
+}
+const planets=[
+  planetTexture(0,[129,190,243],'#58baff'),
+  planetTexture(1,[245,148,107],'#ff9265'),
+  planetTexture(2,[147,161,236],'#858fff')
+]
+function drawPlanets(){
+  const small=w<=740
+  const radius=small?Math.min(w*.137,68):Math.min(w*.064,h*.118,118)
+  const layout=small?[[.63,Math.min(310,h*.45),1],[.16,Math.min(225,h*.32),.34],[.25,Math.min(400,h*.62),.19]]:
+    [[.765,Math.min(306,h*.30),1],[.53,Math.min(124,h*.136),.32],[.132,Math.min(465,h*.51),.205]]
+  layout.forEach(([u,y,f],i)=>{
+    const r=radius*f,phase=time*(.09+i*.031)+i*2
+    const px=w*u+r*(.14*sin(phase)+.31*mouse.dx)
+    const py=y+r*(.11*cos(phase*1.4)+.25*mouse.dy)
+    ctx.drawImage(planets[i],px-2.5*r,py-2.5*r,5*r,5*r)
+  })
+}
 function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight
   if(!w||!h)return
@@ -200,6 +265,7 @@ function draw(){
     ctx.drawImage(atlas,n*48,color*48,48,48,x-size*.5,y-size*.5,size,size)
   }
   ctx.globalAlpha=1
+  drawPlanets()
   drawMeteor()
 }
 function tick(now){
