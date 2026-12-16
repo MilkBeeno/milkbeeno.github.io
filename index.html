@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MilkBeeno · 山湖手记</title>
+<meta name="description" content="MilkBeeno 的个人主页。用插画和文字，记下一座湖从清晨到入夜的光。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf6ed;color:#293f36;font:16px Georgia,"Songti SC",serif}header,main,footer{width:min(90%,1160px);margin:auto}header,footer,nav,.row{display:flex;align-items:center;justify-content:space-between}header{height:94px}a{color:inherit;text-decoration:none}a:hover,button:hover{color:#ad4827}nav{gap:32px;font-size:15px}.brand{display:flex;align-items:center;gap:11px;font-size:25px;font-weight:bold;letter-spacing:-1px}.hero{background:url(home.svg) center/cover;border-radius:20px;aspect-ratio:120/52;display:flex;align-items:center;padding:0 0 5% 7%;position:relative;overflow:hidden}.intro{position:relative}h1{font-size:clamp(44px,6.5vw,86px);font-weight:400;letter-spacing:-.054em;margin:10px 0 16px;line-height:1.1}.hello{font-size:21px;letter-spacing:3px}.intro p{margin:0 0 28px;letter-spacing:1px;line-height:1.8}.cta{display:inline-block;background:#29483d;color:white;padding:13px 25px;border-radius:40px;font-size:15px}.cta:hover{background:#934627;color:white}.row{margin:52px 0 23px}h2{font-size:29px;letter-spacing:2px;margin:0}.row span,small,footer{color:#806951;font:13px Georgia,serif;letter-spacing:1.5px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}button{cursor:pointer;background:none;border:0;text-align:left;color:inherit;font:inherit;padding:0}img{width:100%;display:block;object-fit:cover;aspect-ratio:1.7;border-radius:13px;margin-bottom:19px}button:hover img{filter:brightness(1.05)}strong{display:block;font-size:22px;margin-top:9px}strong span{float:right;font-weight:400}footer{border-top:1px solid #ded6c4;margin-top:60px;padding:28px 0 40px}dialog{padding:0;border:none;background:#faf6ed;color:inherit;border-radius:16px;width:min(92%,610px)}dialog::backdrop{background:#17271fc4}dialog img{border-radius:0;aspect-ratio:2.3;margin:0}article{padding:32px}article p{line-height:2;white-space:pre-line;font-size:18px}article button{border-bottom:1px solid}
+@media(max-width:850px){.hero{aspect-ratio:1.85}.intro p{max-width:16em}.cards{gap:16px}}
+@media(max-width:660px){header{height:75px}.brand{font-size:20px;gap:6px}nav{gap:15px;font-size:14px}.hero{aspect-ratio:auto;height:490px;align-items:start;padding:44px 7%;background-position:75% bottom;background-size:auto 64%;background-color:#fbf4e4;background-repeat:no-repeat}.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(#fbf4e4 36%,transparent 58%)}.hello{font-size:17px}h1{font-size:clamp(39px,12vw,60px)}.intro p{font-size:15px;margin-bottom:16px}.cta{padding:10px 18px}.cards{grid-template-columns:1fr;gap:32px}.row{margin:36px 0 18px}.row span{font-size:11px}h2{font-size:24px}article{padding:23px}}
+</style>
+<header><a class="brand" href="./"><svg width="37" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="25" cy="13" r="10" fill="#db794a"/><path fill="#345646" d="M0 30L13 10L21 22L27 16L40 30ZM6 33H34L22 36Z"/></svg>MilkBeeno</a><nav><a href="#notes">手记</a><a href="https://github.com/MilkBeeno">GitHub ↗</a></nav></header>
+<main><section class="hero"><div class="intro"><div class="hello">你好，我是</div><h1>MilkBeeno</h1><p>用插画和文字，收藏日常里的微光。</p><a class="cta" href="#notes">翻阅手记　↓</a></div></section>
+<div class="row" id="notes"><h2>山湖手记</h2><span>FIELD NOTES　/　01–03</span></div>
+<div class="cards"></div></main>
+<footer>© MilkBeeno<a href="#">回到顶部 ↑</a></footer>
+<dialog aria-labelledby="title"><img alt=""><article><h2 id="title"></h2><p></p><button autofocus>合上手记 ×</button></article></dialog>
+<script>
+const notes=[
+['mist','06:10','雾还没醒','清早，山只露出一截青灰色的顶。湖边的人把船推下水，自己留在岸上，慢慢解一团打了结的绳子。\n\n等他抬头，雾已经开了一道缝。对岸的一棵松树，先于整座山抵达。'],
+['gold','17:42','一湖橘子汽水','夕阳落到山脊上，风忽然跑过湖面。细碎的光一颗颗冒上来，像小时候拧开玻璃瓶盖，汽水扑到手背上的那一瞬。\n\n我在长椅上多坐了一会儿，等最后一点橘色沉到瓶底。'],
+['blue','20:16','月亮的第二个家','天黑以后，湖面比天空更忙。鱼摆一下尾巴，水里的月亮就散成几十片。\n\n沿着小路走回去，隔几步便回一次头。每次回头，它都悄悄拼好了自己。']]
+const modal=document.querySelector('dialog')
+notes.forEach(([pic,time,title,body],i)=>{
+ const button=document.createElement('button')
+ button.innerHTML=`<img src="${pic}.svg" alt=""><small>0${i+1}　/　${time}</small><strong>${title}<span>↗</span></strong>`
+ button.onclick=()=>{modal.querySelector('img').src=pic+'.svg';modal.querySelector('h2').textContent=title;modal.querySelector('p').textContent=body;modal.showModal()}
+ document.querySelector('.cards').append(button)
+})
+modal.querySelector('button').onclick=()=>modal.close()
+modal.onclick=e=>{if(e.target===modal)modal.close()}
+</script></html>
