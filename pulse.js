@@ -79,7 +79,7 @@ function makeCloud(layer){
 }
 // Cache shaded spheres and rings once. Only their positions change per frame.
 function planetTexture(kind,base,sky){
-  const r=kind===0?176:84
+  const r=kind===0?225:kind===4||kind===7?148:84
   const image=surface(r*5,r*5),g=image.getContext('2d')
   g.translate(r*2.5,r*2.5)
   g.rotate(kind===0?-.32:.21)
@@ -112,7 +112,7 @@ function planetTexture(kind,base,sky){
     const z=sqrt(z2),sun=-.72*x-.65*y+.19*z
     const clouds=mist(x*4+kind*8,y*5+z)
     const lat=y-.16*z+.033*clouds
-    const texture=kind===0?1+.16*sin(lat*26)+.07*sin(lat*91)+.12*noise(x*3,lat*182)+.14*clouds:
+    const texture=kind===0||kind===4||kind===7?1+.16*sin(lat*26)+.07*sin(lat*91)+.12*noise(x*3,lat*182)+.14*clouds:
       1+.57*clouds+.23*mist(19*x,19*y)
     const shade=.042+Math.max(0,sun)**.68*texture
     const edge=(1-z)**3*(.14+Math.max(0,sun))
@@ -128,19 +128,69 @@ function planetTexture(kind,base,sky){
 const planets=[
   planetTexture(0,[129,190,243],'#58baff'),
   planetTexture(1,[245,148,107],'#ff9265'),
-  planetTexture(2,[147,161,236],'#858fff')
+  planetTexture(2,[147,161,236],'#858fff'),
+  planetTexture(3,[90,211,197],'#59e6e1'),
+  planetTexture(4,[239,193,134],'#f2af6d'),
+  planetTexture(5,[188,137,226],'#bb8bf5'),
+  planetTexture(6,[175,200,219],'#acc8ff'),
+  planetTexture(7,[77,128,230],'#5979ff'),
+  planetTexture(8,[113,190,208],'#a0d4ff'),
+  planetTexture(9,[234,170,145],'#ffad85')
 ]
-function drawPlanets(){
+// Off-axis coordinates, physical radius and starting distance in camera space.
+// Constant forward velocity gives close objects faster apparent motion.
+const courses=[
+  [0, .087,-.017,.036,.39],
+  [1,-.035,-.103,.019,.51],
+  [2,-.18, .057,.012,.43],
+  [3, .152,.055,.016,.88],
+  [4,-.135,-.106,.026,.357],
+  [5, .113,-.115,.013,.89],
+  [6,-.075,.021,.007,.84],
+  [7, .063,.099,.029,.53],
+  [8, .059,-.040,.019,.702],
+  [9,-.127,.106,.009,.075]
+]
+const wrap=n=>n-Math.floor(n)
+const fade=n=>Math.min(1,Math.max(0,n))
+function drawFlight(){
   const small=w<=740
-  const radius=small?Math.min(w*.137,68):Math.min(w*.064,h*.118,118)
-  const layout=small?[[.63,Math.min(310,h*.45),1],[.16,Math.min(225,h*.32),.34],[.25,Math.min(400,h*.62),.19]]:
-    [[.765,Math.min(306,h*.30),1],[.53,Math.min(124,h*.136),.32],[.132,Math.min(465,h*.51),.205]]
-  layout.forEach(([u,y,f],i)=>{
-    const r=radius*f,phase=time*(.09+i*.031)+i*2
-    const px=w*u+r*(.14*sin(phase)+.31*mouse.dx)
-    const py=y+r*(.11*cos(phase*1.4)+.25*mouse.dy)
-    ctx.drawImage(planets[i],px-2.5*r,py-2.5*r,5*r,5*r)
-  })
+  const horizon=small?Math.min(h*.45,334):Math.min(h*.38,360)
+  const center=w*(small?.5:.55)
+  const unit=Math.min(w*.81,h,1150)
+  const sway=.004*sin(time*.42)+mouse.dx*.014
+  const rise=.003*cos(time*.54)+mouse.dy*.012
+  // Fine stars move along rays from the same vanishing point as the planets.
+  ctx.save()
+  ctx.strokeStyle='#c5edff'
+  ctx.lineCap='round'
+  for(let i=0;i<360;i++){
+    const s=stars[i]
+    const z=1-wrap(s.phase/tau+time*.072)
+    if(z<.025)continue
+    const dx=(s.x-w*.5)*.53,dy=(s.y-h*.5)*.56
+    const x=center+dx/z,y=horizon+dy/z
+    if(x<0||x>w||y<0||y>h)continue
+    ctx.globalAlpha=fade((1-z)*5)*(.25+.65*(1-z))
+    ctx.lineWidth=.45+.85*(1-z)
+    const tail=.0025/(z*z)
+    ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-dx*tail,y-dy*tail);ctx.stroke()
+  }
+  const bodies=courses.map(([id,x,y,size,start])=>{
+    const z=1-wrap(1-start+time*.033)
+    return {id,x,y,size,z}
+  }).sort((a,b)=>b.z-a.z)
+  for(const {id,x,y,size,z} of bodies){
+    if(z<.025)continue
+    const r=unit*size/z
+    const px=center+w*(x+sway)/z
+    const py=horizon+unit*(y+rise)/z
+    const edge=id===0?2.23:1.5
+    if(px+r*edge<0||px-r*edge>w||py+r*edge<0||py-r*edge>h)continue
+    ctx.globalAlpha=fade((1-z)*8)*fade((z-.025)*20)*(.98-.37*z)
+    ctx.drawImage(planets[id],px-2.5*r,py-2.5*r,5*r,5*r)
+  }
+  ctx.restore()
 }
 function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight
@@ -265,7 +315,7 @@ function draw(){
     ctx.drawImage(atlas,n*48,color*48,48,48,x-size*.5,y-size*.5,size,size)
   }
   ctx.globalAlpha=1
-  drawPlanets()
+  drawFlight()
   drawMeteor()
 }
 function tick(now){
