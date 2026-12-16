@@ -107,6 +107,50 @@ function resize(){
   }
   draw()
 }
+// Only one meteor at a time. Schedule the next after the current trail fades.
+let meteor=null, nextMeteor=3+Math.random()*4
+function drawMeteor(){
+  if(!running||time<nextMeteor)return
+  if(!meteor){
+    const near=Math.random()
+    meteor={start:time,near,duration:1.85-1.14*near,
+      x:.48+.47*Math.random(),y:.03+.36*Math.random(),
+      slope:.36+.47*Math.random()}
+  }
+  const {start,near,duration,x,y,slope}=meteor
+  const progress=(time-start)/duration
+  if(progress>=1){
+    meteor=null
+    nextMeteor=time+9+Math.random()*13
+    return
+  }
+  const reach=Math.min(w*.43,h*.62)*(.58+.42*near)
+  const length=reach*Math.min(progress,.22+.15*near)
+  if(length<1)return
+  const radius=.95+near*1.6
+  ctx.save()
+  ctx.translate(x*w-reach*progress,y*h+reach*progress*slope)
+  ctx.rotate(-Math.atan(slope))
+  ctx.globalCompositeOperation='lighter'
+  ctx.globalAlpha=(.52+.48*near)*Math.min(1,progress*6,(1-progress)*3.2)
+  const tail=ctx.createLinearGradient(0,0,length,0)
+  tail.addColorStop(0,'#f6fcff')
+  tail.addColorStop(.22,'#a5eaffce')
+  tail.addColorStop(1,'#588aff00')
+  ctx.shadowColor='#5acfff'
+  ctx.shadowBlur=5+near*5
+  ctx.fillStyle=tail
+  ctx.beginPath()
+  ctx.moveTo(0,-radius*.55)
+  ctx.lineTo(length,0)
+  ctx.lineTo(0,radius*.55)
+  ctx.fill()
+  ctx.fillStyle='#f4ffff'
+  ctx.beginPath()
+  ctx.arc(0,0,radius,0,tau)
+  ctx.fill()
+  ctx.restore()
+}
 function draw(){
   if(!cloud)return
   ctx.clearRect(0,0,w,h)
@@ -149,6 +193,7 @@ function draw(){
     ctx.drawImage(atlas,n*48,color*48,48,48,x-size*.5,y-size*.5,size,size)
   }
   ctx.globalAlpha=1
+  drawMeteor()
 }
 function tick(now){
   if(now-last>=31){
