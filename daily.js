@@ -6,70 +6,128 @@
     b.onclick=action
     return b
   }
-  const forecast=$('#forecast'), cities=$('#cities'), input=$('#lookup input')
-  const examples=[['北京',39.90,116.41],['上海',31.22,121.46],['广州',23.13,113.26],['深圳',22.54,114.06],['新加坡',1.29,103.85]]
-  function choices(list){
-    cities.replaceChildren(...list.map(city=>button(city[0],()=>weather(...city))))
+  const page=document.body.dataset.page
+  $('time').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
+  if(page==='tools'){
+    function redirect(){
+      const hash=location.hash.slice(1)
+      if(['weather','calendar','memo'].includes(hash))location.replace(hash+'.html')
+    }
+    window.addEventListener('hashchange',redirect)
+    redirect()
+    return
   }
-  choices(examples)
-  let request
-  async function fetchJSON(url,done){
-    request?.abort()
-    const current=request=new AbortController()
-    const timer=setTimeout(()=>current.abort(),12000)
-    forecast.textContent='查询中…'
+  if(page==='weather'){
+    const forecast=$('#forecast'), cities=$('#cities'), input=$('#lookup input')
+    const examples=[['北京',39.90,116.41],['上海',31.22,121.46],['广州',23.13,113.26],['深圳',22.54,114.06],['新加坡',1.29,103.85]]
+    function choices(list){
+      cities.replaceChildren(...list.map(city=>button(city[0],()=>weather(...city))))
+    }
+    const message=$('#message')
+    function expand(){choices(examples);cities.hidden=false}
+    input.onfocus=expand
+    input.onclick=()=>{if(cities.hidden)expand()}
+    input.oninput=()=>cities.hidden=true
+    input.onkeydown=e=>{if(e.key==='Escape')cities.hidden=true}
+    document.addEventListener('click',e=>{if(!e.target.closest('.search'))cities.hidden=true})
+    let request
+    async function fetchJSON(url,done){
+      request?.abort()
+      const current=request=new AbortController()
+      const timer=setTimeout(()=>current.abort(),12000)
+      message.textContent='查询中…'
+      try{
+        const res=await fetch(url,{signal:current.signal})
+        if(!res.ok)throw Error()
+        const data=await res.json()
+        if(request===current){message.textContent='';done(data)}
+      }catch{
+        if(request===current)message.textContent='暂时无法获取数据，请检查网络后重试。'
+      }finally{clearTimeout(timer)}
+    }
+    $('#lookup').onsubmit=e=>{
+      e.preventDefault()
+      $('.more')?.remove()
+      const q=input.value.trim()
+      if(!q)return
+      fetchJSON('https://geocoding-api.open-meteo.com/v1/search?count=6&language=zh&name='+encodeURIComponent(q),data=>{
+        if(!data.results?.length){
+          message.textContent='未找到城市，请尝试其他名称或拼音。'
+          choices(examples)
+          return
+        }
+        const results=data.results.map(c=>[[...new Set([c.name,c.admin2,c.admin1,c.country].filter(Boolean))].join(' · '),c.latitude,c.longitude])
+        if(results.length===1||results[0][0].split(' · ')[0]===q){
+          weather(...results[0])
+          if(results.length>1){
+            choices(results)
+            const more=button('其他同名城市',()=>cities.hidden=false)
+            more.className='more'
+            $('.search').append(more)
+          }
+        }else{
+          choices(results)
+          cities.hidden=false
+          message.textContent='请选择城市'
+        }
+      })
+    }
+    function sky(code){
+      if(code===0)return '晴'
+      if(code<=3)return ['晴','晴间多云','多云','阴'][code]
+      if(code<=48)return '雾'
+      if(code<=55)return '毛毛雨'
+      if([56,57,66,67].includes(code))return '冻雨'
+      if(code<=65)return '雨'
+      if(code<=77)return '雪'
+      if(code<=82)return '阵雨'
+      if(code<=86)return '阵雪'
+      return '雷暴'
+    }
+    function weather(name,latitude,longitude){
+      cities.hidden=true
+      $('.more')?.remove()
+      input.value=''
+      const params=new URLSearchParams({latitude,longitude,timezone:'auto',forecast_days:5,
+        current:'temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m',
+        daily:'weather_code,temperature_2m_min,temperature_2m_max'})
+      fetchJSON('https://api.open-meteo.com/v1/forecast?'+params,({current:c,daily:d})=>{
+        forecast.replaceChildren()
+        try{localStorage.setItem('milkbeeno.city',JSON.stringify([name,latitude,longitude]))}catch{}
+        $('#city').textContent=name.split(' · ')[0]
+        $('#city').title=name
+        forecast.innerHTML='<div class="reading"><div class="temp"></div><div><b></b><small></small></div></div><div class="stats"><span><svg viewBox="0 0 24 24"><path d="M12 2Q5 11 5 15a7 7 0 1 0 14 0Q19 11 12 2Z"/></svg></span><span><svg viewBox="0 0 24 24"><path d="M3 8H12a3 3 0 1 0-3-3M2 12h17a3 3 0 1 0-3-3M5 16h9a3 3 0 1 1-3 3"/></svg></span></div>'
+        $('.temp').textContent=c.temperature_2m+'°'
+        $('.reading b').textContent=sky(c.weather_code)
+        $('.reading small').textContent='当地时间 '+c.time.slice(11)+' · °C'
+        $('.stats span').append('湿度 '+c.relative_humidity_2m+'%')
+        $('.stats span:last-child').append('风速 '+c.wind_speed_10m+' km/h')
+        $('#outlook').replaceChildren()
+        d.time.forEach((date,i)=>{
+          const day=document.createElement('div')
+          day.className='day'
+          const code=d.weather_code[i]
+          const sunny='<circle cx="12" cy="12" r="5" fill="#ffcd77" stroke="#ffcd77"/><path stroke="#ffcd77" d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/>'
+          const cloud='<path fill="#8faad4" stroke="#c4dafa" d="M6 16a4 4 0 0 1 0-8 6 6 0 0 1 12 1 3.5 3.5 0 0 1 0 7Z"/>'
+          const extra=code>=95?'M13 14l-3 5h4l-3 4':code>48?'M7 19l-1 2m6-2-1 2m6-2-1 2':code>3?'M5 20h14':''
+          const icon=code<2?sunny:(code===2?'<circle cx="16" cy="6" r="5" fill="#ffcd77" stroke="none"/>':'')+cloud+(extra?'<path d="'+extra+'"/>':'')
+          day.innerHTML='<b></b><span><svg viewBox="0 0 24 24">'+icon+'</svg></span><div></div>'
+          day.querySelector('b').textContent=i?date.slice(5).replace('-','/'):'今天'
+          day.querySelector('span').append(sky(code))
+          const min=document.createElement('i')
+          min.textContent=Math.round(d.temperature_2m_min[i])+'°'
+          day.querySelector('div').append(Math.round(d.temperature_2m_max[i])+'°',min)
+          $('#outlook').append(day)
+        })
+      })
+    }
+    let initial=examples[3]
     try{
-      const res=await fetch(url,{signal:current.signal})
-      if(!res.ok)throw Error()
-      const data=await res.json()
-      if(request===current)done(data)
-    }catch{
-      if(request===current)forecast.textContent='暂时无法获取数据，请检查网络后重试。'
-    }finally{clearTimeout(timer)}
-  }
-  $('#lookup').onsubmit=e=>{
-    e.preventDefault()
-    const q=input.value.trim()
-    if(!q)return
-    fetchJSON('https://geocoding-api.open-meteo.com/v1/search?count=6&language=zh&name='+encodeURIComponent(q),data=>{
-      if(!data.results?.length){
-        forecast.textContent='未找到城市，请尝试其他名称或拼音。'
-        choices(examples)
-        return
-      }
-      const results=data.results.map(c=>[[...new Set([c.name,c.admin2,c.admin1,c.country].filter(Boolean))].join(' · '),c.latitude,c.longitude])
-      choices(results)
-      weather(...results[0])
-    })
-  }
-  function sky(code){
-    if(code===0)return '晴'
-    if(code<=3)return ['晴','晴间多云','多云','阴'][code]
-    if(code<=48)return '雾'
-    if(code<=55)return '毛毛雨'
-    if([56,57,66,67].includes(code))return '冻雨'
-    if(code<=65)return '雨'
-    if(code<=77)return '雪'
-    if(code<=82)return '阵雨'
-    if(code<=86)return '阵雪'
-    return '雷暴'
-  }
-  function weather(name,latitude,longitude){
-    const params=new URLSearchParams({latitude,longitude,timezone:'auto',forecast_days:5,
-      current:'temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m',
-      daily:'weather_code,temperature_2m_min,temperature_2m_max'})
-    fetchJSON('https://api.open-meteo.com/v1/forecast?'+params,({current:c,daily:d})=>{
-      forecast.replaceChildren()
-      function line(tag,text){
-        const el=document.createElement(tag)
-        el.textContent=text
-        forecast.append(el)
-      }
-      line('p',name+'　当地时间 '+c.time.slice(11))
-      line('strong',c.temperature_2m+'°C　'+sky(c.weather_code))
-      line('p','湿度 '+c.relative_humidity_2m+'%　风速 '+c.wind_speed_10m+' km/h')
-      d.time.forEach((date,i)=>line('div',(i?date.slice(5):'今天')+'　'+sky(d.weather_code[i])+'　'+Math.round(d.temperature_2m_min[i])+'° / '+Math.round(d.temperature_2m_max[i])+'°'))
-    })
+      const city=JSON.parse(localStorage.getItem('milkbeeno.city'))
+      if(Array.isArray(city)&&typeof city[0]==='string'&&city.slice(1).every(Number.isFinite))initial=city
+    }catch{}
+    weather(...initial)
+    return
   }
 
   const field=$('#date'),note=$('#note'),status=$('#status'),history=$('#history')
@@ -81,31 +139,36 @@
   function saved(date){
     try{return localStorage.getItem(key+date)||''}catch{return ''}
   }
-  function calendar(){
-    const year=month.getFullYear(),m=month.getMonth()
-    $('.month h2').textContent=year+' 年 '+(m+1)+' 月'
-    const grid=$('.days')
-    grid.replaceChildren()
-    for(const day of '一二三四五六日'){
-      const label=document.createElement('span')
-      label.textContent=day
-      grid.append(label)
+  if(page==='calendar'){
+    function calendar(){
+      const year=month.getFullYear(),m=month.getMonth()
+      $('.month h2').textContent=year+' 年 '+(m+1)+' 月'
+      const grid=$('.days')
+      grid.replaceChildren()
+      for(const day of '一二三四五六日'){
+        const label=document.createElement('span')
+        label.textContent=day
+        grid.append(label)
+      }
+      const start=(new Date(year,m,1).getDay()+6)%7
+      for(let i=0;i<start;i++)grid.append(document.createElement('span'))
+      for(let i=1;i<=new Date(year,m+1,0).getDate();i++){
+        const date=iso(new Date(year,m,i))
+        const b=button(i,()=>location.href='memo.html?date='+date)
+        b.classList.toggle('has-note',!!saved(date))
+        if(date===today())b.setAttribute('aria-current','date')
+        b.setAttribute('aria-label',date+(saved(date)?' 已有备忘录':' 写备忘录'))
+        grid.append(b)
+      }
     }
-    const start=(new Date(year,m,1).getDay()+6)%7
-    for(let i=0;i<start;i++)grid.append(document.createElement('span'))
-    for(let i=1;i<=new Date(year,m+1,0).getDate();i++){
-      const date=iso(new Date(year,m,i))
-      const b=button(i,()=>openNote(date))
-      b.classList.toggle('has-note',!!saved(date))
-      if(date===today())b.setAttribute('aria-current','date')
-      b.setAttribute('aria-label',date+(saved(date)?' 已有备忘录':' 写备忘录'))
-      grid.append(b)
-    }
-  }
-  document.querySelectorAll('.month button').forEach((b,i)=>b.onclick=()=>{
-    month=i===1?new Date():new Date(month.getFullYear(),month.getMonth()+i-1,1)
+    document.querySelectorAll('.month button').forEach((b,i)=>b.onclick=()=>{
+      month=i===1?new Date():new Date(month.getFullYear(),month.getMonth()+i-1,1)
+      calendar()
+    })
+    window.addEventListener('pageshow',calendar)
     calendar()
-  })
+    return
+  }
   function openNote(date){
     if(!date||!/^\d{4}-\d\d-\d\d$/.test(date)||dirty&&!save()){
       field.value=selected
@@ -114,9 +177,8 @@
     selected=field.value=date
     note.value=saved(date)
     status.textContent=note.value?'已载入记录':''
-    month=new Date(date+'T12:00:00')
-    calendar()
-    location.hash='memo'
+    window.history.replaceState(null,'','?date='+date)
+    $('textarea').focus()
   }
   function list(){
     history.replaceChildren()
@@ -140,7 +202,6 @@
       dirty=false
       status.textContent=text?'已保存到本机':'当前日期暂无记录'
       list()
-      calendar()
       return true
     }catch{status.textContent='保存失败，请复制内容并检查浏览器存储设置。';return false}
   }
@@ -148,8 +209,9 @@
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
   field.onchange=()=>openNote(field.value)
   $('#save').onclick=save
+  const query=new URLSearchParams(location.search).get('date')
+  if(query&&/^\d{4}-\d{2}-\d{2}$/.test(query)&&iso(new Date(query+'T12:00:00'))===query)selected=query
   field.value=selected
   note.value=saved(selected)
-  calendar()
   list()
 })()

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奶盖配红茶 · 天气</title>
+<link rel="stylesheet" href="desk.css">
+<script defer src="daily.js?v=2"></script>
+</head>
+<body data-page="weather">
+<header><a href="index.html" aria-label="返回首页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首页</a><a class="directory" href="tools.html">全部工具</a><h1>天气</h1><time></time></header>
+<main>
+<section id="weather" aria-label="天气">
+<div class="scene">
+<div class="bar">
+<h2><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="city">深圳</span></h2>
+<div class="search">
+<form id="lookup"><input type="search" autocomplete="off" maxlength="80" placeholder="切换城市" aria-label="输入城市名称" required><button aria-label="查询天气"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.8"/><path d="m16 16 5 5"/></svg></button></form>
+<div id="cities" hidden></div>
+</div>
+</div>
+<div id="forecast" aria-live="polite"><div class="temp">—°</div></div>
+<div id="message" role="status"></div>
+</div>
+<div id="outlook" aria-label="五日预报"></div>
+</section>
+</main>
+<footer><span>天气 <a href="https://open-meteo.com/">Open-Meteo</a> · 城市 <a href="https://www.geonames.org/">GeoNames</a></span><a href="tools.html">更多工具 ↗</a></footer>
+</body></html>
