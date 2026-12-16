@@ -16,7 +16,7 @@ p{line-height:1.85;font-size:17px}
 h2{font-size:27px}
 h3{font-size:20px;margin:4px 0}
 .heading{padding-bottom:14px}
-.heading a,.entry span,footer,.github{font-size:14px;color:var(--muted)}
+.heading a,.entry span,footer{font-size:14px;color:var(--muted)}
 .entry{border-top:1px solid var(--line);gap:20px;padding:16px 0;min-height:106px}
 .entry img{width:30%;height:78px;object-fit:cover;border-radius:9px}
 i{margin-left:auto;font:20px Georgia;color:var(--muted)}
