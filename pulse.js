@@ -107,23 +107,24 @@ function resize(){
   }
   draw()
 }
-// Only one meteor at a time. Schedule the next after the current trail fades.
-let meteor=null, nextMeteor=3+Math.random()*4
+let meteors=[], nextMeteor=2+Math.random()*2
 function drawMeteor(){
-  if(!running||time<nextMeteor)return
-  if(!meteor){
-    const near=Math.random()
-    meteor={start:time,near,duration:1.85-1.14*near,
-      x:.48+.47*Math.random(),y:.03+.36*Math.random(),
-      slope:.36+.47*Math.random()}
+  if(!running)return
+  if(time>=nextMeteor){
+    const near=Math.random(), x=.48+.47*Math.random()
+    const slope=.36+.47*Math.random()
+    meteors=[{start:time,near,x,y:.03+.36*Math.random(),slope}]
+    if(Math.random()<.35){
+      meteors.push({start:time+.25+.35*Math.random(),near:1-near,
+        x:x>.71?x-.23:x+.23,y:.03+.36*Math.random(),slope:slope*.92})
+    }
+    nextMeteor=time+5+Math.random()*7
   }
-  const {start,near,duration,x,y,slope}=meteor
-  const progress=(time-start)/duration
-  if(progress>=1){
-    meteor=null
-    nextMeteor=time+9+Math.random()*13
-    return
-  }
+  for(const meteor of meteors)drawTrail(meteor)
+}
+function drawTrail({start,near,x,y,slope}){
+  const progress=(time-start)/(1.85-1.14*near)
+  if(progress<=0||progress>=1)return
   const reach=Math.min(w*.43,h*.62)*(.58+.42*near)
   const length=reach*Math.min(progress,.22+.15*near)
   if(length<1)return
