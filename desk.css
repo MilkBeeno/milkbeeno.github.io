@@ -92,7 +92,7 @@ body:not([data-page="weather"]):not([data-page="tools"]) :is(main,header,footer)
 .entry:nth-child(3){background:radial-gradient(ellipse at 0 0,#302959,transparent 80%),#101b2c}
 .entry:hover{border-color:var(--accent)}
 .entry b{display:grid;place-items:center;width:58px;height:58px;border-radius:16px;background:#ffffff0d;color:var(--accent)}
-.entry .monthly{color:#9dc1ff}.entry .cost{color:#cfb9ff}
+.entry .calendar{color:#9dc1ff}.entry .memo{color:#cfb9ff}
 .entry svg{width:29px;height:29px}
 .entry h3{margin:25px 0 6px;font-size:21px}
 .entry span,.entry i{color:#b4c4db;font-size:14px}
