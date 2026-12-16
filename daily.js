@@ -14,6 +14,60 @@
     location.replace(target+'.html?v=desk3')
     return
   }
+  function sky(code){
+    if(code===0)return '晴'
+    if(code<=3)return ['晴','晴间多云','多云','阴'][code]
+    if(code<=48)return '雾'
+    if(code<=55)return '毛毛雨'
+    if([56,57,66,67].includes(code))return '冻雨'
+    if(code<=65)return '雨'
+    if(code<=77)return '雪'
+    if(code<=82)return '阵雨'
+    if(code<=86)return '阵雪'
+    return '雷暴'
+  }
+
+  function localWeather(output){
+    if(!navigator.geolocation){
+      output.textContent='当前环境不支持定位'
+      return
+    }
+    output.textContent='正在定位…'
+    navigator.geolocation.getCurrentPosition(async ({coords})=>{
+      output.textContent='正在获取天气…'
+      const locationParams=new URLSearchParams({
+        latitude:coords.latitude.toFixed(2),longitude:coords.longitude.toFixed(2)
+      })
+      const controller=new AbortController()
+      const timeout=setTimeout(()=>controller.abort(),8000)
+      async function read(url){
+        const response=await fetch(url,{signal:controller.signal})
+        if(!response.ok)throw new Error('HTTP '+response.status)
+        return response.json()
+      }
+      const city=read('https://api.bigdatacloud.net/data/reverse-geocode-client?'+locationParams+'&localityLanguage=zh')
+        .then(place=>place.city||place.locality||place.principalSubdivision||'本地')
+        .catch(()=>'本地')
+      try{
+        const {current}=await read('https://api.open-meteo.com/v1/forecast?'+locationParams+'&current=temperature_2m,weather_code')
+        const {temperature_2m:temp,weather_code:code}=current
+        if(!Number.isFinite(temp)||!Number.isInteger(code))throw new Error('Missing weather')
+        const conditions=sky(code)+' '+Math.round(temp)+'°C'
+        output.textContent='本地 · '+conditions
+        output.textContent=await city+' · '+conditions
+      }catch{
+        controller.abort()
+        output.textContent='暂时无法获取天气'
+      }finally{
+        clearTimeout(timeout)
+      }
+    },error=>{
+      output.textContent=error.code===1?'允许定位后可查看天气':'定位失败，暂无法显示天气'
+    },{maximumAge:300000,timeout:10000})
+  }
+  const output=$('#local-weather')
+  if(output)localWeather(output)
+  if(page==='home')return
   $('time').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
   if(page==='tools'){
     function redirect(){
@@ -78,18 +132,6 @@
           message.textContent='请选择城市'
         }
       })
-    }
-    function sky(code){
-      if(code===0)return '晴'
-      if(code<=3)return ['晴','晴间多云','多云','阴'][code]
-      if(code<=48)return '雾'
-      if(code<=55)return '毛毛雨'
-      if([56,57,66,67].includes(code))return '冻雨'
-      if(code<=65)return '雨'
-      if(code<=77)return '雪'
-      if(code<=82)return '阵雨'
-      if(code<=86)return '阵雪'
-      return '雷暴'
     }
     function weather(name,latitude,longitude){
       cities.hidden=true
