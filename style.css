@@ -103,3 +103,31 @@ form,output{padding:15px}.entry span,.entry small{font-size:12px;letter-spacing:
 .bar{margin-top:14px;font:13px var(--mono)}
 .bar>div{flex:1;background:#22334b;border-radius:5px}
 .bar>div>div{height:9px;border-radius:5px;background:linear-gradient(90deg,#367df6,#5be8f6)}
+.tabs{flex-wrap:wrap}
+.tabs a{flex:1;text-align:center;white-space:nowrap;padding-inline:8px}
+.utility{padding:clamp(14px,4vw,32px);border:1px solid var(--line);border-radius:18px;background:var(--panel)}
+.utility .hint,#panels form>.hint:first-child{margin:10px 0 18px}
+.utility .hint a{color:var(--a)}
+#lookup,.month,#cities{display:flex;align-items:center;gap:9px}
+#lookup{border:none;padding:0;margin:16px 0}
+#lookup input{margin:0;min-width:0}
+#lookup button,#save{flex:none;color:#071425;background:var(--a)}
+#cities{flex-wrap:wrap}
+#cities button,#history button{font-size:14px;padding:7px 12px;overflow-wrap:anywhere}
+#forecast{background:linear-gradient(120deg,#0c2734,#0b182b);padding:18px;border-radius:14px;margin:22px 0}
+#forecast div{border-top:1px solid #ffffff18;margin-top:10px;padding-top:10px}
+#forecast p{font-size:15px}
+.month{justify-content:space-between;flex-wrap:wrap}
+.month button{margin:2px;padding:6px 12px}
+.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;gap:4px;margin:20px 0}
+.days span{color:var(--muted);font-size:13px}
+.days button{position:relative;border:none;padding:13px 0}
+.days button:hover{background:#153042}
+.days [aria-current]{background:#124b59}
+.has-note:after{content:"";position:absolute;width:5px;height:5px;background:var(--a);border-radius:50%;bottom:4px;left:calc(50% - 2px)}
+#date{max-width:210px}
+#note{display:block;width:100%;resize:vertical;background:#060e19;border:1px solid var(--line);border-radius:12px;color:inherit;padding:16px;font:inherit;margin:14px 0}
+.utility h3{margin:30px 0 12px}
+#history{color:var(--muted);display:grid;gap:8px}
+#history button{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+@media(max-width:740px){.tabs a{flex:1 0 30%}.month h2{font-size:17px}.month button{padding:6px 9px}.days button{font-size:15px}}

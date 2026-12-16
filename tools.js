@@ -1,4 +1,5 @@
-const tabs = [...document.querySelectorAll('.tabs a')]
+const links = [...document.querySelectorAll('.tabs a')]
+const tabs = links.slice(3)
 const panels = document.querySelector('#panels')
 const money = (n,d=2) => '¥'+n.toLocaleString('zh-CN',{minimumFractionDigits:d,maximumFractionDigits:d})
 function field(name,value,min=0,max=1e12,step='any'){
@@ -14,7 +15,7 @@ function build(key){
     `<div class="fields">${field(monthly?'每月投入':'初始本金',monthly?1000:10000)}${field('年收益率（%）',5,-100,100)}${field('投资年数',10,1,100,1)}</div>`
   const hint=cost?'按买入数量加权，含手续费。仅适用于买入，未计卖出、分红及拆股。':
     (monthly?'每月末投入，月收益率按有效年收益率折算。':'一次投入，每年复利一次。')+'假设年收益率固定，不计税费，结果仅供试算。'
-  form.innerHTML=fields+`<div class="actions">${cost?'<button type="button" data-add>＋ 添加买入</button>':'<span>示例参数可修改</span>'}<button type="button" data-reset>重置</button></div><output></output><div class="hint">${hint}</div>`
+  form.innerHTML='<p class="hint">人民币计价，仅在本地计算。</p>'+fields+`<div class="actions">${cost?'<button type="button" data-add>＋ 添加买入</button>':'<span>示例参数可修改</span>'}<button type="button" data-reset>重置</button></div><output></output><div class="hint">${hint}</div>`
   const result=form.querySelector('output')
   function calc(){
     const inputs=[...form.querySelectorAll('input[type=number]')]
@@ -70,9 +71,9 @@ function build(key){
 }
 const forms=tabs.map(a=>build(a.hash.slice(1)))
 function show(){
-  const active=Math.max(0,tabs.findIndex(a=>a.hash===location.hash))
-  tabs.forEach((a,i)=>{
-    forms[i].hidden=i!==active
+  const active=Math.max(0,links.findIndex(a=>a.hash===location.hash))
+  links.forEach((a,i)=>{
+    panels.children[i].hidden=i!==active
     if(i===active)a.setAttribute('aria-current','page')
     else a.removeAttribute('aria-current')
   })
