@@ -1,3 +1,4 @@
+@font-face{font-family:'Liu Jian Mao Cao';src:url('fonts/title.ttf') format('truetype');font-weight:400;font-display:swap}
 *{box-sizing:border-box}
 :root{color-scheme:dark;--bg:#060b13;--panel:#0c1522;--line:#203043;--text:#eef6ff;--muted:#95a8bf;--a:#5be8f6;--mono:ui-monospace,Menlo,monospace}
 body{margin:0;color:var(--text);background:radial-gradient(ellipse at 70% 0,#0a1525,transparent 60%) var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;min-height:100vh}
@@ -34,7 +35,7 @@ header{position:relative;z-index:1}
 .home .cols{margin-top:24px}
 @media(prefers-reduced-motion:reduce){.home canvas{transition:none}}
 .intro{padding-left:3%;padding-bottom:2%}
-.hero h1{font-size:clamp(56px,7.7vw,103px);letter-spacing:-.037em;font-weight:500;line-height:1.14;margin:0 0 18px}
+.hero h1{font-family:"Liu Jian Mao Cao",KaiTi,cursive;font-size:clamp(56px,8vw,106px);letter-spacing:-.02em;font-weight:400;line-height:1.22;white-space:nowrap;margin:0 0 18px}
 p{color:#b6c7da}
 .hero p{font-size:17px;letter-spacing:3px;color:#a2b0c5}
 .cols{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;margin:40px auto}
@@ -80,7 +81,7 @@ header{height:68px}
 
 .hero{height:clamp(445px,110vw,560px);align-items:start;justify-content:center;text-align:center;margin-top:0;padding-top:56px}
 .intro{padding:0}
-.hero h1{font-size:clamp(44px,13vw,64px);margin:0 0 9px}.hero p{font-size:14px;letter-spacing:2px}
+.hero h1{font-size:clamp(42px,15.5vw,80px);margin:0 0 9px}.hero p{font-size:14px;letter-spacing:2px}
 small{font-size:10px}h2{font-size:21px}h3{font-size:16px}.heading{margin-bottom:12px}
 .narrow{margin:18px auto}h1{font-size:34px}article{display:block}article div{margin-top:10px;padding-left:17px}
 .tabs{gap:6px}.tabs a,button{padding:9px;font-size:14px}
