@@ -52,10 +52,11 @@ function mist(x,y){
 function spine(u){
   return .73-.68*u+.083*sin(u*7.5-1.7)+.035*cos(15*u)
 }
-function makeCloud(layer){
-  const c=surface(Math.ceil(w*.6),Math.ceil(h*.6)),g=c.getContext('2d')
+function* makeCloud(layer){
+  const c=surface(Math.min(960,Math.ceil(w*.6)),Math.min(680,Math.ceil(h*.6))),g=c.getContext('2d')
   const pixels=g.createImageData(c.width,c.height),data=pixels.data
   for(let j=0;j<c.height;j++){
+    if(j%4===0)yield
     for(let i=0;i<c.width;i++){
       const u=i/c.width*1.4-.2,v=j/c.height*1.4-.2
       const x=u*5+layer*37,y=v*5+layer*13
@@ -97,7 +98,7 @@ const motions=order.map((rank,id)=>({
 }))
 // Cache spherical texture coordinates and illumination independently.
 // Advancing longitude moves the surface while the terminator and rings stay fixed.
-function planetTexture(kind,base,sky){
+function* planetTexture(kind,base,sky){
   const r=[336,152,96,112,196,108,84,240,160,84][kind]
   const spinning=!!motions[kind].spin
   const extent=kind===0?5:3
@@ -134,6 +135,7 @@ function planetTexture(kind,base,sky){
   const rim=new Float32Array(uv.length)
   const gas=kind===0||kind===4||kind===7
   for(let j=0;j<height;j++){
+    if(j%4===0)yield
     const y=(j+.5)*2/height-1
     for(let i=0;i<width;i++){
       const longitude=tau*i/width
@@ -148,6 +150,7 @@ function planetTexture(kind,base,sky){
     }
   }
   for(let j=0;j<2*r;j++){
+    if(j%4===0)yield
     const y=(j+.5)/r-1
     for(let i=0;i<2*r;i++){
       const x=(i+.5)/r-1,z2=1-x*x-y*y
@@ -187,18 +190,50 @@ function planetTexture(kind,base,sky){
   }
   return {image,extent,disk:spinning?disk:null,render:spinning?render:null}
 }
-const planets=[
-  planetTexture(0,[129,190,243],'#58baff'),
-  planetTexture(1,[245,148,107],'#ff9265'),
-  planetTexture(2,[147,161,236],'#858fff'),
-  planetTexture(3,[90,211,197],'#59e6e1'),
-  planetTexture(4,[239,193,134],'#f2af6d'),
-  planetTexture(5,[188,137,226],'#bb8bf5'),
-  planetTexture(6,[175,200,219],'#acc8ff'),
-  planetTexture(7,[77,128,230],'#5979ff'),
-  planetTexture(8,[113,190,208],'#a0d4ff'),
-  planetTexture(9,[234,170,145],'#ffad85')
+const materials=[
+  [0,[129,190,243],'#58baff'],
+  [1,[245,148,107],'#ff9265'],
+  [2,[147,161,236],'#858fff'],
+  [3,[90,211,197],'#59e6e1'],
+  [4,[239,193,134],'#f2af6d'],
+  [5,[188,137,226],'#bb8bf5'],
+  [6,[175,200,219],'#acc8ff'],
+  [7,[77,128,230],'#5979ff'],
+  [8,[113,190,208],'#a0d4ff'],
+  [9,[234,170,145],'#ffad85']
 ]
+const planets=[], nebula=[]
+// Yield between scanline batches so navigation and paint never wait for the full scene.
+function* prepareScene(){
+  for(const i of [0,1]){
+    nebula.push(yield* makeCloud(i))
+    if(!running)draw()
+  }
+  for(const id of [0,1,4,7,2,3,5,6,8,9]){
+    const body=yield* planetTexture(...materials[id])
+    body.readyAt=time
+    planets[id]=body
+    if(!running)draw()
+    yield
+  }
+}
+function startScene(){
+  const scene=prepareScene()
+  const channel=new MessageChannel()
+  function step(){
+    const end=performance.now()+6
+    do{
+      if(scene.next().done){
+        channel.port1.close()
+        channel.port2.close()
+        return
+      }
+    }while(performance.now()<end)
+    channel.port2.postMessage(null)
+  }
+  channel.port1.onmessage=step
+  step()
+}
 // Off-axis coordinates, physical radius and starting distance in camera space.
 // Constant forward velocity gives close objects faster apparent motion.
 const courses=[
@@ -251,14 +286,15 @@ function drawFlight(){
       y:y+u*sin(m.angle)+v*cos(m.angle),z:z+depth}
   }).sort((a,b)=>b.z-a.z)
   for(const {id,x,y,size,z,opacity} of bodies){
-    if(z<.025)continue
+    if(z<.025||!planets[id])continue
     const r=unit*size/z
     const px=center+w*(x+sway)/z
     const py=horizon+unit*(y+rise)/z
     const edge=id===0?2.23:1.5
     if(px+r*edge<0||px-r*edge>w||py+r*edge<0||py-r*edge>h)continue
-    ctx.globalAlpha=opacity*(.98-.37*z)
     const body=planets[id],side=r*body.extent
+    const entrance=running?fade((time-body.readyAt)/.26):1
+    ctx.globalAlpha=opacity*(.98-.37*z)*entrance
     ctx.drawImage(body.image,px-side/2,py-side/2,side,side)
     if(body.render){
       body.render(time)
@@ -278,7 +314,7 @@ function resize(){
   canvas.width=w*ratio;canvas.height=h*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
   seed=371
-  cloud=[makeCloud(0),makeCloud(1)]
+  cloud=nebula
   digits=[];stars=[]
   const count=Math.min(3100,Math.max(620,w*h/780))
   for(let i=0;i<count;i++){
@@ -357,7 +393,7 @@ function draw(){
   ctx.clearRect(0,0,w,h)
   const driftX=w*.085*sin(time*.15),driftY=h*.07*sin(time*.22)
   ctx.globalCompositeOperation='lighter'
-  for(let i=0;i<2;i++){
+  for(let i=0;i<cloud.length;i++){
     const dx=driftX*(.6+.7*i)+mouse.dx*18
     const dy=driftY*(.6+.7*i)+h*.03*sin(time*.33+i*3)+mouse.dy*16
     ctx.globalAlpha=.78+.15*cos(time*.34+i*3)
@@ -441,11 +477,14 @@ window.addEventListener('DOMContentLoaded',()=>{
 reduced.onchange=()=>{running=!reduced.matches;sync()}
 new ResizeObserver(()=>{
   clearTimeout(resizeTimer)
-  if(!cloud)resize()
-  else resizeTimer=setTimeout(resize,120)
+  if(w!==canvas.clientWidth||h!==canvas.clientHeight)resizeTimer=setTimeout(resize,120)
 }).observe(canvas)
 function onScroll(){document.body.classList.toggle('scrolled',window.scrollY>90)}
 window.addEventListener('scroll',onScroll,{passive:true})
 onScroll()
 document.addEventListener('visibilitychange',sync)
-sync()
+requestAnimationFrame(()=>{
+  resize()
+  sync()
+  setTimeout(startScene,0)
+})
