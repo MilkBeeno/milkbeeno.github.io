@@ -7,11 +7,18 @@
     return b
   }
   const page=document.body.dataset.page
+  // Older cached tool pages have no data-page or time element.
+  if(!page){
+    const key=location.hash.slice(1)
+    const target=['weather','calendar','memo'].includes(key)?key:'tools'
+    location.replace(target+'.html?v=desk3')
+    return
+  }
   $('time').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
   if(page==='tools'){
     function redirect(){
       const hash=location.hash.slice(1)
-      if(['weather','calendar','memo'].includes(hash))location.replace(hash+'.html')
+      if(['weather','calendar','memo'].includes(hash))location.replace(hash+'.html?v=desk3')
     }
     window.addEventListener('hashchange',redirect)
     redirect()
@@ -154,7 +161,7 @@
       for(let i=0;i<start;i++)grid.append(document.createElement('span'))
       for(let i=1;i<=new Date(year,m+1,0).getDate();i++){
         const date=iso(new Date(year,m,i))
-        const b=button(i,()=>location.href='memo.html?date='+date)
+        const b=button(i,()=>location.href='memo.html?v=desk3&date='+date)
         b.classList.toggle('has-note',!!saved(date))
         if(date===today())b.setAttribute('aria-current','date')
         b.setAttribute('aria-label',date+(saved(date)?' 已有备忘录':' 写备忘录'))
@@ -177,7 +184,7 @@
     selected=field.value=date
     note.value=saved(date)
     status.textContent=note.value?'已载入记录':''
-    window.history.replaceState(null,'','?date='+date)
+    window.history.replaceState(null,'','?v=desk3&date='+date)
     $('textarea').focus()
   }
   function list(){
