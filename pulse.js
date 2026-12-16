@@ -5,7 +5,7 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const {sin,cos,exp,sqrt,PI}=Math
 const tau=2*PI
 let running=!reduced.matches, frame, last=0, time=0
-let w,h,cx,cy,scale,ratio,seed,cloud,digits,stars
+let w,h,ratio,seed,cloud,digits,stars,resizeTimer
 const mouse={x:-500,y:-500,power:0,active:false,dx:0,dy:0}
 function random(){
   seed=(Math.imul(1664525,seed)+1013904223)>>>0
@@ -17,42 +17,65 @@ function surface(width,height){
   el.width=width;el.height=height
   return el
 }
-// Pre-render each digit so thousands of moving glyphs share a small texture.
-const atlas=surface(320,200)
+// Use text presentation for celestial symbols, even on emoji-enabled systems.
+const groups=['0123456789','∫∑π√∞∆∂∇≈±∏λθΩαβγφ×÷≠∝∈','☉☽☿♀♁♂♃♄♅♆♇☌☍☄']
+const symbols=groups.join('')
+const offsets=groups.map((_,i)=>groups.slice(0,i).join('').length)
+const atlas=surface(symbols.length*48,240)
 const ink=atlas.getContext('2d')
-ink.font='500 32px Menlo,monospace'
 ink.textAlign='center';ink.textBaseline='middle'
-;['#5a91fd','#8adfff','#b6adff','#d9f8ff','#ffffff'].forEach((color,row)=>{
+;['#729ecd','#98e0ff','#bbb7ff','#d9f8ff','#ffffff'].forEach((color,row)=>{
   ink.fillStyle=color
-  for(let n=0;n<10;n++)ink.fillText(n,16+n*32,21+row*40)
+  Array.from(symbols).forEach((char,i)=>{
+    ink.font=i<10?'32px Menlo,monospace':'32px "Apple Symbols","Cambria Math","DejaVu Sans",serif'
+    ink.fillText(char+(i>=symbols.length-groups[2].length?'\uFE0E':''),24+i*48,25+row*48)
+  })
 })
-const tilt=-.43,ct=cos(tilt),st=sin(tilt)
-// Logarithmic spiral arms seen at an angle, with a varying vertical thickness.
-function spiral(){
-  const arm=Math.floor(random()*4)
-  const r=.008+random()**1.32*1.48
-  const a=arm*PI/2+3.9*Math.log(1+r*3.9)+.21+normal()*(arm%2?.38:.14)
-  const z=normal()*(.022+.04*r)
-  const x=r*cos(a),y=r*sin(a)*.43+z
-  return {x:x*ct-y*st,y:x*st+y*ct,z:r*sin(a)*.83-z,r,arm}
+// Layered value noise produces fine filaments and pockets of shadow.
+const grid=new Float32Array(256*256)
+seed=201
+for(let i=0;i<grid.length;i++)grid[i]=random()-.5
+function noise(x,y){
+  const a=Math.floor(x),b=Math.floor(y),u=x-a,v=y-b
+  const i=a&255,j=(a+1)&255,k=(b&255)*256,l=((b+1)&255)*256
+  const s=u*u*(3-2*u),t=v*v*(3-2*v)
+  return (grid[k+i]*(1-s)+grid[k+j]*s)*(1-t)+(grid[l+i]*(1-s)+grid[l+j]*s)*t
 }
-function makeCloud(){
-  const c=surface(Math.ceil(w/2),Math.ceil(h/2)),g=c.getContext('2d')
-  g.scale(.5,.5)
-  g.globalCompositeOperation='lighter'
-  function fog(x,y,r,color,alpha){
-    const glow=g.createRadialGradient(x,y,0,x,y,r)
-    glow.addColorStop(0,color);glow.addColorStop(1,color+'00')
-    g.globalAlpha=alpha;g.fillStyle=glow;g.fillRect(x-r,y-r,2*r,2*r)
+function mist(x,y){
+  let sum=0,amp=1
+  for(let i=0;i<6;i++){
+    sum+=amp*noise(x,y)
+    const next=x*1.72-y*1.15
+    y=x*1.15+y*1.72;x=next; amp*=.56
   }
-  for(let i=0;i<1450;i++){
-    const p=spiral()
-    fog(cx+p.x*scale,cy+p.y*scale,scale*(.012+.095*random()),p.arm%2?'#4937ac':p.z>0?'#0078a5':'#2252b5',.039/(1+p.r))
+  return sum
+}
+function spine(u){
+  return .73-.68*u+.083*sin(u*7.5-1.7)+.035*cos(15*u)
+}
+function makeCloud(layer){
+  const c=surface(Math.ceil(w*.6),Math.ceil(h*.6)),g=c.getContext('2d')
+  const pixels=g.createImageData(c.width,c.height),data=pixels.data
+  for(let j=0;j<c.height;j++){
+    for(let i=0;i<c.width;i++){
+      const u=i/c.width*1.4-.2,v=j/c.height*1.4-.2
+      const x=u*5+layer*37,y=v*5+layer*13
+      const warp=mist(x,y)
+      const offset=v-spine(u)+.12*warp+(layer?.045:-.035)
+      if(Math.abs(offset)>.45)continue
+      const gas=mist(x*2+warp*2,y*2+warp*1.3)
+      const dust=mist(x*4+gas*2,y*4+warp*4)
+      const edge=offset+.059*gas
+      const strength=exp(-edge*edge*(layer?105:42))*(.44+gas*.57+dust*.34)
+      const rim=exp(-edge*edge*1300)*(.32+dust*.36)
+      const n=(j*c.width+i)*4
+      data[n]=layer?55:105
+      data[n+1]=layer?184+gas*60:93+gas*55
+      data[n+2]=255
+      data[n+3]=Math.max(0,strength+rim)*(layer?108:96)
+    }
   }
-  g.translate(cx,cy);g.rotate(tilt);g.scale(1,.42)
-  fog(0,0,scale*.32,'#0568a5',.46)
-  fog(0,0,scale*.125,'#65deff',.52)
-  fog(0,0,scale*.055,'#e0ffff',.72)
+  g.putImageData(pixels,0,0)
   return c
 }
 function resize(){
@@ -61,43 +84,51 @@ function resize(){
   ratio=Math.min(devicePixelRatio,1.65,Math.max(1,sqrt(3300000/(w*h))))
   canvas.width=w*ratio;canvas.height=h*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
-  const narrow=w<=740
-  cx=w*(narrow?.55:.69)
-  cy=narrow?Math.min(h*.55,389):Math.min(h*.42,Math.max(290,h*.295))
-  scale=narrow?Math.max(w*.88,h*.43):Math.min(w*.55,h*.92)
   seed=371
-  cloud=makeCloud()
+  cloud=[makeCloud(0),makeCloud(1)]
   digits=[];stars=[]
-  const count=Math.min(5500,Math.max(1400,w*h/280))
+  const count=Math.min(3100,Math.max(620,w*h/780))
   for(let i=0;i<count;i++){
-    const field=i<count*.34
-    const p=spiral()
-    const x=field?random()*(w+64)-32:cx+p.x*scale
-    const y=field?random()*(h+64)-32:cy+p.y*scale
-    if(x< -56||x>w+56||y< -56||y>h+56)continue
-    const depth=Math.min(1,Math.max(0,.42+p.z*.45+normal()*.37))
-    digits.push({x,y,depth,react:field?1:Math.min(1,.13+p.r*1.7)*(.42+.65*depth),size:(5.5+depth**2*13+random()*3)*(narrow?.81:1),
-      phase:random()*tau,speed:.36+random()*.96,
-      color:random()<.13?3:field?0:p.arm%2?2:1,
-      alpha:(field?.25:.64/(1+p.r))*(.24+depth+random()*.5)})
+    const field=i<count*.63
+    const x=random()*1.4-.2
+    const y=field?random()*1.4-.2:spine(x)+normal()*.21
+    const depth=random(),kind=random()
+    const group=kind<.4?0:kind<.72?1:2
+    digits.push({x:x*w,y:y*h,depth,group,react:.65+.5*depth,
+      size:(11+depth**3*14+random()*3)*(w<740?.83:1),
+      phase:random()*tau,speed:.24+random()*.65,
+      color:group===2?3:group===1?2:1,
+      alpha:(field?.38:.64)*(.35+depth*.83)})
   }
   digits.sort((a,b)=>a.depth-b.depth)
-  for(let i=0;i<count*1.6;i++){
-    const p=spiral()
-    stars.push({x:cx+p.x*scale,y:cy+p.y*scale,phase:random()*tau,size:.35+random()**3*1.55})
+  for(let i=0;i<count*3;i++){
+    const x=random()*1.4-.2
+    const y=i<count?random()*1.4-.2:spine(x)+normal()*.23
+    stars.push({x:x*w,y:y*h,phase:random()*tau,size:.48+random()**4*1.9})
   }
   draw()
 }
 function draw(){
   if(!cloud)return
   ctx.clearRect(0,0,w,h)
-  ctx.globalAlpha=.7
-  ctx.drawImage(cloud,0,0,w,h)
-  ctx.fillStyle='#b6e9ff'
+  const driftX=w*.085*sin(time*.15),driftY=h*.07*sin(time*.22)
+  ctx.globalCompositeOperation='lighter'
+  for(let i=0;i<2;i++){
+    const dx=driftX*(.6+.7*i)+mouse.dx*18
+    const dy=driftY*(.6+.7*i)+h*.03*sin(time*.33+i*3)+mouse.dy*16
+    ctx.globalAlpha=.78+.15*cos(time*.34+i*3)
+    ctx.drawImage(cloud[i],dx-w*.2,dy-h*.2,w*1.4,h*1.4)
+  }
+  ctx.globalCompositeOperation='source-over'
+  ctx.fillStyle='#d7f4ff'
   for(const s of stars){
     const a=s.phase+time*.8
-    ctx.globalAlpha=.33+.26*sin(a)
-    ctx.fillRect(s.x+cos(a)*2,s.y+sin(a)*1.5,s.size,s.size)
+    const x=s.x+driftX*.72+cos(a)*2,y=s.y+driftY*.72+sin(a)*1.5
+    ctx.globalAlpha=.43+.32*sin(a)
+    ctx.fillRect(x,y,s.size,s.size)
+    if(s.size>2.33&&s.phase<1.3){
+      ctx.fillRect(x-4,y+.7,11,.8);ctx.fillRect(x+.7,y-5,.8,13)
+    }
   }
   const radius=Math.min(160,Math.max(96,w*.12))
   if(mouse.power>.01){
@@ -108,15 +139,15 @@ function draw(){
   for(const d of digits){
     const z=d.depth,phase=d.phase+time*d.speed
     const cycle=phase%1, bounce=exp(-65*(cycle-.5)**2)
-    const x=d.x+z*(sin(phase*.53)*11+mouse.dx*22)
-    const y=d.y+z*(cos(phase*.7)*8+mouse.dy*18-bounce*6)
+    const x=d.x+driftX*(.46+z*.68)+z*(sin(phase*.53)*11+mouse.dx*22)
+    const y=d.y+driftY*(.46+z*.68)+z*(cos(phase*.7)*8+mouse.dy*18-bounce*6)
     const dist=((x-mouse.x)**2+(y-mouse.y)**2)/(radius*radius)
     const light=mouse.power*Math.max(0,1-dist)**2*d.react
     const size=d.size*(1+.18*bounce+.49*light)
-    const n=(Math.floor(phase+.5)+Math.floor(d.phase*57))%10
+    const n=(Math.floor(phase+.5)+Math.floor(d.phase*57))%groups[d.group].length+offsets[d.group]
     const color=light>.52?4:light>.16?1:d.color
     ctx.globalAlpha=Math.min(1,d.alpha*(.75+.4*bounce)+light*1.45)
-    ctx.drawImage(atlas,n*32,color*40,32,40,x-size*.4,y-size*.5,size*.8,size)
+    ctx.drawImage(atlas,n*48,color*48,48,48,x-size*.5,y-size*.5,size,size)
   }
   ctx.globalAlpha=1
 }
@@ -136,7 +167,7 @@ function sync(){
   cancelAnimationFrame(frame)
   if(running&&!document.hidden)frame=requestAnimationFrame(tick)
   motion.textContent=running?'Ⅱ':'▶'
-  motion.setAttribute('aria-label',running?'暂停数字星云动画':'播放数字星云动画')
+  motion.setAttribute('aria-label',running?'暂停星云动画':'播放星云动画')
 }
 function clearPointer(){
   mouse.active=false
@@ -163,7 +194,11 @@ window.addEventListener('DOMContentLoaded',()=>{
 motion.hidden=false
 motion.onclick=()=>{running=!running;sync()}
 reduced.onchange=()=>{running=!reduced.matches;sync()}
-new ResizeObserver(resize).observe(canvas)
+new ResizeObserver(()=>{
+  clearTimeout(resizeTimer)
+  if(!cloud)resize()
+  else resizeTimer=setTimeout(resize,120)
+}).observe(canvas)
 function onScroll(){document.body.classList.toggle('scrolled',window.scrollY>90)}
 window.addEventListener('scroll',onScroll,{passive:true})
 onScroll()
