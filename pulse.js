@@ -3,112 +3,102 @@ const ctx = canvas.getContext('2d')
 const motion = document.querySelector('#motion')
 const reduced = matchMedia('(prefers-reduced-motion: reduce)')
 const mobile = matchMedia('(max-width:740px)')
-let running = !reduced.matches, visible = true, frame, last = 0, t = 0
-let pointer = null, cursor = .56
-const {sin,cos,exp,PI} = Math
-const bell = x => exp(-x*x)
-const sparks = Array.from({length:168},(_,i)=>({
-  u:(i*.618034)%1, speed:.1+.14*(i%7)/7, seed:(i*.314159)%1,
-  dir:i%2?1:-1, radius:.5+i%3*.45
-}))
-
+const {sin,cos,PI,exp} = Math
+const tau=2*PI
+let running=!reduced.matches, visible=true, frame, last=0, t=0
+let tilt=0, yaw=0, targetTilt=0, targetYaw=0
+let cx,cy,r,points=[]
+const glyphs=Array.from('01{}[]<>/+=*#%&;:λπΣΔ∫∂∞φ√θαβΩ≠≈±×∇0123456789')
+const fract=x=>x-Math.floor(x)
+function resize(){
+  const w=canvas.clientWidth,h=canvas.clientHeight
+  const ratio=Math.min(devicePixelRatio,2)
+  canvas.width=w*ratio;canvas.height=h*ratio
+  ctx.setTransform(ratio,0,0,ratio,0,0)
+  cx=w*(mobile.matches?.5:.746)
+  cy=mobile.matches?(h+126)/2:h*.48
+  r=mobile.matches?Math.min(w*.36,(h-131)*.387):Math.min(w*.174,h*.391)
+  const rows=Math.round(Math.min(48,r*.193+10))
+  points=[]
+  for(let j=1;j<rows;j++){
+    const lat=PI*(j/rows-.5), ring=cos(lat)
+    const count=Math.round(2*rows*ring)
+    for(let i=0;i<count;i++){
+      const angle=tau*(i+.46*(j%2))/count
+      const id=points.length
+      points.push({angle,ring,y:sin(lat),id,seed:fract(sin(id*473.3)*8549.4)})
+    }
+  }
+  draw()
+}
 function draw(){
   const w=canvas.clientWidth,h=canvas.clientHeight
-  if(!w||!h)return
-  const small=mobile.matches
-  const start=small?0:w*.45, span=w-start
-  const mid=h*(small?.736:.525), amp=h*(small?.149:.314)
   ctx.clearRect(0,0,w,h)
+  if(!r)return
   ctx.save()
-  ctx.translate(start,mid)
-  const x=u=>u*span
-  const beat=.5+.5*cos(t*2.42)
-  const shift=.055*sin(t*.85)
-  function pulse(u){
-    return .064+(.60+.35*beat**4)*bell((u-.52-shift)/.157)
-      +(.25+.22*(1-beat))*bell((u-.81+shift)/.099)
-      +(.16+.22*beat)*bell((u-.245+shift)/.095)
-  }
-  function value(u,delay=0){
-    return sin(30*u-t-delay)*pulse(u)
-  }
-  function stroke(path,color,width){
-    ctx.strokeStyle=color
-    ctx.lineWidth=width
-    ctx.stroke(path)
-  }
-  function line(x1,y1,x2,y2,color,width=1){
-    const p=new Path2D()
-    p.moveTo(x1,y1);p.lineTo(x2,y2)
-    stroke(p,color,width)
-  }
-  const colors=ctx.createLinearGradient(0,0,span,0)
-  for(const [at,color] of [[0,'#2468ff'],[.34,'#06caff'],[.52,'#55ffed'],[.71,'#429cff'],[.9,'#9665ff'],[1,'#5d77ff']])colors.addColorStop(at,color)
-  ctx.globalCompositeOperation='lighter'
-  line(0,0,span,0,'#5ddaff40')
-  const count=Math.floor(span/5)
-  for(let i=0;i<=count;i++){
-    const u=i/count, height=amp*pulse(u)*(.32+.55*Math.abs(cos(47*u+t*1.7))+.12*sin(157*u+t))
-    ctx.globalAlpha=.14+.09*sin(137*u-t)
-    line(x(u),-height,x(u),height,colors,2)
-    ctx.globalAlpha=.52
-    if(i%4===0)line(x(u),-3,x(u),3,colors)
-  }
-  for(let j=18;j>=0;j--){
-    const path=new Path2D()
-    for(let i=0;i<=300;i++){
-      const u=i/300
-      const y=-amp*value(u,j*.114)*(1-j*.027)
-      path.lineTo(x(u),y)
+  ctx.translate(cx,cy)
+  const halo=ctx.createRadialGradient(0,0,.1*r,0,0,1.20*r)
+  for(const [at,color] of [[0,'#06101f'],[.74,'#071c36'],[.83,'#0b376485'],[.92,'#0a28512a'],[1,'#134ca000']])halo.addColorStop(at,color)
+  ctx.fillStyle=halo;ctx.fillRect(-r*1.4,-r*1.4,r*2.8,r*2.8)
+  function orbit(back){
+    ctx.save()
+    ctx.rotate(-.33+.045*sin(t*.58))
+    const end=back?tau:PI
+    ctx.beginPath()
+    ctx.ellipse(0,0,1.33*r,.283*r,0,end-PI,end)
+    ctx.lineWidth=.72
+    ctx.strokeStyle=back?'#5f9aff47':'#92eaff7a'
+    ctx.stroke()
+    for(let j=0;j<2;j++){
+      const a=(t*.38+.56+j*PI)%tau
+      if((a>PI)!==back)continue
+      ctx.beginPath()
+      ctx.arc(1.33*r*cos(a),.283*r*sin(a),back?1.6:2.7,0,tau)
+      ctx.shadowColor='#54faff';ctx.shadowBlur=9
+      ctx.fillStyle='#bcffff'
+      ctx.fill()
     }
-    if(!j){
-      for(const [width,opacity] of [[22,.035],[12,.075],[6,.17],[2.6,.85],[1,.86]]){
-        ctx.globalAlpha=opacity
-        stroke(path,width===1?'#e4ffff':colors,width)
-      }
-    }else{
-      ctx.globalAlpha=.10+.28*(1-j/18)**3
-      stroke(path,colors,.85)
-    }
+    ctx.restore()
   }
-  for(const s of sparks){
-    const age=(s.seed+t*s.speed)%1
-    const u=s.u+.025*sin(age*5+s.u*54)
-    const y=-amp*(value(u,age*2)+s.dir*age*(.14+pulse(u)))
-    ctx.globalAlpha=(1-age)*.88
-    ctx.fillStyle=colors
-    ctx.fillRect(x(u),y,s.radius,s.radius)
+  orbit(true)
+  ctx.beginPath()
+  ctx.arc(0,0,r,0,tau)
+  ctx.fillStyle='#050e1bd9'
+  ctx.fill()
+  const incline=.34+tilt+.07*sin(.58*t)
+  const ca=cos(incline),sa=sin(incline),rot=t*.21+yaw
+  const size=Math.max(7.5,PI*r/(r*.193+10)*.82)
+  ctx.textAlign='center';ctx.textBaseline='middle'
+  ctx.font=size+'px Menlo,monospace'
+  for(const dot of points){
+    const angle=dot.angle+rot
+    const x=dot.ring*sin(angle), z=dot.ring*cos(angle)
+    const y=dot.y*ca-z*sa, depth=dot.y*sa+z*ca
+    if(depth<-.12)continue
+    const a=x*.925+y*.38,b=y*.925-x*.38
+    const wave=b+.15*cos(4*a+t)-.16*sin(t*.9)
+    const band=exp(-wave*wave*24)
+    const phase=fract(t*.42+dot.seed*3+dot.id*.13)
+    const lift=sin(phase*PI)**6*band
+    const jump=lift*(.035+.31*dot.seed**4)
+    const px=r*a*(1+jump),py=r*b*(1+jump)-r*jump*.27
+    const bright=dot.seed*.62+.32*depth+.52*band+.13
+    const alpha=(.14+.86*Math.max(0,depth)**.44)*bright
+    ctx.globalAlpha=Math.min(1,alpha+lift*.6)
+    ctx.fillStyle=lift>.36?'#ffffff':band>.47?'#87efff':b<-.23?'#b8d8fc':a<-.34?'#6edcff':'#589dff'
+    const index=Math.floor(dot.seed*glyphs.length)+Math.floor(t*.42+dot.seed*3+dot.id*.13+.5)*13
+    ctx.fillText(glyphs[index%glyphs.length],px,py)
   }
   ctx.globalAlpha=1
-  const cx=x(cursor),v=value(cursor),cy=-amp*v
-  ctx.setLineDash([3,5])
-  line(cx,-amp*1.08,cx,amp*1.08,'#9feeff66')
-  ctx.setLineDash([])
-  for(const [r,col] of [[15,'#31bfff22'],[9,'#3affff55'],[4,'white']]){
-    ctx.beginPath();ctx.arc(cx,cy,r,0,PI*2);ctx.fillStyle=col;ctx.fill()
-  }
-  ctx.globalCompositeOperation='source-over'
-  ctx.font=(small?'10':span<500?'11':'13')+'px Menlo,monospace'
-  ctx.textBaseline='middle'
-  const code=[['const ','#cb98fe'],['f ','#70f8ff'],['= ','#92adce'],['(x, t) ','#e2eeff'],['=> ','#c996ff'],['sin','#5ce2fe'],['(x - t) ','#d9ecff'],['* ','#c996ff'],['pulse','#5ce2fe'],['(x, t)','#d9ecff']]
-  const length=code.reduce((n,[str])=>n+ctx.measureText(str).width,0)
-  let left=(span-length)/2+(small?0:span*.045)
-  const top=small?-amp*1.40:-h*.393
-  for(const [str,color] of code){
-    ctx.fillStyle=color
-    ctx.fillText(str,left,top)
-    left+=ctx.measureText(str).width
-  }
-  ctx.fillStyle='#8feffd'
-  ctx.fillText('f('+ (30*cursor).toFixed(2)+', '+t.toFixed(2)+') = '+v.toFixed(3),small?18:span*.27,small?h-mid-23:h*.366)
+  orbit(false)
   ctx.restore()
 }
 function tick(now){
-  if(now-last>=30){
-    const dt=Math.min(now-last,65)*.001
-    last=now
-    t+=dt*2.15
-    cursor+=((pointer??(.56+.23*sin(t*.66)))-cursor)*(1-exp(-dt*10))
+  if(now-last>=32){
+    const dt=Math.min(now-last,64)*.001
+    last=now;t+=dt
+    yaw+=(targetYaw-yaw)*(1-exp(-4*dt))
+    tilt+=(targetTilt-tilt)*(1-exp(-4*dt))
     draw()
   }
   frame=requestAnimationFrame(tick)
@@ -117,27 +107,19 @@ function sync(){
   cancelAnimationFrame(frame)
   if(running&&visible&&!document.hidden)frame=requestAnimationFrame(tick)
   motion.textContent=running?'Ⅱ':'▶'
-  motion.setAttribute('aria-label',running?'暂停函数动画':'播放函数动画')
+  motion.setAttribute('aria-label',running?'暂停字符球动画':'播放字符球动画')
 }
 const hero=canvas.parentElement
 hero.onpointermove=e=>{
-  const rect=canvas.getBoundingClientRect()
-  const start=mobile.matches?0:.45
-  const u=((e.clientX-rect.left)/rect.width-start)/(1-start)
-  pointer=u>=0&&u<=1?u:null
-  if(!running&&pointer!==null){cursor=pointer;draw()}
+  const box=canvas.getBoundingClientRect()
+  targetYaw=.32*Math.tanh((e.clientX-box.left-cx)/r)
+  targetTilt=.24*Math.tanh((e.clientY-box.top-cy)/r)
 }
-hero.onpointerleave=()=>pointer=null
+hero.onpointerleave=()=>{targetYaw=0;targetTilt=0}
 motion.hidden=false
 motion.onclick=()=>{running=!running;sync()}
 reduced.onchange=()=>{running=!reduced.matches;sync()}
-new ResizeObserver(()=>{
-  const ratio=Math.min(devicePixelRatio,2)
-  canvas.width=canvas.clientWidth*ratio
-  canvas.height=canvas.clientHeight*ratio
-  ctx.setTransform(ratio,0,0,ratio,0,0)
-  draw()
-}).observe(canvas)
+new ResizeObserver(resize).observe(canvas)
 new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()}).observe(canvas)
 document.addEventListener('visibilitychange',sync)
 sync()
