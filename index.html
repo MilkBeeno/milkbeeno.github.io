@@ -3,8 +3,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MilkBeeno · 日常与工具</title>
-<link rel="preload" href="fonts/title.ttf" as="font" type="font/ttf" crossorigin>
-<link rel="stylesheet" href="style.css?v=10">
+<style>
+/* Homepage critical styles. Title subset: Liu Jian Mao Cao, see fonts/OFL.txt. */
+@font-face{font-family:'Liu Jian Mao Cao';src:url('data:font/ttf;base64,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BiMGBwYnJjc2NjUmBwYjBicmJyY1NDc2NCcmJyY2NhYyFjM2NzY2JyYGBwYGMAcGJzAmNzY3NjYnNAYHBicmJy4DNzY3NjcyNDc0JycjIiYnJjY3Njc3NiMiBwYHBgYVMAYjBiMiJicmJzQ2FjMyNzYDNCYHBhcyNzYCDBwkFAwMDBgUHBwYBCQUCAQECBgECAgIDBgkBCwQDBQIFBgYOCwMFAwcDDRUNBwkIBQkBAQcGAg0EAgECBgMBAQUSEAsECAEBAQEHAgIEBwMBAQMIAQsQCgcEBwUBBgIDBwIBAQECBhAECgYHAQIDEgkGHAcSAgEBAxsHFQEMAgEBBgECAQkBAgQMBQEDAQEDAwQDAQICBAILDgUDAgYICgMIBgECAQMIAQQBAQUCBB0LCwECCQYBAgMAzwEBAgEBBQQCBwUMBgYBAQIIBwUBBQMEBQMICQIBAQEFAwIDAwMLBwIFAgYICwMCAgQFBA4FAgYCAQMDCAcBBwEDBAQEAwMBBAIGAgIFAQECAg4BAQIFAQICCQMEBQkGAgIDBQUCAQEBAwgFBQICAgMCDgMIBQYBBg8DEwIBBQECAQELBQMJBwIGBgIBAwUGAQMCAgMKBAMMDgcBBAYFBwIGAQQCAwYBBAQNBT+jAQEDCQQCBAAAAIASP+gA7gC9ACYAKYAAAE2MzIWFgYHDgMUFhcXNzY2NzY3NzYzMhYXFhUUBw4CFDMWNzYyFxYVFAcGBwYHBicwNzY1JiMGJyYmJyY2NzY3NiciBwYHBwYGBwYHBhUwFxYXFhQGBwYGBwYxBiciJicmNCcmJjU0NzY3NjE0JyYnJiY1NTc2NzYnJgciBhUwBwYGFTAHBiMmJiMiJic0NDYXFjI3NhMmIyIHBgYXFhYzMjc2AWAgFBwQBAQIBFQgDCwMFBAQGBAkIDCISBAMHBBECAwMCAQgNBgcNAwkHBgcMAwQKAQMQBwQEAgYDChEEAwMBBwkECgMPBAkLFgIKBQMFAgIIAwIDBgMEBgcDBQEIBQkDCwUDAwMFBQMjBQEGAgsEBQ0EBwkHBgIDBAIDAQIGDhoXAgEDBwUCAgIKBAUDAgC7AgIGDgUFJxYIAQMCAwMDBAMGBgcUAQQEBQkdBAgEAgIDAQIEBAECBgMBBwsBBA0BAwMDAQEDCRANEwkEAgIBAQIBCAEDCQ4DAgsRBxoRAwIJAgEDAwMFCQMCBwMEDRENCAUDAgIEAwQGBQkKBDgEAgIHAQUEEgEEBwMCCwQDBAMEAQcMP4kFDggYBwQIFxUAAMAuP94A0gDKAAlAEAA+AAAJTYzFhUwBgYjIgYVFBcXMzY3NhUUBgcGBjAHBgYnIiYnJiY3NjYlJjMyFxYWFxYUBiInJiYjMAciBjU0NzY2NSYDNhcWFxcHBgYUBwYHBhY3NhcyFxYUBiMiBgcwBgYVFDc2FxYXFgYHBgcOAiMiBjEUFhUGBgcHFRQWBhUUBwYnJicmJicmJyYzMBcWNjU0NDAmIycmJzQyMzY3NjU2NzczMjY3Njc2NCMGBwYHBgcGBwYiBiYjIicmJjIWMzI3NjUwBgYHBgcGBwYGNTQ2NzY3NjcwNjc2JgciJyYnJhcWMz4DNzY1NAcGBiMmJyImNTA3Mjc2AUgMECAUCAQIDBQIGCAoGBgMBAgQCCwIDAwUEAQECAgBoAwECBwYIAgQFAgEDCQEDAgUCBQMDJgIFBAMCAgICAgEGAwIFDwcEAQMDBwYZAgcGBhkTEgMEBAIHBgQEBAECBgMBCQIEAwMEAgEBAgIHAQEDBAICAwIIBAMFAQECCggFAgQCBgQCAQIIBwcRDRIBAQUODQYDBgEHCQQBAQEDBhANDAcMBAYDCQICBQgEDxoGAwkEAgEHDgsEAwYDCA0HFQEMAgQHCQkIBgQBBwQEEAsHAQEEAQEEAQUCAwIDBAICAwIBAwQCAwEEBQYGBAMCBQIDBAcHBgYFAQIHAQICAQUHAwEFAMUBAQECAQMDDgIEBxQKAQEDAwICAQMGAREMAQEBBwQDCQMHAQQCAgIEBAIEAQIHAQQDBRgQBQcDAQEBAgEGAwIDBAEDAwUIFgECAQIBAgQCAgcFAgEDAQoIAgEEBQIBCBcHAgICAwEGAg4NAwEFAQQBAwEBAgIBBwMLCQICFAYFAwECAgMHAQICAgIfBg8EAQUHBAIBBwEBBgYAAACADD/2APUAsAAxgDTAAABMjMyFxQHBgcGBwYVFAcGBxQHFBQxMjc2NzYzMxcXNzY3NjM2FxYWFRQGBwYGIyIHBhcWFhcWNzYWFxYWFAYHBiInMDc2JyYjIgcGIwYmJyYnJic0IyYmNTQzMjQ0MzAXFhcWFjc2Njc2NiYHBgcGBwcVFgcGFAcGBiciJycmJic0Njc2NzY1NCMwBwYGBwYHFBUGFBcWBxQGIyInJicmNDc2JjY3Njc2MDc2NzY1NAcGIwYHBgcGBgcGJyYnJjMyFxY3Njc2EyYGBwYXFjc2NzQ2NgF8CBgsCAg8FCgICAgMDAQEEBQcBBgYCAwYMDBQJBgUEBAkFAgoBBAMBAQIJAgYVFRMIBQIDAgECAQECAQEHCBESCgcJBAcFAgUCAgIEAQEBBQEBAQMDCwEDAgIGDAwMDgQDAgICAgIEBAMHAgMBAQIDCgMDAgIIAwcBAQEBAQQBAQQHAgMCAQEFAQYDAQYMDQUFAQILBgYBBBMGCggHAwEBAQIJDhIPEQYBBwMDCAEBAgEBAQCwBQEDDQkOBQcBAgILCQUDARADBwMBAgMHCwoNAQIDBgUGGQQDBwMCCAcOAgIBAQEDBAQHBgEBAQQHAwIEAgIEBAcJBwwDAQQCAQEZAgIGBgEBBBIHAwgEBAMICA4EBBQPFwYGBAQBBAcFAwQFDQMNDAYDCQEBCwQKBgQBBBEJCgMBAgMFCQYRBAMDGAUWBQEPFxIGAQICAQQDAwEDCgIDBQIGAgIBBgcHCD+HARQHDggBAQIMBBIMA==') format('truetype');font-weight:400;font-display:swap}
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#060b13;--panel:#0c1522;--line:#203043;--text:#eef6ff;--muted:#95a8bf;--a:#5be8f6;--mono:ui-monospace,Menlo,monospace}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 70% 0,#0a1525,transparent 60%) var(--bg);font:16px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",Arial,sans-serif;min-height:100vh}
+header,main,footer{width:min(90%,1160px);margin:auto}
+header,.heading,.entry,footer,.actions,.tabs{display:flex;align-items:center;justify-content:space-between}
+header{height:84px;color:var(--muted);font-size:14px}
+small,.hero span{color:var(--a)}
+a{color:inherit;text-decoration:none}
+a,button{transition:color .2s,background .2s,border-color .2s}
+a:hover,button:hover,.entry:hover i{color:var(--a)}
+h1,h2,h3,p{margin:0}
+h1{font-size:42px;line-height:1.2;margin:14px 0}
+h2{font-size:23px;letter-spacing:-.5px}
+h3{font-size:18px;font-weight:550}
+small{font:12px var(--mono);letter-spacing:2px}
+em{display:inline-block;vertical-align:middle;margin-right:7px;width:7px;height:7px;border-radius:50%;background:var(--a);box-shadow:0 0 12px #42ecf9}
+
+.hero{position:relative;isolation:isolate;display:flex;align-items:center;height:clamp(375px,38vw,505px);margin-top:22px;border-bottom:1px solid var(--line)}
+header{position:relative;z-index:1}
+.home{isolation:isolate}
+.home canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.64;transition:opacity .4s}
+.home.scrolled canvas{opacity:.46}
+.home .heading,.home .intro,.home footer{text-shadow:0 1px 5px #030811,0 0 15px #030811}
+.home .heading a{color:#bed0e5}
+.home .heading{position:relative;isolation:isolate}
+.home .heading:before{content:"";position:absolute;inset:-14px -10px;z-index:-1;background:#060b13d9;filter:blur(10px);pointer-events:none}
+.home .intro{position:relative;isolation:isolate}
+.home .intro:before{content:"";position:absolute;inset:-30px -12% -30px -20%;background:radial-gradient(ellipse,#060b13da,transparent 72%);z-index:-1;pointer-events:none}
+.home .entry{position:relative;overflow:hidden}
+.home .entry:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(160px circle at var(--px,-300px) var(--py,-300px),#62e8ff24,transparent)}
+.home .entry{background:linear-gradient(110deg,#0c1728ef,#0b1320da)}
+.home .entry:hover{background:#102137cc}
+.home .hero{border:0}
+.home .cols{margin-top:24px}
+@media(prefers-reduced-motion:reduce){.home canvas{transition:none}}
+.intro{padding-left:3%;padding-bottom:2%}
+.hero h1{font-family:"Liu Jian Mao Cao",KaiTi,cursive;font-size:clamp(56px,8vw,106px);letter-spacing:-.02em;font-weight:400;line-height:1.22;white-space:nowrap;margin:0 0 18px}
+p{color:#b6c7da}
+.hero p{font-size:17px;letter-spacing:3px;color:#a2b0c5}
+.cols{display:grid;grid-template-columns:1.12fr 1fr;gap:5%;margin:40px auto}
+.heading{margin-bottom:18px}
+.heading small{font-size:11px;margin-left:8px}
+.heading a,footer,.entry span,.entry small,i{color:var(--muted);font-size:13px}
+.heading a:hover,footer a:hover{color:var(--a)}
+.entry{border:1px solid var(--line);background:linear-gradient(110deg,#0e1a2b,#0b131f);border-radius:15px;min-height:100px;padding:14px 21px 14px 15px;gap:20px;margin-bottom:12px}
+.entry:hover{border-color:#35798b;background:#102137}
+.entry img{width:29%;height:70px;object-fit:cover;border-radius:9px}
+.entry small{font-size:12px;letter-spacing:1px}
+.entry b{display:grid;place-items:center;width:52px;height:52px;border-radius:14px;background:#10313f;color:var(--a)}
+.entry .monthly{background:#13294f;color:#81b2ff}
+.entry .cost{background:#262344;color:#bca4ff}
+i{margin-left:auto;font:20px var(--mono)}
+footer{border-top:1px solid var(--line);padding:24px 0 36px;margin-top:50px}
+:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+@media(max-width:900px){
+.cols{gap:3%}.entry{gap:12px;padding:12px;min-height:92px}.entry img{height:66px}.heading small{display:none}
+}
+@media(max-width:740px){
+header{height:68px}
+.cols{display:block;margin-top:26px}.cols section+section{margin-top:32px}
+
+.hero{height:clamp(445px,110vw,560px);align-items:start;justify-content:center;text-align:center;margin-top:0;padding-top:56px}
+.intro{padding:0}
+.hero h1{font-size:clamp(42px,15.5vw,80px);margin:0 0 9px}.hero p{font-size:14px;letter-spacing:2px}
+small{font-size:10px}h2{font-size:21px}h3{font-size:16px}.heading{margin-bottom:12px}
+form,output{padding:15px}.entry span,.entry small{font-size:12px;letter-spacing:0}.entry b{width:44px;height:44px}
+}
+</style>
 <script defer src="pulse.js?v=14"></script>
 <body class="home">
 <canvas aria-hidden="true"></canvas>
