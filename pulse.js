@@ -83,10 +83,12 @@ for(let i=order.length-1;i>0;i--){
   const j=Math.floor(Math.random()*(i+1))
   ;[order[i],order[j]]=[order[j],order[i]]
 }
+// Keep the three largest close-ups cached instead of uploading them every frame.
+const spinIds=order.filter(id=>![0,4,7].includes(id)).slice(0,3)
 const direction=()=>Math.random()<.5?-1:1
 const firstSpin=direction()
-const motions=order.map(rank=>({
-  spin:rank<8?(rank===0?firstSpin:rank===1?-firstSpin:direction())*tau/(9+Math.random()*17):0,
+const motions=order.map((rank,id)=>({
+  spin:spinIds.includes(id)?(id===spinIds[0]?firstSpin:id===spinIds[1]?-firstSpin:direction())*tau/(22+Math.random()*20):0,
   orbit:rank>=3?direction()*tau/(16+Math.random()*22):0,
   phase:Math.random()*tau,
   inclination:.34+Math.random()*.52,
@@ -96,14 +98,16 @@ const motions=order.map(rank=>({
 // Cache spherical texture coordinates and illumination independently.
 // Advancing longitude moves the surface while the terminator and rings stay fixed.
 function planetTexture(kind,base,sky){
-  const r=kind===0?144:kind===4||kind===7?108:72
-  const image=surface(r*5,r*5),g=image.getContext('2d')
-  g.translate(r*2.5,r*2.5)
+  const r=[336,152,96,112,196,108,84,240,160,84][kind]
+  const spinning=!!motions[kind].spin
+  const extent=kind===0?5:3
+  const image=surface(r*extent,r*extent),g=image.getContext('2d')
+  g.translate(image.width/2,image.height/2)
   g.rotate(kind===0?-.32:.21)
   const halo=g.createRadialGradient(0,0,r*.9,0,0,r*1.48)
   halo.addColorStop(0,sky+'55');halo.addColorStop(.36,sky+'18');halo.addColorStop(1,sky+'00')
   g.fillStyle=halo;g.fillRect(-2*r,-2*r,4*r,4*r)
-  function rings(front){
+  function rings(front,g){
     if(kind!==0)return
     const light=g.createLinearGradient(-2*r,0,2*r,0)
     light.addColorStop(0,'#83caff');light.addColorStop(.36,'#eafaff')
@@ -115,23 +119,22 @@ function planetTexture(kind,base,sky){
       const orbit=1.28+i*.005
       if(i>105&&i<114||i>155&&i<161)continue
       g.globalAlpha=(.44+.17*sin(i*4)+.12*sin(i*.61))*(i<50?i/55:i<106?1:.62)
-      g.lineWidth=1.35
+      g.lineWidth=r*.009
       g.beginPath();g.arc(0,0,r*orbit,front?0:PI,front?PI:tau);g.stroke()
     }
     g.restore()
   }
-  rings(false)
-  const back=kind===0?surface(image.width,image.height):null
-  if(!kind)back.getContext('2d').drawImage(image,0,0)
+  rings(false,g)
   const disk=surface(2*r,2*r),d=disk.getContext('2d')
   const pixels=d.createImageData(2*r,2*r)
-  const width=4*r
-  const map=new Float32Array(width*2*r)
-  const uv=new Uint32Array(4*r*r),light=new Float32Array(uv.length)
+  const width=kind===0?1024:4*r
+  const height=width/2
+  const map=new Float32Array(width*height)
+  const uv=new Float32Array(4*r*r),light=new Float32Array(uv.length)
   const rim=new Float32Array(uv.length)
   const gas=kind===0||kind===4||kind===7
-  for(let j=0;j<2*r;j++){
-    const y=(j+.5)/r-1
+  for(let j=0;j<height;j++){
+    const y=(j+.5)*2/height-1
     for(let i=0;i<width;i++){
       const longitude=tau*i/width
       const x=cos(longitude),z=sin(longitude)
@@ -143,50 +146,46 @@ function planetTexture(kind,base,sky){
         1+.17*sin(lat*26)+.07*sin(lat*91)+.12*noise(x*3,lat*182)+.22*clouds-.35*storm:
         1+.57*clouds+.23*mist(19*x+4*z,19*y+z)
     }
+  }
+  for(let j=0;j<2*r;j++){
+    const y=(j+.5)/r-1
     for(let i=0;i<2*r;i++){
       const x=(i+.5)/r-1,z2=1-x*x-y*y
       if(z2<=0)continue
       const z=sqrt(z2),sun=Math.max(0,-.72*x-.65*y+.19*z)
       const k=j*2*r+i
       const lat=.987*y-.16*z
-      uv[k]=Math.min(2*r-1,Math.floor((lat+1)*r))*width+
-        Math.floor((Math.atan2(x,.987*z+.16*y)/tau+.5)*width)
+      uv[k]=Math.min(height-1,Math.floor((lat+1)*height*.5))*width+
+        (Math.atan2(x,.987*z+.16*y)/tau+.5)*width
       light[k]=sun**.68
       rim[k]=(1-z)**3*(.14+sun)
-      pixels.data[k*4+3]=255
+      pixels.data[k*4+3]=Math.min(255,z2*r*128)
     }
   }
   function render(t){
-    const shift=Math.floor(wrap((motions[kind].phase+t*motions[kind].spin)/tau)*width)
+    const shift=wrap((motions[kind].phase+t*motions[kind].spin)/tau)*width
     const data=pixels.data
     for(let k=0;k<uv.length;k++){
       const p=k*4
       if(!data[p+3])continue
-      const index=uv[k]
-      const sample=index-shift+(index%width<shift?width:0)
-      const shade=.042+light[k]*map[sample],edge=rim[k]
+      const row=Math.floor(uv[k]/width)*width
+      let u=uv[k]-row-shift
+      if(u<0)u+=width
+      const i=Math.floor(u)
+      const a=map[row+i],b=map[row+(i+1===width?0:i+1)]
+      const shade=.042+light[k]*(a+(b-a)*(u-i)),edge=rim[k]
       data[p]=3+base[0]*shade+155*edge
       data[p+1]=8+base[1]*shade+205*edge
       data[p+2]=21+base[2]*shade+255*edge
     }
     d.putImageData(pixels,0,0)
-    if(!kind){
-      g.save();g.resetTransform()
-      g.clearRect(0,0,image.width,image.height)
-      g.drawImage(back,0,0)
-      g.restore()
-    }
+  }
+  if(!spinning){
+    render(0)
     g.drawImage(disk,-r,-r)
-    rings(true)
+    rings(true,g)
   }
-  let drawn=-1
-  return t=>{
-    if(drawn<0||(motions[kind].spin&&Math.abs(t-drawn)>.045)){
-      render(t)
-      drawn=t
-    }
-    return image
-  }
+  return {image,extent,disk:spinning?disk:null,render:spinning?render:null}
 }
 const planets=[
   planetTexture(0,[129,190,243],'#58baff'),
@@ -214,7 +213,7 @@ const courses=[
   [8, .059,-.040,.019,.702],
   [9,-.127,.106,.009,.075]
 ]
-const wrap=n=>n-Math.floor(n)
+function wrap(n){return n-Math.floor(n)}
 const fade=n=>Math.min(1,Math.max(0,n))
 function drawFlight(){
   const small=w<=740
@@ -259,14 +258,23 @@ function drawFlight(){
     const edge=id===0?2.23:1.5
     if(px+r*edge<0||px-r*edge>w||py+r*edge<0||py-r*edge>h)continue
     ctx.globalAlpha=opacity*(.98-.37*z)
-    ctx.drawImage(planets[id](time),px-2.5*r,py-2.5*r,5*r,5*r)
+    const body=planets[id],side=r*body.extent
+    ctx.drawImage(body.image,px-side/2,py-side/2,side,side)
+    if(body.render){
+      body.render(time)
+      ctx.save()
+      ctx.translate(px,py)
+      ctx.rotate(id===0?-.32:.21)
+      ctx.drawImage(body.disk,-r,-r,2*r,2*r)
+      ctx.restore()
+    }
   }
   ctx.restore()
 }
 function resize(){
   w=canvas.clientWidth;h=canvas.clientHeight
   if(!w||!h)return
-  ratio=Math.min(devicePixelRatio,1.65,Math.max(1,sqrt(3300000/(w*h))))
+  ratio=Math.min(devicePixelRatio,2,Math.max(1,sqrt(5600000/(w*h))))
   canvas.width=w*ratio;canvas.height=h*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
   seed=371
@@ -360,6 +368,7 @@ function draw(){
   for(const s of stars){
     const a=s.phase+time*.8
     const x=s.x+driftX*.72+cos(a)*2,y=s.y+driftY*.72+sin(a)*1.5
+    if(x<0||x>w||y<0||y>h)continue
     ctx.globalAlpha=.43+.32*sin(a)
     ctx.fillRect(x,y,s.size,s.size)
     if(s.size>2.33&&s.phase<1.3){
@@ -377,6 +386,7 @@ function draw(){
     const cycle=phase%1, bounce=exp(-65*(cycle-.5)**2)
     const x=d.x+driftX*(.46+z*.68)+z*(sin(phase*.53)*11+mouse.dx*22)
     const y=d.y+driftY*(.46+z*.68)+z*(cos(phase*.7)*8+mouse.dy*18-bounce*6)
+    if(x< -32||x>w+32||y< -32||y>h+32)continue
     const dist=((x-mouse.x)**2+(y-mouse.y)**2)/(radius*radius)
     const light=mouse.power*Math.max(0,1-dist)**2*d.react
     const size=d.size*(1+.18*bounce+.49*light)
@@ -390,7 +400,7 @@ function draw(){
   drawMeteor()
 }
 function tick(now){
-  if(now-last>=31){
+  if(now-last>=14){
     const dt=Math.min(now-last,65)*.001
     last=now;time+=dt
     const k=1-exp(-dt*6)
@@ -403,6 +413,7 @@ function tick(now){
 }
 function sync(){
   cancelAnimationFrame(frame)
+  last=performance.now()
   if(running&&!document.hidden)frame=requestAnimationFrame(tick)
 }
 function clearPointer(){
