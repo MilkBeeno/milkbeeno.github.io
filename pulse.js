@@ -77,9 +77,26 @@ function makeCloud(layer){
   g.putImageData(pixels,0,0)
   return c
 }
-// Cache shaded spheres and rings once. Only their positions change per frame.
+// Each visit gets a stable mix of spin-only, orbit-only and combined motion.
+const order=Array.from({length:10},(_,i)=>i)
+for(let i=order.length-1;i>0;i--){
+  const j=Math.floor(Math.random()*(i+1))
+  ;[order[i],order[j]]=[order[j],order[i]]
+}
+const direction=()=>Math.random()<.5?-1:1
+const firstSpin=direction()
+const motions=order.map(rank=>({
+  spin:rank<8?(rank===0?firstSpin:rank===1?-firstSpin:direction())*tau/(9+Math.random()*17):0,
+  orbit:rank>=3?direction()*tau/(16+Math.random()*22):0,
+  phase:Math.random()*tau,
+  inclination:.34+Math.random()*.52,
+  angle:Math.random()*PI,
+  radius:.009+Math.random()*.012
+}))
+// Cache spherical texture coordinates and illumination independently.
+// Advancing longitude moves the surface while the terminator and rings stay fixed.
 function planetTexture(kind,base,sky){
-  const r=kind===0?225:kind===4||kind===7?148:84
+  const r=kind===0?144:kind===4||kind===7?108:72
   const image=surface(r*5,r*5),g=image.getContext('2d')
   g.translate(r*2.5,r*2.5)
   g.rotate(kind===0?-.32:.21)
@@ -104,26 +121,72 @@ function planetTexture(kind,base,sky){
     g.restore()
   }
   rings(false)
+  const back=kind===0?surface(image.width,image.height):null
+  if(!kind)back.getContext('2d').drawImage(image,0,0)
   const disk=surface(2*r,2*r),d=disk.getContext('2d')
   const pixels=d.createImageData(2*r,2*r)
-  for(let j=0;j<2*r;j++)for(let i=0;i<2*r;i++){
-    const x=(i+.5)/r-1,y=(j+.5)/r-1,z2=1-x*x-y*y
-    if(z2<=0)continue
-    const z=sqrt(z2),sun=-.72*x-.65*y+.19*z
-    const clouds=mist(x*4+kind*8,y*5+z)
-    const lat=y-.16*z+.033*clouds
-    const texture=kind===0||kind===4||kind===7?1+.16*sin(lat*26)+.07*sin(lat*91)+.12*noise(x*3,lat*182)+.14*clouds:
-      1+.57*clouds+.23*mist(19*x,19*y)
-    const shade=.042+Math.max(0,sun)**.68*texture
-    const edge=(1-z)**3*(.14+Math.max(0,sun))
-    const k=(j*2*r+i)*4
-    for(let c=0;c<3;c++)pixels.data[k+c]=[3,8,21][c]+base[c]*shade+edge*[155,205,255][c]
-    pixels.data[k+3]=255
+  const width=4*r
+  const map=new Float32Array(width*2*r)
+  const uv=new Uint32Array(4*r*r),light=new Float32Array(uv.length)
+  const rim=new Float32Array(uv.length)
+  const gas=kind===0||kind===4||kind===7
+  for(let j=0;j<2*r;j++){
+    const y=(j+.5)/r-1
+    for(let i=0;i<width;i++){
+      const longitude=tau*i/width
+      const x=cos(longitude),z=sin(longitude)
+      const clouds=mist(4*x+kind*8+z,5*y+2*z)
+      const lat=y+.047*clouds+.018*sin(3*longitude+7*y)
+      const delta=Math.atan2(sin(longitude-1),cos(longitude-1))
+      const storm=exp(-9*delta**2-180*(y+.22)**2)
+      map[j*width+i]=gas?
+        1+.17*sin(lat*26)+.07*sin(lat*91)+.12*noise(x*3,lat*182)+.22*clouds-.35*storm:
+        1+.57*clouds+.23*mist(19*x+4*z,19*y+z)
+    }
+    for(let i=0;i<2*r;i++){
+      const x=(i+.5)/r-1,z2=1-x*x-y*y
+      if(z2<=0)continue
+      const z=sqrt(z2),sun=Math.max(0,-.72*x-.65*y+.19*z)
+      const k=j*2*r+i
+      const lat=.987*y-.16*z
+      uv[k]=Math.min(2*r-1,Math.floor((lat+1)*r))*width+
+        Math.floor((Math.atan2(x,.987*z+.16*y)/tau+.5)*width)
+      light[k]=sun**.68
+      rim[k]=(1-z)**3*(.14+sun)
+      pixels.data[k*4+3]=255
+    }
   }
-  d.putImageData(pixels,0,0)
-  g.drawImage(disk,-r,-r)
-  rings(true)
-  return image
+  function render(t){
+    const shift=Math.floor(wrap((motions[kind].phase+t*motions[kind].spin)/tau)*width)
+    const data=pixels.data
+    for(let k=0;k<uv.length;k++){
+      const p=k*4
+      if(!data[p+3])continue
+      const index=uv[k]
+      const sample=index-shift+(index%width<shift?width:0)
+      const shade=.042+light[k]*map[sample],edge=rim[k]
+      data[p]=3+base[0]*shade+155*edge
+      data[p+1]=8+base[1]*shade+205*edge
+      data[p+2]=21+base[2]*shade+255*edge
+    }
+    d.putImageData(pixels,0,0)
+    if(!kind){
+      g.save();g.resetTransform()
+      g.clearRect(0,0,image.width,image.height)
+      g.drawImage(back,0,0)
+      g.restore()
+    }
+    g.drawImage(disk,-r,-r)
+    rings(true)
+  }
+  let drawn=-1
+  return t=>{
+    if(drawn<0||(motions[kind].spin&&Math.abs(t-drawn)>.045)){
+      render(t)
+      drawn=t
+    }
+    return image
+  }
 }
 const planets=[
   planetTexture(0,[129,190,243],'#58baff'),
@@ -178,17 +241,25 @@ function drawFlight(){
   }
   const bodies=courses.map(([id,x,y,size,start])=>{
     const z=1-wrap(1-start+time*.033)
-    return {id,x,y,size,z}
+    const m=motions[id]
+    const opacity=fade((1-z)*8)*fade((z-.025)*20)
+    if(!m.orbit)return {id,x,y,size,z,opacity}
+    // Project a circular orbit tilted relative to the camera.
+    const a=m.phase+time*m.orbit
+    const u=m.radius*cos(a),v=m.radius*sin(a)*m.inclination
+    const depth=m.radius*sin(a)*sqrt(1-m.inclination**2)
+    return {id,size,opacity,x:x+u*cos(m.angle)-v*sin(m.angle),
+      y:y+u*sin(m.angle)+v*cos(m.angle),z:z+depth}
   }).sort((a,b)=>b.z-a.z)
-  for(const {id,x,y,size,z} of bodies){
+  for(const {id,x,y,size,z,opacity} of bodies){
     if(z<.025)continue
     const r=unit*size/z
     const px=center+w*(x+sway)/z
     const py=horizon+unit*(y+rise)/z
     const edge=id===0?2.23:1.5
     if(px+r*edge<0||px-r*edge>w||py+r*edge<0||py-r*edge>h)continue
-    ctx.globalAlpha=fade((1-z)*8)*fade((z-.025)*20)*(.98-.37*z)
-    ctx.drawImage(planets[id],px-2.5*r,py-2.5*r,5*r,5*r)
+    ctx.globalAlpha=opacity*(.98-.37*z)
+    ctx.drawImage(planets[id](time),px-2.5*r,py-2.5*r,5*r,5*r)
   }
   ctx.restore()
 }
