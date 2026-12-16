@@ -1,115 +1,133 @@
-const canvas = document.querySelector('canvas')
-const ctx = canvas.getContext('2d')
-const motion = document.querySelector('#motion')
-const reduced = matchMedia('(prefers-reduced-motion: reduce)')
-const mobile = matchMedia('(max-width:740px)')
-const {sin,cos,PI,exp} = Math
+const canvas=document.querySelector('canvas')
+const ctx=canvas.getContext('2d')
+const motion=document.querySelector('#motion')
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const {sin,cos,exp,sqrt,PI}=Math
 const tau=2*PI
-let running=!reduced.matches, frame, last=0, t=0
-let tilt=0, yaw=0, targetTilt=0, targetYaw=0
-let cx,cy,r,rows,points=[]
-const glyphs=Array.from('01{}[]<>/+=*#%&;:λπΣΔ∫∂∞φ√θαβΩ≠≈±×∇0123456789')
-const fract=x=>x-Math.floor(x)
+let running=!reduced.matches, frame, last=0, time=0
+let w,h,cx,cy,scale,ratio,seed,cloud,digits,stars
+const mouse={x:-500,y:-500,power:0,active:false,dx:0,dy:0}
+function random(){
+  seed=(Math.imul(1664525,seed)+1013904223)>>>0
+  return seed/4294967296
+}
+function normal(){return random()+random()+random()+random()-2}
+function surface(width,height){
+  const el=document.createElement('canvas')
+  el.width=width;el.height=height
+  return el
+}
+// Pre-render each digit so thousands of moving glyphs share a small texture.
+const atlas=surface(320,200)
+const ink=atlas.getContext('2d')
+ink.font='500 32px Menlo,monospace'
+ink.textAlign='center';ink.textBaseline='middle'
+;['#5a91fd','#8adfff','#b6adff','#d9f8ff','#ffffff'].forEach((color,row)=>{
+  ink.fillStyle=color
+  for(let n=0;n<10;n++)ink.fillText(n,16+n*32,21+row*40)
+})
+const tilt=-.43,ct=cos(tilt),st=sin(tilt)
+// Logarithmic spiral arms seen at an angle, with a varying vertical thickness.
+function spiral(){
+  const arm=Math.floor(random()*4)
+  const r=.008+random()**1.32*1.48
+  const a=arm*PI/2+3.9*Math.log(1+r*3.9)+.21+normal()*(arm%2?.38:.14)
+  const z=normal()*(.022+.04*r)
+  const x=r*cos(a),y=r*sin(a)*.43+z
+  return {x:x*ct-y*st,y:x*st+y*ct,z:r*sin(a)*.83-z,r,arm}
+}
+function makeCloud(){
+  const c=surface(Math.ceil(w/2),Math.ceil(h/2)),g=c.getContext('2d')
+  g.scale(.5,.5)
+  g.globalCompositeOperation='lighter'
+  function fog(x,y,r,color,alpha){
+    const glow=g.createRadialGradient(x,y,0,x,y,r)
+    glow.addColorStop(0,color);glow.addColorStop(1,color+'00')
+    g.globalAlpha=alpha;g.fillStyle=glow;g.fillRect(x-r,y-r,2*r,2*r)
+  }
+  for(let i=0;i<1450;i++){
+    const p=spiral()
+    fog(cx+p.x*scale,cy+p.y*scale,scale*(.012+.095*random()),p.arm%2?'#4937ac':p.z>0?'#0078a5':'#2252b5',.039/(1+p.r))
+  }
+  g.translate(cx,cy);g.rotate(tilt);g.scale(1,.42)
+  fog(0,0,scale*.32,'#0568a5',.46)
+  fog(0,0,scale*.125,'#65deff',.52)
+  fog(0,0,scale*.055,'#e0ffff',.72)
+  return c
+}
 function resize(){
-  const w=canvas.clientWidth,h=canvas.clientHeight
-  const ratio=Math.min(devicePixelRatio,1.6)
+  w=canvas.clientWidth;h=canvas.clientHeight
+  if(!w||!h)return
+  ratio=Math.min(devicePixelRatio,1.65,Math.max(1,sqrt(3300000/(w*h))))
   canvas.width=w*ratio;canvas.height=h*ratio
   ctx.setTransform(ratio,0,0,ratio,0,0)
-  // The sphere is anchored to the viewport, independent of document height.
-  cx=w*(mobile.matches?.5:.73)
-  cy=mobile.matches?Math.min(h*.63,Math.max(378,w*.80)):Math.min(h*.45,Math.max(340,h*.39))
-  r=mobile.matches?Math.min(w*.48,h*.30):Math.min(w*.259,h*.377)
-  rows=Math.round(Math.min(65,r*.152+12))
-  points=[]
-  for(let j=1;j<rows;j++){
-    const lat=PI*(j/rows-.5), ring=cos(lat)
-    const count=Math.round(2*rows*ring)
-    for(let i=0;i<count;i++){
-      const angle=tau*(i+.46*(j%2))/count
-      const id=points.length
-      points.push({angle,ring,y:sin(lat),id,seed:fract(sin(id*473.3)*8549.4)})
-    }
+  const narrow=w<=740
+  cx=w*(narrow?.55:.69)
+  cy=narrow?Math.min(h*.55,389):Math.min(h*.42,Math.max(290,h*.295))
+  scale=narrow?Math.max(w*.88,h*.43):Math.min(w*.55,h*.92)
+  seed=371
+  cloud=makeCloud()
+  digits=[];stars=[]
+  const count=Math.min(5500,Math.max(1400,w*h/280))
+  for(let i=0;i<count;i++){
+    const field=i<count*.34
+    const p=spiral()
+    const x=field?random()*(w+64)-32:cx+p.x*scale
+    const y=field?random()*(h+64)-32:cy+p.y*scale
+    if(x< -56||x>w+56||y< -56||y>h+56)continue
+    const depth=Math.min(1,Math.max(0,.42+p.z*.45+normal()*.37))
+    digits.push({x,y,depth,react:field?1:Math.min(1,.13+p.r*1.7)*(.42+.65*depth),size:(5.5+depth**2*13+random()*3)*(narrow?.81:1),
+      phase:random()*tau,speed:.36+random()*.96,
+      color:random()<.13?3:field?0:p.arm%2?2:1,
+      alpha:(field?.25:.64/(1+p.r))*(.24+depth+random()*.5)})
+  }
+  digits.sort((a,b)=>a.depth-b.depth)
+  for(let i=0;i<count*1.6;i++){
+    const p=spiral()
+    stars.push({x:cx+p.x*scale,y:cy+p.y*scale,phase:random()*tau,size:.35+random()**3*1.55})
   }
   draw()
 }
 function draw(){
-  const w=canvas.clientWidth,h=canvas.clientHeight
+  if(!cloud)return
   ctx.clearRect(0,0,w,h)
-  if(!r)return
-  ctx.save()
-  // A sparse field of drifting points extends across the full background.
-  ctx.fillStyle='#9ccffc'
-  for(let i=1;i<=Math.min(560,w*h/4300);i++){
-    const x=w*fract(i*.754877666)+6*sin(t*.16+i)
-    const y=h*fract(i*.56984029)+4*cos(t*.19+i)
-    const d=.6+fract(i*.4142)*1.1
-    ctx.globalAlpha=.23+.15*sin(t*.62+i*11)
-    ctx.fillRect(x,y,d,d)
+  ctx.globalAlpha=.7
+  ctx.drawImage(cloud,0,0,w,h)
+  ctx.fillStyle='#b6e9ff'
+  for(const s of stars){
+    const a=s.phase+time*.8
+    ctx.globalAlpha=.33+.26*sin(a)
+    ctx.fillRect(s.x+cos(a)*2,s.y+sin(a)*1.5,s.size,s.size)
+  }
+  const radius=Math.min(160,Math.max(96,w*.12))
+  if(mouse.power>.01){
+    const glow=ctx.createRadialGradient(mouse.x,mouse.y,0,mouse.x,mouse.y,radius)
+    glow.addColorStop(0,'#23dfff48');glow.addColorStop(.5,'#257efa25');glow.addColorStop(1,'#007cff00')
+    ctx.globalAlpha=mouse.power;ctx.fillStyle=glow;ctx.fillRect(mouse.x-radius,mouse.y-radius,2*radius,2*radius)
+  }
+  for(const d of digits){
+    const z=d.depth,phase=d.phase+time*d.speed
+    const cycle=phase%1, bounce=exp(-65*(cycle-.5)**2)
+    const x=d.x+z*(sin(phase*.53)*11+mouse.dx*22)
+    const y=d.y+z*(cos(phase*.7)*8+mouse.dy*18-bounce*6)
+    const dist=((x-mouse.x)**2+(y-mouse.y)**2)/(radius*radius)
+    const light=mouse.power*Math.max(0,1-dist)**2*d.react
+    const size=d.size*(1+.18*bounce+.49*light)
+    const n=(Math.floor(phase+.5)+Math.floor(d.phase*57))%10
+    const color=light>.52?4:light>.16?1:d.color
+    ctx.globalAlpha=Math.min(1,d.alpha*(.75+.4*bounce)+light*1.45)
+    ctx.drawImage(atlas,n*32,color*40,32,40,x-size*.4,y-size*.5,size*.8,size)
   }
   ctx.globalAlpha=1
-  ctx.translate(cx,cy)
-  const halo=ctx.createRadialGradient(0,0,.1*r,0,0,1.20*r)
-  for(const [at,color] of [[0,'#06101f'],[.74,'#071c36'],[.83,'#0b376485'],[.92,'#0a28512a'],[1,'#134ca000']])halo.addColorStop(at,color)
-  ctx.fillStyle=halo;ctx.fillRect(-r*1.4,-r*1.4,r*2.8,r*2.8)
-  function orbit(back){
-    ctx.save()
-    ctx.rotate(-.33+.045*sin(t*.58))
-    const end=back?tau:PI
-    ctx.beginPath()
-    ctx.ellipse(0,0,1.33*r,.283*r,0,end-PI,end)
-    ctx.lineWidth=.72
-    ctx.strokeStyle=back?'#5f9aff47':'#92eaff7a'
-    ctx.stroke()
-    for(let j=0;j<2;j++){
-      const a=(t*.38+.56+j*PI)%tau
-      if((a>PI)!==back)continue
-      ctx.beginPath()
-      ctx.arc(1.33*r*cos(a),.283*r*sin(a),back?1.6:2.7,0,tau)
-      ctx.shadowColor='#54faff';ctx.shadowBlur=9
-      ctx.fillStyle='#bcffff'
-      ctx.fill()
-    }
-    ctx.restore()
-  }
-  orbit(true)
-  ctx.beginPath()
-  ctx.arc(0,0,r,0,tau)
-  ctx.fillStyle='#050e1bd9'
-  ctx.fill()
-  const incline=.34+tilt+.07*sin(.58*t)
-  const ca=cos(incline),sa=sin(incline),rot=t*.21+yaw
-  const size=Math.max(7.5,PI*r/rows*.81)
-  ctx.textAlign='center';ctx.textBaseline='middle'
-  ctx.font=size+'px Menlo,monospace'
-  for(const dot of points){
-    const angle=dot.angle+rot
-    const x=dot.ring*sin(angle), z=dot.ring*cos(angle)
-    const y=dot.y*ca-z*sa, depth=dot.y*sa+z*ca
-    if(depth<-.12)continue
-    const a=x*.925+y*.38,b=y*.925-x*.38
-    const wave=b+.15*cos(4*a+t)-.16*sin(t*.9)
-    const band=exp(-wave*wave*24)
-    const phase=fract(t*.42+dot.seed*3+dot.id*.13)
-    const lift=sin(phase*PI)**6*band
-    const jump=lift*(.035+.31*dot.seed**4)
-    const px=r*a*(1+jump),py=r*b*(1+jump)-r*jump*.27
-    const bright=dot.seed*.62+.32*depth+.52*band+.13
-    const alpha=(.14+.86*Math.max(0,depth)**.44)*bright
-    ctx.globalAlpha=Math.min(1,alpha+lift*.6)
-    ctx.fillStyle=lift>.36?'#ffffff':band>.47?'#87efff':b<-.23?'#b8d8fc':a<-.34?'#6edcff':'#589dff'
-    const index=Math.floor(dot.seed*glyphs.length)+Math.floor(t*.42+dot.seed*3+dot.id*.13+.5)*13
-    ctx.fillText(glyphs[index%glyphs.length],px,py)
-  }
-  ctx.globalAlpha=1
-  orbit(false)
-  ctx.restore()
 }
 function tick(now){
-  if(now-last>=32){
-    const dt=Math.min(now-last,64)*.001
-    last=now;t+=dt
-    yaw+=(targetYaw-yaw)*(1-exp(-4*dt))
-    tilt+=(targetTilt-tilt)*(1-exp(-4*dt))
+  if(now-last>=31){
+    const dt=Math.min(now-last,65)*.001
+    last=now;time+=dt
+    const k=1-exp(-dt*6)
+    mouse.power+=((mouse.active?1:0)-mouse.power)*(1-exp(-dt*16))
+    mouse.dx+=((mouse.active?mouse.x/w-.5:0)-mouse.dx)*k
+    mouse.dy+=((mouse.active?mouse.y/h-.5:0)-mouse.dy)*k
     draw()
   }
   frame=requestAnimationFrame(tick)
@@ -118,15 +136,30 @@ function sync(){
   cancelAnimationFrame(frame)
   if(running&&!document.hidden)frame=requestAnimationFrame(tick)
   motion.textContent=running?'Ⅱ':'▶'
-  motion.setAttribute('aria-label',running?'暂停字符球动画':'播放字符球动画')
+  motion.setAttribute('aria-label',running?'暂停数字星云动画':'播放数字星云动画')
 }
-const page=document.documentElement
-page.onpointermove=e=>{
-  const box=canvas.getBoundingClientRect()
-  targetYaw=.32*Math.tanh((e.clientX-box.left-cx)/r)
-  targetTilt=.24*Math.tanh((e.clientY-box.top-cy)/r)
+function clearPointer(){
+  mouse.active=false
+  if(!running){mouse.power=0;draw()}
 }
-page.onpointerleave=()=>{targetYaw=0;targetTilt=0}
+window.addEventListener('pointermove',e=>{
+  mouse.x=e.clientX;mouse.y=e.clientY;mouse.active=true
+  if(!running){mouse.power=1;draw()}
+})
+document.documentElement.addEventListener('pointerleave',clearPointer)
+window.addEventListener('blur',clearPointer)
+window.addEventListener('pointercancel',clearPointer)
+window.addEventListener('pointerup',e=>{if(e.pointerType==='touch')clearPointer()})
+window.addEventListener('DOMContentLoaded',()=>{
+  for(const link of document.querySelectorAll('.entry')){
+    link.onpointermove=e=>{
+      const box=link.getBoundingClientRect()
+      link.style.setProperty('--px',e.clientX-box.left+'px')
+      link.style.setProperty('--py',e.clientY-box.top+'px')
+    }
+    link.onpointerleave=()=>{link.style.removeProperty('--px');link.style.removeProperty('--py')}
+  }
+})
 motion.hidden=false
 motion.onclick=()=>{running=!running;sync()}
 reduced.onchange=()=>{running=!reduced.matches;sync()}
