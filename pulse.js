@@ -1,6 +1,5 @@
 const canvas=document.querySelector('canvas')
 const ctx=canvas.getContext('2d')
-const motion=document.querySelector('#motion')
 const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 const {sin,cos,exp,sqrt,PI}=Math
 const tau=2*PI
@@ -166,8 +165,6 @@ function tick(now){
 function sync(){
   cancelAnimationFrame(frame)
   if(running&&!document.hidden)frame=requestAnimationFrame(tick)
-  motion.textContent=running?'Ⅱ':'▶'
-  motion.setAttribute('aria-label',running?'暂停星云动画':'播放星云动画')
 }
 function clearPointer(){
   mouse.active=false
@@ -191,8 +188,6 @@ window.addEventListener('DOMContentLoaded',()=>{
     link.onpointerleave=()=>{link.style.removeProperty('--px');link.style.removeProperty('--py')}
   }
 })
-motion.hidden=false
-motion.onclick=()=>{running=!running;sync()}
 reduced.onchange=()=>{running=!reduced.matches;sync()}
 new ResizeObserver(()=>{
   clearTimeout(resizeTimer)
