@@ -19,8 +19,10 @@ button{padding:6px 10px;border-radius:9px}
 button:hover{background:#ffffff12}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 a:hover,summary:hover{color:var(--accent)}
-#weather{grid-column:1/-1;background:#13233c;padding:0;border-color:#33486a}
-.scene{border-radius:21px 21px 0 0;background:linear-gradient(90deg,#0819329e,transparent 72%),url(horizon.svg) center/cover,#284970;padding:26px 36px 30px;min-height:234px}
+#weather,#weekly-weather{border-color:#33486a}
+#weather{background:#13233c;padding:0}
+.scene{border-radius:inherit;background:linear-gradient(90deg,#0819329e,transparent 72%),url(horizon.svg) center/cover,#284970;padding:26px 36px 30px;min-height:234px}
+#weather:has(#hourly:not([hidden])) .scene{border-bottom-left-radius:0;border-bottom-right-radius:0}
 #city{overflow-wrap:anywhere}
 .search{position:relative;width:202px;flex:none;z-index:3}
 form{display:flex;align-items:center;background:#0d1c376e;border:1px solid #e5edff47;border-radius:24px;padding:0 4px 0 16px}
@@ -30,7 +32,7 @@ form input:focus{outline:none}
 form button{display:grid;place-items:center;border-radius:50%}
 form input::placeholder{color:#e1e9fa}
 #cities{position:absolute;right:0;top:calc(100% + 7px);width:min(310px,80vw);background:#142440;border:1px solid #485c77;padding:7px;border-radius:14px;box-shadow:0 12px 28px #050c2199}
-#cities button,#history button{width:100%;text-align:left;font-size:14px;padding:9px}
+#cities button{width:100%;text-align:left;font-size:14px;padding:9px}
 #forecast{margin-top:12px;text-shadow:0 2px 18px #06173866}
 .temp{font:350 74px/1.2 -apple-system,BlinkMacSystemFont,sans-serif;letter-spacing:-3px}
 .reading{gap:22px}
@@ -40,7 +42,10 @@ form input::placeholder{color:#e1e9fa}
 .stats span{gap:6px}
 .stats svg{width:17px}
 #message{font-size:14px}
-#outlook{min-height:120px;display:grid;grid-template-columns:repeat(5,1fr);padding:18px 0;background:linear-gradient(110deg,#192f4c,#111d33);border-radius:0 0 21px 21px}
+#weekly-weather{margin-top:18px;padding:20px 16px 23px;background:linear-gradient(110deg,#192f4c,#111d33)}
+#weekly-heading{margin:0 12px 16px;font-size:16px}
+#outlook{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}
+.outlook-empty{grid-column:1/-1;margin:0 12px;color:var(--muted);font-size:14px}
 .day{text-align:center;display:grid;justify-items:center;gap:6px}
 .day+.day{border-left:1px solid #ffffff17}
 .day span{display:flex;align-items:center;gap:8px;color:#cfdaec;font-size:14px}
@@ -52,7 +57,7 @@ form input::placeholder{color:#e1e9fa}
 .month button{font-size:23px;padding:0 8px;color:#bfd0e8}
 .month button:nth-child(2),#date{background:#1b2a40;border:1px solid #304158;padding:6px 10px;border-radius:9px;font-size:13px}
 .days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;align-items:center;row-gap:6px;margin-top:20px}
-.days span{color:var(--muted);font-size:13px;margin-bottom:6px}
+.days>span{color:var(--muted);font-size:13px;margin-bottom:6px}
 .days button{width:36px;height:36px;padding:0;justify-self:center;position:relative;border-radius:50%}
 .days [aria-current]{box-shadow:inset 0 0 0 1px var(--accent);color:var(--accent)}
 .days .selected,#save{background:var(--accent);color:#082330;font-weight:600}
@@ -63,15 +68,45 @@ textarea::placeholder{color:#8296af}
 #save{padding:8px 25px;flex:none}
 #save:hover{background:#b6f6ff}
 details{margin-top:16px;padding-top:13px;border-top:1px solid var(--line)}
-#history{font-size:14px;color:var(--muted);margin-top:8px}
-#history button{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#history{font-size:14px;color:var(--muted);margin-top:18px}
+#memo-history{margin-top:18px}
+#history details{position:relative;margin:0 0 0 5px;padding:0 0 20px 22px;border-top:0;border-left:1px solid #394e69}
+#history details:last-child{padding-bottom:0}
+#history details:before{content:"";position:absolute;left:-5px;top:10px;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px #101b2c}
+#history summary{display:flex;align-items:center;gap:12px;list-style:none;padding:4px 0 12px;color:#edf5ff}
+#history summary::-webkit-details-marker{display:none}
+#history summary b{font-size:15px;font-weight:500}
+#history summary span{margin-left:auto;color:var(--accent);font-size:12px}
+#history summary:after{content:"⌄";color:var(--muted)}
+#history details[open] summary:after{transform:rotate(180deg)}
+#history article{position:relative;padding:40px 16px 14px;margin:0 0 10px;background:#0a1424;border:1px solid var(--line);border-radius:12px}
+#history article p{margin:0 0 8px;white-space:pre-wrap;overflow-wrap:anywhere;color:#dce7f6;line-height:1.8}
+#history .note-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+#history .note-preview.is-expanded{display:block}
+#history article button{width:auto;padding:3px 0;color:var(--accent);font-size:12px}
+#history article .delete-note{color:#ffaaaa}
+.history-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.status-legend{display:flex;align-items:center;gap:12px;font-size:11px;color:var(--muted)}
+.status-legend span{display:flex;align-items:center;gap:5px}
+.status-legend i,.note-status:before{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--status-color);flex:none}
+.expired{--status-color:#939eae}
+.completed{--status-color:#ffcd77}
+.active{--status-color:#70dba1}
+#history article .note-status{position:absolute;left:16px;top:16px;display:flex;align-items:center;color:var(--status-color)}
+.note-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+#history article .finish-note{color:#70dba1}
+#history article .void-note{color:#939eae}
+#history article .copy-note{position:absolute;right:16px;top:9px;padding:3px 0;color:#8591a3}
+.completed-date{margin-left:auto;color:var(--muted);font-size:11px}
+.note-status:before{content:""}
+#new-note{margin-right:8px;color:var(--accent);font-size:13px}
 footer{padding:24px 0 36px;font-size:12px;flex-wrap:wrap}
 @media(max-width:900px){section{padding:20px}main{gap:14px}.scene{padding:22px 25px}}
 @media(max-width:740px){
 main{grid-template-columns:100%}header{height:68px}h1,h2{font-size:18px}time,header a{font-size:12px}
 .scene{padding:18px 16px;min-height:208px;background-position:64% center}
 .temp{font-size:57px}.search{width:42%}.stats{font-size:13px;gap:14px}
-#outlook{font-size:13px;min-height:114px;padding:14px 0}.day{gap:4px}.day span{flex-direction:column;gap:3px;font-size:12px}.day i{margin-left:4px}
+.day{gap:4px;font-size:13px}.day span{flex-direction:column;gap:3px;font-size:12px}.day i{margin-left:4px}
 section{padding:18px;border-radius:18px}.month button{padding:0 5px}
 .days{row-gap:4px}.days button{width:33px;height:33px}
 #memo h2{gap:5px}.actions{font-size:13px}
@@ -83,9 +118,11 @@ body:not([data-page="weather"]):not([data-page="tools"]) :is(main,header,footer)
 .directory:before{content:"/";margin:0 4px;color:#708399}
 #weather .scene{min-height:265px}
 #forecast{margin-top:26px}
-#outlook{padding:25px 0}
 #calendar .days{row-gap:10px}
-#calendar .days button{width:46px;height:46px;font-size:17px}
+#calendar .days button{display:grid;place-content:center;gap:2px;width:min(68px,100%);height:58px;padding-bottom:5px;border-radius:12px;font-size:17px;line-height:1.15}
+.lunar-day{position:relative;justify-self:center;color:var(--muted);font-size:11px;white-space:nowrap}
+.lunar-month{position:absolute;left:calc(100% + 2px);top:-7px;color:#ffcd77;font-size:9px;font-weight:600;line-height:1;white-space:nowrap}
+[aria-current="date"] .lunar-day{color:inherit}
 .catalog{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .entry{display:block;position:relative;border:1px solid var(--line);padding:28px 24px 34px;border-radius:20px;background:radial-gradient(ellipse at 0 0,#153447,transparent 80%),#101b2c}
 .entry:nth-child(2){background:radial-gradient(ellipse at 0 0,#193359,transparent 80%),#101b2c}
@@ -100,15 +137,16 @@ body:not([data-page="weather"]):not([data-page="tools"]) :is(main,header,footer)
 @media(max-width:740px){
 .directory{display:none}
 .catalog{grid-template-columns:1fr;gap:14px}.entry{padding:22px 16px;display:flex;gap:16px;align-items:center}.entry h3{margin:0;font-size:18px}.entry b{width:48px;height:48px}.entry i{position:static;margin-left:auto}
-#calendar .days button{width:clamp(32px,10vw,44px);height:clamp(32px,10vw,44px);font-size:15px}
-#weather .scene{min-height:225px}#forecast{margin-top:15px}#outlook{padding:16px 0}
+#calendar .days button{width:min(44px,100%);height:54px;font-size:15px}
+.lunar-day{font-size:10px}
+#weather .scene{min-height:225px}#forecast{margin-top:15px}
 }
 .more{position:absolute;right:6px;top:100%;font-size:12px}
 #cities{z-index:1}
 #forecast{pointer-events:none}
 @media(max-width:740px){.more{top:100%;right:0;padding:4px}.reading{gap:10px}.reading small{font-size:11px}}
 
-#hourly{padding:20px 16px 14px;background:linear-gradient(115deg,#162a46,#101d34);border-bottom:1px solid #30425d}
+#hourly{padding:20px 16px 14px;background:linear-gradient(115deg,#162a46,#101d34);border-radius:inherit;border-top-left-radius:0;border-top-right-radius:0}
 .hour-heading{display:flex;align-items:center;gap:14px;margin:0 12px 12px;font-size:12px;color:#acb3bf}
 .hour-heading h3{font-size:16px;color:#f4f8ff;margin:0 auto 0 0}
 .hour-heading span:last-child{color:var(--accent)}
@@ -130,4 +168,12 @@ body:not([data-page="weather"]):not([data-page="tools"]) :is(main,header,footer)
 #hourly{padding:16px 8px 10px}
 .hour-heading{gap:9px;margin-inline:6px;font-size:11px}
 .hour-heading h3{font-size:14px}
+#weekly-weather{margin-top:14px;padding:16px}
+#weekly-heading{margin:0 0 8px}
+#outlook{grid-template-columns:1fr}
+.outlook-empty{margin:0}
+.day{grid-template-columns:1fr 1.4fr 1fr;align-items:center;justify-items:start;gap:8px;padding:8px 0}
+.day+.day{border-left:0;border-top:1px solid #ffffff17}
+.day span{flex-direction:row;gap:6px}
+.day-temperatures{justify-self:end;white-space:nowrap}
 }

@@ -14,6 +14,17 @@
     location.replace(target+'.html?v=desk3')
     return
   }
+  const memoPrefix='milkbeeno.memo.'
+  function readMemoRecords(){
+    const records=[]
+    for(const recordKey of Object.keys(localStorage)){
+      const match=/^milkbeeno\.memo\.(\d{4}-\d{2}-\d{2})(?:\.|$)/.exec(recordKey)
+      if(!match)continue
+      const text=localStorage.getItem(recordKey)
+      if(text)records.push({recordKey,date:match[1],text})
+    }
+    return records
+  }
   function sky(code){
     if(code===0)return '晴'
     if(code<=3)return ['晴','晴间多云','多云','阴'][code]
@@ -27,17 +38,19 @@
     return '雷暴'
   }
 
+  const defaultCity=['深圳',22.54,114.06]
+  function forecastCity(){
+    try{
+      const city=JSON.parse(localStorage.getItem('milkbeeno.city'))
+      if(Array.isArray(city)&&city.length===3&&typeof city[0]==='string'&&city.slice(1).every(Number.isFinite))return city
+    }catch{}
+    return defaultCity
+  }
+
   function localWeather(output){
-    if(!navigator.geolocation){
-      output.textContent='当前环境不支持定位'
-      return
-    }
-    output.textContent='正在定位…'
-    navigator.geolocation.getCurrentPosition(async ({coords})=>{
+    async function showWeather(latitude,longitude,name){
       output.textContent='正在获取天气…'
-      const locationParams=new URLSearchParams({
-        latitude:coords.latitude.toFixed(2),longitude:coords.longitude.toFixed(2)
-      })
+      const locationParams=new URLSearchParams({latitude,longitude})
       const controller=new AbortController()
       const timeout=setTimeout(()=>controller.abort(),8000)
       async function read(url){
@@ -45,7 +58,7 @@
         if(!response.ok)throw new Error('HTTP '+response.status)
         return response.json()
       }
-      const city=read('https://api.bigdatacloud.net/data/reverse-geocode-client?'+locationParams+'&localityLanguage=zh')
+      const city=name||read('https://api.bigdatacloud.net/data/reverse-geocode-client?'+locationParams+'&localityLanguage=zh')
         .then(place=>place.city||place.locality||place.principalSubdivision||'本地')
         .catch(()=>'本地')
       try{
@@ -53,7 +66,7 @@
         const {temperature_2m:temp,weather_code:code}=current
         if(!Number.isFinite(temp)||!Number.isInteger(code))throw new Error('Missing weather')
         const conditions=sky(code)+' '+Math.round(temp)+'°C'
-        output.textContent='本地 · '+conditions
+        if(!name)output.textContent='本地 · '+conditions
         output.textContent=await city+' · '+conditions
       }catch{
         controller.abort()
@@ -61,14 +74,38 @@
       }finally{
         clearTimeout(timeout)
       }
-    },error=>{
-      output.textContent=error.code===1?'允许定位后可查看天气':'定位失败，暂无法显示天气'
-    },{maximumAge:300000,timeout:10000})
+    }
+    function locationUnavailable(){
+      const [name,latitude,longitude]=forecastCity()
+      output.title='定位不可用，显示预报城市'
+      showWeather(latitude,longitude,name.split(' · ')[0])
+    }
+    if(!navigator.geolocation){
+      locationUnavailable()
+      return
+    }
+    output.textContent='正在定位…'
+    navigator.geolocation.getCurrentPosition(({coords})=>{
+      showWeather(coords.latitude.toFixed(2),coords.longitude.toFixed(2))
+    },locationUnavailable,{maximumAge:300000,timeout:10000})
   }
-  const output=$('#local-weather')
-  if(output)localWeather(output)
-  if(page==='home')return
-  $('time').textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
+  const date=$(page==='home'?'#local-date':'header time')
+  if(date)date.textContent=new Date().toLocaleDateString('zh-CN',{month:'long',day:'numeric',weekday:'long'})
+  if(page==='home'){
+    function updateMemoCount(){
+      const summary=$('#memo-count')
+      if(!summary)return
+      try{
+        const count=readMemoRecords().length
+        summary.textContent=count?'共'+count+'条记录':'随手记下想法与代办'
+      }catch{summary.textContent='随手记下想法与代办'}
+    }
+    updateMemoCount()
+    window.addEventListener('pageshow',updateMemoCount)
+    window.addEventListener('storage',updateMemoCount)
+    localWeather($('#local-weather'))
+    return
+  }
   if(page==='tools'){
     function redirect(){
       const hash=location.hash.slice(1)
@@ -79,8 +116,8 @@
     return
   }
   if(page==='weather'){
-    const forecast=$('#forecast'), cities=$('#cities'), input=$('#lookup input')
-    const examples=[['北京',39.90,116.41],['上海',31.22,121.46],['广州',23.13,113.26],['深圳',22.54,114.06],['新加坡',1.29,103.85]]
+    const forecast=$('#forecast'), outlook=$('#outlook'), cities=$('#cities'), input=$('#lookup input')
+    const examples=[['北京',39.90,116.41],['上海',31.22,121.46],['广州',23.13,113.26],defaultCity,['新加坡',1.29,103.85]]
     function choices(list){
       cities.replaceChildren(...list.map(city=>button(city[0],()=>weather(...city))))
     }
@@ -189,7 +226,7 @@
         $('.more')?.remove()
         input.value=''
       }
-      const params=new URLSearchParams({latitude,longitude,timezone:'auto',forecast_days:5,
+      const params=new URLSearchParams({latitude,longitude,timezone:'auto',forecast_days:7,
         current:'temperature_2m,weather_code,relative_humidity_2m,wind_speed_10m',
         hourly:'temperature_2m,weather_code,is_day',
         daily:'weather_code,temperature_2m_min,temperature_2m_max'})
@@ -216,43 +253,50 @@
           weather(name,latitude,longitude,true)
         }
         refresh=setTimeout(update,3600000-localTime%3600000+1000)
-        $('#outlook').replaceChildren()
-        d.time.forEach((date,i)=>{
+        const days=d.time.map((date,i)=>{
           const day=document.createElement('div')
           day.className='day'
           const code=d.weather_code[i]
           const icon=weatherIcon(code)
-          day.innerHTML='<b></b><span><svg viewBox="0 0 24 24">'+icon+'</svg></span><div></div>'
+          day.innerHTML='<b></b><span><svg viewBox="0 0 24 24" aria-hidden="true">'+icon+'</svg></span><div class="day-temperatures"></div>'
           day.querySelector('b').textContent=i?date.slice(5).replace('-','/'):'今天'
           day.querySelector('span').append(sky(code))
           const min=document.createElement('i')
           min.textContent=Math.round(d.temperature_2m_min[i])+'°'
-          day.querySelector('div').append(Math.round(d.temperature_2m_max[i])+'°',min)
-          $('#outlook').append(day)
+          day.querySelector('.day-temperatures').append(Math.round(d.temperature_2m_max[i])+'°',min)
+          return day
         })
+        outlook.replaceChildren(...days)
       })
     }
-    let initial=examples[3]
-    try{
-      const city=JSON.parse(localStorage.getItem('milkbeeno.city'))
-      if(Array.isArray(city)&&typeof city[0]==='string'&&city.slice(1).every(Number.isFinite))initial=city
-    }catch{}
-    weather(...initial)
+    weather(...forecastCity())
     return
   }
 
   const field=$('#date'),note=$('#note'),status=$('#status'),history=$('#history')
-  const key='milkbeeno.memo.'
+  const key=memoPrefix
   const pad=n=>String(n).padStart(2,'0')
   const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())
   const today=()=>iso(new Date())
   let selected=today(),month=new Date(),dirty=false
-  function saved(date){
-    try{return localStorage.getItem(key+date)||''}catch{return ''}
-  }
   if(page==='calendar'){
+    const lunarFormat=new Intl.DateTimeFormat('zh-CN-u-ca-chinese',{
+      timeZone:'UTC',month:'long',day:'numeric',numberingSystem:'latn'
+    })
+    const lunarDays=[
+      '初一 初二 初三 初四 初五 初六 初七 初八 初九 初十',
+      '十一 十二 十三 十四 十五 十六 十七 十八 十九 二十',
+      '廿一 廿二 廿三 廿四 廿五 廿六 廿七 廿八 廿九 三十'
+    ].join(' ').split(' ')
+    const lunarMonths={
+      正月:1,一月:1,二月:2,三月:3,四月:4,五月:5,六月:6,
+      七月:7,八月:8,九月:9,十月:10,十一月:11,冬月:11,十二月:12,腊月:12
+    }
     function calendar(){
       const year=month.getFullYear(),m=month.getMonth()
+      const currentDate=today()
+      let recordedDates=new Set()
+      try{recordedDates=new Set(readMemoRecords().map(record=>record.date))}catch{}
       $('.month h2').textContent=year+' 年 '+(m+1)+' 月'
       const grid=$('.days')
       grid.replaceChildren()
@@ -266,9 +310,24 @@
       for(let i=1;i<=new Date(year,m+1,0).getDate();i++){
         const date=iso(new Date(year,m,i))
         const b=button(i,()=>location.href='memo.html?v=desk3&date='+date)
-        b.classList.toggle('has-note',!!saved(date))
-        if(date===today())b.setAttribute('aria-current','date')
-        b.setAttribute('aria-label',date+(saved(date)?' 已有备忘录':' 写备忘录'))
+        const parts=lunarFormat.formatToParts(new Date(date+'T00:00:00Z'))
+        const lunarMonth=parts.find(part=>part.type==='month').value
+        const lunarDay=lunarDays[Number(parts.find(part=>part.type==='day').value)-1]
+        const label=document.createElement('span')
+        label.className='lunar-day'
+        label.textContent=lunarDay
+        if(lunarDay==='初一'){
+          const monthNumber=lunarMonths[lunarMonth.replace('闰','')]
+          const monthLabel=document.createElement('span')
+          monthLabel.className='lunar-month'
+          monthLabel.textContent=(lunarMonth.startsWith('闰')?'闰':'')+monthNumber+'月'
+          label.append(monthLabel)
+        }
+        b.append(label)
+        const hasNote=recordedDates.has(date)
+        b.classList.toggle('has-note',hasNote)
+        if(date===currentDate)b.setAttribute('aria-current','date')
+        b.setAttribute('aria-label',date+' 农历'+lunarMonth+lunarDay+(hasNote?' 已有备忘录':' 写备忘录'))
         grid.append(b)
       }
     }
@@ -277,52 +336,231 @@
       calendar()
     })
     window.addEventListener('pageshow',calendar)
+    window.addEventListener('storage',calendar)
     calendar()
     return
   }
-  function openNote(date){
+  let editingKey=null
+  const completionKey=recordKey=>'milkbeeno.completed.'+recordKey
+  function canEditRecord(recordKey){
+    if(localStorage.getItem(recordKey)===null)return false
+    const state=localStorage.getItem(completionKey(recordKey))
+    return state?.startsWith('void')||!state&&recordKey.slice(key.length,key.length+10)>=today()
+  }
+  function updateNotePreviews(){
+    for(const content of history.querySelectorAll('details[open] .note-preview')){
+      const toggle=content.parentElement.querySelector('.toggle-note')
+      toggle.hidden=content.scrollHeight<=parseFloat(getComputedStyle(content).lineHeight)*3+1
+    }
+  }
+  new ResizeObserver(updateNotePreviews).observe(history)
+  history.addEventListener('toggle',updateNotePreviews,true)
+  function openNote(date,recordKey=null){
+    if(recordKey&&!canEditRecord(recordKey)){
+      status.textContent='已完成或已过期的记录无法编辑'
+      return
+    }
     if(!date||!/^\d{4}-\d\d-\d\d$/.test(date)||dirty&&!save()){
       field.value=selected
       return
     }
-    selected=field.value=date
-    note.value=saved(date)
-    status.textContent=note.value?'已载入记录':''
-    window.history.replaceState(null,'','?v=desk3&date='+date)
-    $('textarea').focus()
+    selected=field.value=date<today()?today():date
+    editingKey=recordKey
+    note.value=recordKey?localStorage.getItem(recordKey)||'':''
+    dirty=false
+    $('#new-note').hidden=!recordKey
+    status.textContent=recordKey?'正在编辑记录':''
+    window.history.replaceState(null,'','?v=desk3&date='+selected)
+    note.focus()
   }
   function list(){
+    const expanded=new Set([...history.querySelectorAll('details[open]')].map(item=>item.dataset.date))
+    const expandedNotes=new Set([...history.querySelectorAll('article:has(.is-expanded)')].map(item=>item.dataset.recordKey))
     history.replaceChildren()
     try{
-      const dates=Object.keys(localStorage).filter(k=>k.startsWith(key)).sort().reverse()
-      for(const k of dates){
-        const date=k.slice(key.length)
-        history.append(button(date+'　'+saved(date).slice(0,48),()=>openNote(date)))
+      const groups=new Map()
+      const records=readMemoRecords().sort((a,b)=>b.recordKey.localeCompare(a.recordKey))
+      for(const record of records){
+        if(!groups.has(record.date))groups.set(record.date,[])
+        groups.get(record.date).push(record)
       }
-      if(!dates.length)history.textContent='还没有记录'
+      for(const [date,records] of groups){
+        const group=document.createElement('details')
+        group.dataset.date=date
+        group.open=expanded.has(date)
+        const summary=document.createElement('summary')
+        const title=document.createElement('b')
+        title.textContent=date.replaceAll('-',' / ')
+        const count=document.createElement('span')
+        count.textContent=records.length+'条记录'
+        summary.append(title,count)
+        group.append(summary)
+        for(const {recordKey,text} of records){
+          const record=document.createElement('article')
+          record.dataset.recordKey=recordKey
+          const completedAt=localStorage.getItem(completionKey(recordKey))
+          const voided=completedAt?.startsWith('void')
+          const completed=!!completedAt&&!voided
+          const expired=!voided&&!completed&&date<today()
+          const state=completed?'completed':voided||expired?'expired':'active'
+          const stateLabel=completed?'已完成':voided?'已作废':expired?'已过期':'进行中'
+          const completion=document.createElement('span')
+          completion.setAttribute('aria-label',stateLabel)
+          completion.title=stateLabel
+          completion.className='note-status '+state
+          const finish=button('完成',()=>{
+            try{
+              localStorage.setItem(completionKey(recordKey),today())
+              if(editingKey===recordKey){
+                editingKey=null
+                note.value=''
+                dirty=false
+                $('#new-note').hidden=true
+              }
+              list()
+            }catch{status.textContent='状态保存失败，请检查浏览器存储设置。'}
+          })
+          finish.className='finish-note'
+          const invalidate=button('作废',()=>{
+            try{
+              localStorage.setItem(completionKey(recordKey),'void:'+today())
+              list()
+            }catch{status.textContent='状态保存失败，请检查浏览器存储设置。'}
+          })
+          invalidate.className='void-note'
+          const content=document.createElement('p')
+          content.className='note-preview'
+          content.textContent=text
+          const copy=button('复制',async ()=>{
+            try{
+              await navigator.clipboard.writeText(text)
+              copy.textContent='已复制'
+              status.textContent='已复制全文'
+              setTimeout(()=>{copy.textContent='复制'},1500)
+            }catch{
+              status.textContent='复制失败，请允许剪贴板访问后重试'
+            }
+          })
+          copy.className='copy-note'
+          copy.setAttribute('aria-label','复制备忘录全文')
+          const toggle=button('展开',()=>{
+            const expanded=content.classList.toggle('is-expanded')
+            toggle.textContent=expanded?'收起':'展开'
+            toggle.setAttribute('aria-expanded',String(expanded))
+          })
+          toggle.className='toggle-note'
+          toggle.hidden=true
+          const isExpanded=expandedNotes.has(recordKey)
+          content.classList.toggle('is-expanded',isExpanded)
+          toggle.textContent=isExpanded?'收起':'展开'
+          toggle.setAttribute('aria-expanded',String(isExpanded))
+          const remove=button('删除',()=>{
+            if(!confirm('确定删除这条备忘录？'))return
+            try{
+              localStorage.removeItem(recordKey)
+              localStorage.removeItem(completionKey(recordKey))
+              if(editingKey===recordKey){
+                editingKey=null
+                note.value=''
+                dirty=false
+                $('#new-note').hidden=true
+              }
+              status.textContent='已删除记录'
+              list()
+            }catch{status.textContent='删除失败，请检查浏览器存储设置。'}
+          })
+          remove.className='delete-note'
+          const actions=document.createElement('div')
+          actions.className='note-actions'
+          actions.append(toggle)
+          if(!completed&&!expired)actions.append(button('编辑',()=>openNote(date,recordKey)))
+          if(!completed&&!expired&&!voided)actions.append(finish,invalidate)
+          actions.append(remove)
+          if(completed||voided){
+            const finishedDate=document.createElement('span')
+            finishedDate.className='completed-date'
+            const updatedAt=voided?completedAt.slice(5):completedAt
+            finishedDate.textContent=!updatedAt||updatedAt==='true'?'更新时间未记录':'更新于 '+updatedAt.replaceAll('-','/')
+            actions.append(finishedDate)
+          }
+          record.append(completion,copy,content,actions)
+          group.append(record)
+        }
+        history.append(group)
+      }
+      if(!groups.size)history.textContent='还没有记录'
     }catch{status.textContent='浏览器不允许本地存储'}
   }
   function save(){
+    field.min=today()
+    if(!field.value||!field.checkValidity()||field.value<today()){
+      status.textContent='请选择今天或未来的日期'
+      field.reportValidity()
+      return false
+    }
+    selected=field.value
     try{
+      if(editingKey&&!canEditRecord(editingKey)){
+        status.textContent='已完成或已过期的记录无法编辑，请新建记录'
+        return false
+      }
       const text=note.value.trim()
-      if(text)localStorage.setItem(key+selected,note.value)
-      else if(saved(selected)){
-        if(!confirm('删除 '+selected+' 的备忘录？'))return false
-        localStorage.removeItem(key+selected)
+      if(!text){
+        if(editingKey){
+          if(!confirm('删除这条备忘录？'))return false
+          localStorage.removeItem(editingKey)
+          localStorage.removeItem(completionKey(editingKey))
+        }
+      }else{
+        const recordKey=key+selected+'.'+Date.now()+'.'+crypto.randomUUID()
+        localStorage.setItem(recordKey,note.value)
+        if(editingKey&&recordKey!==editingKey){
+          try{
+            localStorage.removeItem(editingKey)
+          }
+          catch{
+            localStorage.removeItem(recordKey)
+            localStorage.removeItem(completionKey(recordKey))
+            throw Error('无法更新记录日期')
+          }
+          localStorage.removeItem(completionKey(editingKey))
+        }
       }
       dirty=false
-      status.textContent=text?'已保存到本机':'当前日期暂无记录'
+      editingKey=null
+      note.value=''
+      $('#new-note').hidden=true
+      status.textContent=text?'已保存，可继续添加记录':''
       list()
       return true
     }catch{status.textContent='保存失败，请复制内容并检查浏览器存储设置。';return false}
   }
+  $('#new-note').onclick=()=>openNote(selected)
+  window.addEventListener('storage',list)
+  window.addEventListener('pageshow',list)
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden)return
+    field.min=today()
+    list()
+  })
   note.oninput=()=>{dirty=true;status.textContent='尚未保存'}
   window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}})
-  field.onchange=()=>openNote(field.value)
+  field.min=today()
+  field.onchange=()=>{
+    field.min=today()
+    if(!field.value||!field.checkValidity()||field.value<today()){
+      field.value=selected<today()?today():selected
+      status.textContent='请选择今天或未来的日期'
+      return
+    }
+    selected=field.value
+    dirty=dirty||!!note.value||!!editingKey
+    status.textContent=dirty?'日期已修改，保存后更新记录':''
+    window.history.replaceState(null,'','?v=desk3&date='+selected)
+  }
   $('#save').onclick=save
   const query=new URLSearchParams(location.search).get('date')
-  if(query&&/^\d{4}-\d{2}-\d{2}$/.test(query)&&iso(new Date(query+'T12:00:00'))===query)selected=query
+  if(query&&/^\d{4}-\d{2}-\d{2}$/.test(query)&&iso(new Date(query+'T12:00:00'))===query&&query>=today())selected=query
   field.value=selected
-  note.value=saved(selected)
   list()
 })()

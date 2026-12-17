@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>奶盖配红茶 · 备忘录</title>
-<link rel="stylesheet" href="desk.css">
-<script defer src="daily.js?v=3"></script>
+<link rel="stylesheet" href="desk.css?v=20">
+<script defer src="daily.js?v=32"></script>
 </head>
 <body data-page="memo">
 <header><a href="index.html?v=desk3" aria-label="返回首页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首页</a><a class="directory" href="tools.html?v=desk3">全部工具</a><h1>备忘录</h1><time></time></header>
@@ -14,8 +14,10 @@
 <div class="bar"><h2><svg viewBox="0 0 24 24"><path d="M14 3H5Q3 3 3 5V19Q3 21 5 21H19Q21 21 21 19V11M8 16L9 12L18 3Q19 2 21 4Q22 5 21 6L12 15ZM16 5L19 8"/></svg>备忘录</h2>
 <input id="date" type="date" aria-label="选择备忘录日期"></div>
 <textarea id="note" rows="9" placeholder="今天，有什么想记下的？" aria-label="备忘录内容"></textarea>
-<div class="bar actions"><span id="status" role="status"></span><button id="save">保存</button></div>
-<details open><summary>历史记录</summary><div id="history"></div></details>
+<div class="bar actions"><span id="status" role="status"></span><div><button id="new-note" hidden>新建记录</button><button id="save">保存</button></div></div>
+</section>
+<section id="memo-history" aria-labelledby="history-heading">
+<div class="history-heading"><h2 id="history-heading">历史记录</h2><div class="status-legend" aria-label="记录状态说明"><span><i class="expired"></i>已过期</span><span><i class="completed"></i>已完成</span><span><i class="active"></i>进行中</span></div></div><div id="history"></div>
 </section>
 </main>
 <footer><span>备忘录仅保存在当前浏览器，清除网站数据后会丢失。</span><a href="tools.html?v=desk3">更多工具 ↗</a></footer>

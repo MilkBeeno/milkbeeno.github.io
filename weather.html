@@ -4,13 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>奶盖配红茶 · 天气</title>
-<link rel="stylesheet" href="desk.css?v=5">
-<script defer src="daily.js?v=5"></script>
+<link rel="stylesheet" href="desk.css?v=20">
+<script defer src="daily.js?v=32"></script>
 </head>
 <body data-page="weather">
 <header><a href="index.html?v=desk3" aria-label="返回首页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首页</a><a class="directory" href="tools.html?v=desk3">全部工具</a><h1>天气</h1><time></time></header>
 <main>
-<section id="weather" aria-label="天气">
+<section id="weather" aria-label="当前城市今日天气">
 <div class="scene">
 <div class="bar">
 <h2><svg viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.6"/></svg><span id="city">深圳</span></h2>
@@ -26,7 +26,10 @@
 <div class="hour-heading"><h3>今日 24 小时</h3><span>已过去</span><span>当前及之后</span></div>
 <div class="hour-scroll" tabindex="0" aria-label="当地时间逐小时天气，可横向滚动"><div class="hour-chart"></div></div>
 </div>
-<div id="outlook" aria-label="五日预报"></div>
+</section>
+<section id="weekly-weather" aria-labelledby="weekly-heading">
+<h2 id="weekly-heading">未来 7 天</h2>
+<div id="outlook"><p class="outlook-empty">暂无预报数据</p></div>
 </section>
 </main>
 <footer><span>天气 <a href="https://open-meteo.com/">Open-Meteo</a> · 城市 <a href="https://www.geonames.org/">GeoNames</a></span><a href="tools.html?v=desk3">更多工具 ↗</a></footer>
