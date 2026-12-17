@@ -30,3 +30,19 @@ test('only created issue comments can publish; PR comments cannot', () => {
   const edited = event(); edited.action = 'edited'; assert.throws(() => moderate(edited, []));
   const pr = event(); pr.issue.pull_request = {}; assert.throws(() => moderate(pr, []));
 });
+test('local images become immutable GitHub asset paths only after approval', () => {
+  const bytes = Buffer.from([255,216,255,224,0,0]);
+  const image = 'data:image/jpeg;base64,' + bytes.toString('base64');
+  const request = event({ ...submission, html: '<p>图片</p><img src="' + image + '">' });
+  assert.throws(() => moderate({ ...request, sender: { login: 'visitor' } }, []));
+  const approved = moderate(request, []);
+  assert.equal(approved.images.length, 1);
+  assert.match(approved.images[0].filename, /^images\/submissions\/[a-f0-9]{64}\.jpg$/);
+  assert(!approved.records[0].html.includes('data:image'));
+  assert(approved.images[0].bytes.equals(bytes));
+});
+test('fake image content and executable SVG payloads cannot be stored', () => {
+  const { extractImages } = require('../scripts/moderate.cjs');
+  assert.throws(() => extractImages('<img src="data:image/jpeg;base64,PHNjcmlwdD4=">'));
+  assert.throws(() => extractImages('<img src="data:image/svg+xml;base64,PHN2Zz4=">'));
+});

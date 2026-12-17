@@ -77,7 +77,7 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
     if(indent==='2em')el.style.textIndent=indent;
    }
    if(el.tagName==='A'&&href&&/^https?:\/\//i.test(href)){el.href=href;el.rel='noopener noreferrer'}
-   if(el.tagName==='IMG'){if(src&&(/^(https?:\/\/)/i.test(src)||['gold.svg','images/wolf-of-wall-street.jpg','images/tiandao-tea.jpg'].includes(src))){el.src=src;el.alt=alt||'文章图片';el.loading='lazy'}else el.remove()}
+   if(el.tagName==='IMG'){if(src&&(/^(https?:\/\/)/i.test(src)||/^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(src)&&src.length<=30000||/^images\/submissions\/[a-f0-9]{64}\.jpg$/.test(src)||['gold.svg','images/wolf-of-wall-street.jpg','images/tiandao-tea.jpg'].includes(src))){el.src=src;el.alt=alt||'文章图片';el.loading='lazy'}else el.remove()}
   }}walk(template.content);flattenQuotes(template.content);return template.innerHTML;
  }
  function plain(html){const el=document.createElement('div');el.innerHTML=clean(html);el.querySelectorAll('p,div,h1,h2,h3,li,blockquote,br').forEach(node=>node.append(document.createTextNode('\n')));return el.textContent.trim()}
@@ -296,7 +296,41 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
    change();updateFormatButtons();
   };
  });
- for(const kind of ['link','image']){$('#insert-'+kind).onmousedown=e=>e.preventDefault();$('#insert-'+kind).onclick=()=>insert(kind)}
+ $('#insert-link').onmousedown=e=>e.preventDefault();$('#insert-link').onclick=()=>insert('link');
+ const imagePicker=document.createElement('input');imagePicker.type='file';imagePicker.accept='image/jpeg,image/png,image/webp';imagePicker.hidden=true;document.body.append(imagePicker);
+ let imageRange=null;
+ $('#insert-image').onmousedown=e=>e.preventDefault();
+ $('#insert-image').onclick=()=>{
+  if(document.activeElement===title)return;
+  const selection=window.getSelection();
+  imageRange=selection?.rangeCount&&body.contains(selection.anchorNode)?selection.getRangeAt(0).cloneRange():null;
+  imagePicker.value='';imagePicker.click();
+ };
+ imagePicker.onchange=async()=>{
+  const file=imagePicker.files[0];if(!file)return;
+  if(!['image/jpeg','image/png','image/webp'].includes(file.type)||file.size>15*1024*1024){status('请选择 15MB 以内的 JPG、PNG 或 WebP 图片。');return}
+  status('正在压缩图片…');
+  let bitmap;
+  try{
+   bitmap=await createImageBitmap(file);
+   let encoded='';
+   for(const width of [1000,800,600,400]){
+    const scale=Math.min(1,width/Math.max(bitmap.width,bitmap.height));
+    const canvas=document.createElement('canvas');canvas.width=Math.max(1,Math.round(bitmap.width*scale));canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+    const ctx=canvas.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+    for(const quality of [.8,.6,.4]){encoded=canvas.toDataURL('image/jpeg',quality);if(encoded.length<=28000)break}
+    if(encoded.length<=28000)break;
+   }
+   if(encoded.length>28000)throw Error('图片较复杂，请选择更小的图片。');
+   const image=document.createElement('img');image.src=encoded;image.alt=file.name.replace(/\.[^.]+$/,'');
+   if((clean(body.innerHTML)+image.outerHTML).length>58000){status('稿件图片容量已满，请减少图片或缩短正文。');return}
+   body.focus();const selection=window.getSelection();
+   if(imageRange&&body.contains(imageRange.commonAncestorContainer)){selection.removeAllRanges();selection.addRange(imageRange)}
+   else{const range=document.createRange();range.selectNodeContents(body);range.collapse(false);selection.removeAllRanges();selection.addRange(range)}
+   command('insertHTML',image.outerHTML+'<p><br></p>');status('图片已插入，将随稿件提交，审核通过后上传 GitHub。',5000);
+  }catch(error){status(error.message||'图片处理失败，请重试。')}finally{bitmap?.close()}
+ };
+
  body.addEventListener('paste',e=>{e.preventDefault();const text=e.clipboardData.getData('text/plain');const fragment=document.createElement('div');fragment.textContent=text;command('insertHTML',fragment.innerHTML.replace(/\n/g,'<br>'))});
  $('#journal-form').onsubmit=e=>{e.preventDefault();if(saving)return;const heading=title.value.trim(),html=clean(body.innerHTML);if(!heading){title.focus();status('请填写文章标题');return}if(!plain(html)&&!html.includes('<img')){body.focus();status('请填写文章内容');return}
   if(editId&&!read().some(item=>item.id===editId)){status('文章已被删除，无法提交修改。');return}

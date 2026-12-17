@@ -11,3 +11,7 @@
 GitHub Pages 的发布源需设为 **GitHub Actions**。工作流仅打包网站文件，不发布 scripts、tests 和工作流目录。已有 main 分支保护规则如禁止 Actions 写入，需改为经 PR 合并的数据发布流程。
 
 运行验证：`node --test tests/moderation.test.cjs`。
+
+## 本地图片
+
+编辑器图片按钮选择本机 JPG、PNG、WebP（原文件最大 15MB），压缩为 JPEG 随 JSON 稿件提交。为适配 GitHub Issue 正文上限，单张压缩后约不超过 21KB，图片和正文总容量受 60KB HTML 上限约束；不支持保留原图质量。审核通过后工作流校验 JPEG 字节签名，以内容哈希命名存入 `images/submissions/`，文章自动使用仓库路径。未经审核不写入仓库。
