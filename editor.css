@@ -1,0 +1,110 @@
+body[data-journal="editor"]{background:radial-gradient(ellipse at 50% 0,#132236 0,transparent 65%) #080e18}
+body[data-journal="editor"] header{max-width:960px;height:80px}
+body[data-journal="editor"] header a{color:#9eafc2;font-size:13px}
+body[data-journal="editor"] .journal{max-width:960px;margin:12px auto 50px}
+body[data-journal="editor"] #journal-form{position:relative;margin:0;border:1px solid #29374a;border-radius:16px;background:#101b2a;box-shadow:0 22px 80px #0003;overflow:hidden}
+body[data-journal="editor"] .editor-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:0;padding:12px 20px;border:0;border-bottom:1px solid #283548;border-radius:0;background:#152131}
+.toolbar-group{display:flex;align-items:center;gap:3px;padding-right:10px;margin-right:4px;border-right:1px solid #314054}
+.toolbar-group:last-child{border:0;padding-right:0;margin-right:0}
+body[data-journal="editor"] .editor-toolbar button{display:inline-flex;align-items:center;justify-content:center;min-width:34px;height:34px;padding:6px 8px;border:0;border-radius:6px;background:transparent;color:#b6c4d5;font:16px/1 Georgia,serif;transition:background .15s,color .15s}
+body[data-journal="editor"] .editor-toolbar button:hover{background:#2a3b50;color:#f2f7ff}
+.editor-toolbar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.editor-toolbar .type-label{font:13px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;white-space:nowrap}
+.type-heading{font:600 17px/1 sans-serif}.type-heading span{font-size:11px}
+.editor-sheet{max-width:none;margin:0 auto;padding:10px 18px 24px}
+body[data-journal="editor"] #article-title{display:block;padding:0 0 24px;border:0;border-bottom:1px solid #253246;border-radius:0;background:transparent;color:#edf3fb;font:600 clamp(26px,3vw,34px)/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:.02em}
+body[data-journal="editor"] #article-title::placeholder{color:#65778e}
+body[data-journal="editor"] #article-title:focus-visible{outline:0;border-color:#5497a6}
+body[data-journal="editor"] #article-body{min-height:380px;padding:25px 0 0;border:0;border-radius:0;background:transparent;color:#c5d0df;font-size:16px;line-height:2;caret-color:#7ee3ea}
+body[data-journal="editor"] #article-body:focus-visible{outline:0}
+body[data-journal="editor"] #article-body:empty:before{color:#65778e}
+body[data-journal="editor"] .journal-actions{margin:0;padding:18px 28px;border-top:1px solid #253246;gap:22px;background:#121e2d}
+#word-count{font-size:12px;color:#7f91a7;margin-right:auto}
+body[data-journal="editor"] .editor-cancel{color:#9aacc1;font-size:13px}
+body[data-journal="editor"] .primary{border:1px solid #79cdd6;border-radius:8px;padding:9px 22px;background:#8bdbe1;color:#112b35;font-size:13px;font-weight:600;box-shadow:0 3px 12px #0002}
+body[data-journal="editor"] .primary:hover{background:#b2edf0}
+body[data-journal="editor"] #journal-status{margin:0;padding:0 28px 12px;background:#121e2d;color:#849bb1;min-height:0;font-size:12px}
+body[data-journal="editor"] #journal-status:empty{padding:0}
+body[data-journal="editor"] footer{max-width:960px;margin-top:0;border:0;color:#667b92;font-size:12px}
+@media(max-width:740px){body[data-journal="editor"] header{height:64px}body[data-journal="editor"] .journal{width:94%;margin-top:0}.editor-sheet{padding:8px 14px 20px}body[data-journal="editor"] .editor-toolbar{padding:10px;gap:5px}.toolbar-group{padding-right:6px;margin-right:0}body[data-journal="editor"] .editor-toolbar button{min-width:32px;height:32px;padding:6px}body[data-journal="editor"] #article-body{min-height:340px}body[data-journal="editor"] .journal-actions{padding:15px 20px}body[data-journal="editor"] #journal-status{padding-left:20px;padding-right:20px}body[data-journal="editor"] footer{width:90%;gap:20px;align-items:start}}
+
+body[data-journal="editor"] .editor-toolbar button[aria-pressed="true"]{background:#2c5967;color:#c5faff;box-shadow:inset 0 0 0 1px #62c5d466}
+body[data-journal="editor"] .editor-toolbar button[aria-pressed="true"]:hover{background:#356b7a;color:#e4fdff}
+
+body[data-journal="editor"] .editor-toolbar button:disabled,
+body[data-journal="editor"] .editor-toolbar button:disabled:hover{background:transparent;color:#546174;box-shadow:none;opacity:.65;cursor:not-allowed}
+
+body[data-journal="editor"] #article-title{border-bottom:0;padding-bottom:0}
+.editor-content-area{position:relative;padding-top:6px}
+body[data-journal="editor"] #word-count{position:static;margin:0 auto 0 0;color:#7f91a7;font-size:12px;line-height:20px}
+body[data-journal="editor"] #article-body{padding-top:0}
+body[data-journal="editor"] .journal-actions{justify-content:flex-end}
+
+/* Title and body share the same horizontal writing boundaries. */
+body[data-journal="editor"] #article-title,
+body[data-journal="editor"] .editor-content-area,
+body[data-journal="editor"] #article-body{box-sizing:border-box;width:100%;min-width:0;margin-left:0;margin-right:0}
+body[data-journal="editor"] #article-title,
+body[data-journal="editor"] #article-body{padding-left:0;padding-right:0;text-align:left}
+body[data-journal="editor"] #article-body>p,
+body[data-journal="editor"] #article-body>div,
+body[data-journal="editor"] #article-body>h2,
+body[data-journal="editor"] #article-body>h3{margin-left:0;margin-right:0}
+
+body[data-journal="editor"] .editor-toolbar{border-top:0;border-bottom:0}
+body[data-journal="editor"] header .primary{font-family:inherit;cursor:pointer}
+body[data-journal="editor"] .journal-actions{padding-top:12px;padding-bottom:12px}
+
+.editor-word-count{display:flex;justify-content:flex-end;padding:0 18px 12px}
+body[data-journal="editor"] .editor-word-count #word-count{margin:0;text-align:right}
+@media(max-width:740px){.editor-word-count{padding-right:14px;padding-left:14px}}
+
+.toolbar-category,.category-options,.toolbar-history{display:flex;align-items:center;gap:4px}
+.toolbar-category[hidden],.category-options[hidden]{display:none}
+.toolbar-category{min-width:0}
+.category-options{flex-wrap:wrap;padding-left:8px;margin-left:4px;border-left:1px solid #314054}
+.toolbar-history{margin-left:auto;padding-left:12px;border-left:1px solid #314054}
+body[data-journal="editor"] .category-toggle[aria-expanded="true"]{color:#b7e9ef}
+body[data-journal="editor"] .editor-toolbar{gap:8px}
+body[data-journal="editor"] #article-body h1{font:600 28px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;margin:16px 0;letter-spacing:0}
+body[data-journal="editor"] #article-body h2{font-size:24px;line-height:1.5;margin:14px 0}
+body[data-journal="editor"] #article-body h3{font-size:20px;line-height:1.5;margin:12px 0}
+@media(max-width:740px){body[data-journal="editor"] .editor-toolbar{gap:4px}.category-options{gap:2px;padding-left:4px;margin-left:2px}.toolbar-history{padding-left:6px}}
+
+.editor-header-left{display:flex;align-items:center;gap:22px}
+body[data-journal="editor"] .editor-top-actions .toolbar-history{display:flex;gap:4px;margin:0;padding-left:18px;border-left:1px solid #314054}
+body[data-journal="editor"] .editor-top-actions .toolbar-history button{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;padding:7px;border:0;border-radius:6px;background:transparent;color:#b6c4d5;cursor:pointer}
+body[data-journal="editor"] .editor-top-actions .toolbar-history button:hover{background:#2a3b50;color:#f2f7ff}
+body[data-journal="editor"] .editor-top-actions .toolbar-history svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:740px){.editor-header-left{gap:12px}body[data-journal="editor"] .editor-top-actions .toolbar-history{padding-left:10px}}
+
+.editor-top-actions{display:flex;align-items:center;justify-content:space-between;margin:0 0 14px;gap:16px}
+body[data-journal="editor"] .editor-top-actions .toolbar-history{padding-left:0;border-left:0}
+body[data-journal="editor"] .editor-top-actions .primary{font-family:inherit;cursor:pointer}
+
+body[data-journal="editor"] #article-title,
+body[data-journal="editor"] #article-body h1,
+body[data-journal="editor"] #article-body h2,
+body[data-journal="editor"] #article-body h3{text-align:center}
+
+body[data-journal="editor"] #article-title{text-align:left}
+
+body[data-journal="editor"] .editor-toolbar .paragraph-spacing{font:12px/1 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;white-space:nowrap;padding:6px 9px}
+body[data-journal="editor"] .toolbar-category{flex-wrap:wrap}
+
+body[data-journal="editor"] .editor-toolbar .paragraph-spacing{width:34px;min-width:34px;padding:7px}
+
+/* Keep toolbar groups on one horizontally scrollable row. */
+body[data-journal="editor"] .editor-toolbar{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;max-width:100%;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:#40556b transparent}
+body[data-journal="editor"] .editor-toolbar>*,
+body[data-journal="editor"] .editor-toolbar button{flex-shrink:0}
+body[data-journal="editor"] .toolbar-category,
+body[data-journal="editor"] .category-options{flex-wrap:nowrap;flex-shrink:0}
+body[data-journal="editor"] .editor-toolbar::-webkit-scrollbar{height:4px}
+body[data-journal="editor"] .editor-toolbar::-webkit-scrollbar-thumb{background:#40556b;border-radius:4px}
+
+body[data-journal="editor"] .primary:disabled,body[data-journal="editor"] .primary:disabled:hover{background:#253345;border-color:#344357;color:#718196;box-shadow:none;cursor:not-allowed}
+
+body[data-journal="editor"] #article-body.is-empty::before{content:attr(data-placeholder);color:#65778e;pointer-events:none;position:absolute}
+
+body[data-journal="editor"] #article-title,body[data-journal="editor"] #article-body{caret-color:#fff}
