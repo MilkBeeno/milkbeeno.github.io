@@ -41,8 +41,13 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
   if(url.href.length<=7500){const go=link('前往 GitHub 提交审核',url.href);go.target='_blank';go.rel='noopener noreferrer';panel.append(go)}
   else{
    const field=document.createElement('textarea');field.readOnly=true;field.value=payload;field.rows=5;field.setAttribute('aria-label','待复制的投稿内容');
-   const copy=document.createElement('button');copy.type='button';copy.textContent='复制投稿内容';copy.onclick=async()=>{try{await navigator.clipboard.writeText(payload);copy.textContent='已复制，请粘贴到 GitHub 正文'}catch{field.focus();field.select();copy.textContent='请手动复制下方内容'}};
-   url.searchParams.delete('body');const go=link('打开 GitHub 并粘贴提交',url.href);go.target='_blank';go.rel='noopener noreferrer';panel.append(copy,field,go);
+   const instruction=document.createElement('p');instruction.textContent='长文无法通过网址自动带入。请先复制全文，再到 GitHub 正文框全选并粘贴；不要仅填写描述，否则无法发布原文。';
+   url.searchParams.set('body','请将此提示全部替换为编辑器复制的完整投稿内容（包含 JSON 代码块），再提交。');
+   const go=link('第二步：打开 GitHub，粘贴全文后提交',url.href);go.target='_blank';go.rel='noopener noreferrer';go.setAttribute('aria-disabled','true');let copied=false;
+   go.onclick=e=>{if(!copied){e.preventDefault();status('请先点击“复制完整稿件”。')}};
+   const copy=document.createElement('button');copy.type='button';copy.textContent='第一步：复制完整稿件';copy.onclick=async()=>{try{await navigator.clipboard.writeText(payload);copied=true;go.removeAttribute('aria-disabled');copy.textContent='全文已复制，请在 GitHub 正文中粘贴'}catch{field.focus();field.select();copy.textContent='复制失败，请手动复制完整稿件';const confirm=document.createElement('button');confirm.type='button';confirm.textContent='我已手动复制全文';confirm.onclick=()=>{copied=true;go.removeAttribute('aria-disabled');confirm.remove()};copy.after(confirm)}};
+   panel.append(instruction,copy,field,go);
+
   }
   const hint=document.createElement('p');hint.textContent='提交后可在 GitHub 查看审核状态。';panel.append(hint);
   document.querySelector('main').append(panel);panel.scrollIntoView({behavior:'smooth',block:'nearest'});return true;
