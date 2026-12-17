@@ -42,7 +42,7 @@ const journalSeeds=[{"id": "blue", "time": "20:16", "title": "天道", "html": "
     if(indent==='2em')el.style.textIndent=indent;
    }
    if(el.tagName==='A'&&href&&/^https?:\/\//i.test(href)){el.href=href;el.rel='noopener noreferrer'}
-   if(el.tagName==='IMG'){if(src&&(/^(https?:\/\/)/i.test(src)||['blue.svg','gold.svg','mist.svg','images/wolf-of-wall-street.jpg','images/tiandao-tea.jpg'].includes(src))){el.src=src;el.alt=alt||'文章图片';el.loading='lazy'}else el.remove()}
+   if(el.tagName==='IMG'){if(src&&(/^(https?:\/\/)/i.test(src)||['gold.svg','images/wolf-of-wall-street.jpg','images/tiandao-tea.jpg'].includes(src))){el.src=src;el.alt=alt||'文章图片';el.loading='lazy'}else el.remove()}
   }}walk(template.content);flattenQuotes(template.content);return template.innerHTML;
  }
  function plain(html){const el=document.createElement('div');el.innerHTML=clean(html);el.querySelectorAll('p,div,h1,h2,h3,li,blockquote,br').forEach(node=>node.append(document.createTextNode('\n')));return el.textContent.trim()}
@@ -68,7 +68,7 @@ const journalSeeds=[{"id": "blue", "time": "20:16", "title": "天道", "html": "
     const content=document.createElement('div');content.innerHTML=clean(item.html);
     const image=document.createElement('img');image.alt='';image.decoding='async';
     const cover=content.querySelector('img');
-    image.src=cover?cover.getAttribute('src'):['blue.svg','gold.svg','mist.svg'][index];
+    image.src=cover?cover.getAttribute('src'):['images/tiandao-tea.jpg','images/wolf-of-wall-street.jpg','gold.svg'][index];
     const caption=document.createElement('div');
     const time=document.createElement('small');time.textContent=item.time;
     const title=document.createElement('h3');title.textContent=item.title;
