@@ -1,4 +1,4 @@
-const journalSeeds=[{"id": "mist", "time": "06:10", "title": "华尔街之狼", "html": "<img src=\"images/wolf-of-wall-street.jpg\" alt=\"华尔街之狼：乔丹在游艇上举杯\"><ol><li><p><strong>开场：富人的自我介绍</strong><br>乔丹用收入、豪宅、游艇和奢侈生活介绍自己。那种把炫耀当成日常的口气，迅速建立了这个人物的荒诞感。</p></li><li><p><strong>初入华尔街：前辈的午餐“教学”</strong><br>马修·麦康纳饰演的汉纳告诉他，这份工作围绕佣金和持续交易运转，客户最终是否赚钱并不是经纪人最关心的事。这段对白把行业讽刺直接摆上桌面。</p></li><li><p><strong>推销低价股：电话里的承诺</strong><br>乔丹把风险极高的股票包装成难得的投资机会。经典之处在于话术、语气与现实之间的反差：客户听见的是希望，经纪人看见的是佣金。</p></li><li><p><strong>向员工演讲：把经济窘迫变成销售动力</strong><br>他拿账单、房租和生活压力刺激员工，鼓动他们拿起电话。这些演讲很有感染力，也暴露了他如何利用别人的焦虑。</p></li><li><p><strong>谈论财富：金钱成为衡量一切的尺度</strong><br>乔丹反复把财富与自由、地位、解决问题的能力绑定。结合全片来看，这些话既是他的信仰，也是他不断越界的借口。</p></li><li><p><strong>宣布留下：“我他妈的不走了！”</strong><br>原本像是一场告别，最后却变成集体狂欢。这句最经典的地方，是他把个人的决定演成了所有人的胜利。</p></li><li><p><strong>游艇上与探员交锋：试探与傲慢</strong><br>乔丹试图用财富和生活方式压过对方，探员则没有接受他的价值尺度。这场戏的对白张力，来自两个人都知道对方在试探什么。</p></li><li><p><strong>结尾：“把这支笔卖给我。”</strong><br>电影最后重新抛出销售问题，并把镜头转向听众。它留下的意味不只关乎销售技巧，也关乎人们为什么依然愿意向这样的人学习成功。</p></li></ol>", "publishedRevision": 2}, {"id": "blue", "time": "20:16", "title": "月亮的第二个家", "html": "<p>天黑以后，湖面比天空更忙。鱼摆一下尾巴，水里的月亮就散成几十片。</p><p>沿着小路走回去，隔几步便回一次头。每次回头，它都悄悄拼好了自己。</p><img src=\"blue.svg\" alt=\"月亮的第二个家\">"}, {"id": "gold", "time": "17:42", "title": "一湖橘子汽水", "html": "<p>夕阳落到山脊上，风忽然跑过湖面。细碎的光一颗颗冒上来，像小时候拧开玻璃瓶盖，汽水扑到手背上的那一瞬。</p><p>我在长椅上多坐了一会儿，等最后一点橘色沉到瓶底。</p><img src=\"gold.svg\" alt=\"一湖橘子汽水\">"}];
+const journalSeeds=[{"id": "blue", "time": "20:16", "title": "天道", "html": "<img src=\"images/tiandao-tea.jpg\" alt=\"《天道》丁元英品茶剧照\"><p><strong>1．看社会，有层次感</strong></p><blockquote><p>“透视社会依次有三个层面：技术、制度和文化。”</p></blockquote><p>这句适合配读书、工作思考类内容。值得琢磨的是：一个问题，除了方法和规则，还可能与人们习惯怎样思考、选择有关。<a href=\"https://www.guaze.com/taici/4795.html\">台词整理</a></p><p><strong>2．简短，适合做图片主文案</strong></p><blockquote><p>“神即道，道法自然，如来。”</p></blockquote><p>这句最有《天道》的哲思气质。结合剧中语境，可以理解为尊重事物自身的规律，减少一厢情愿。<a href=\"https://www.bilibili.com/read/cv14742431/\">相关对白整理</a></p><p><strong>3．关于做事，意思最直接</strong></p><blockquote><p>“强势文化就是遵循事物规律的文化。”</p></blockquote><p>这句的重点在“遵循规律”：判断和行动要有现实依据，光靠愿望不够。这里的“强势”是剧中特定的概念。<a href=\"https://wapbaike.baidu.com/tashuo/browse/content?id=f24f0a802c9572347f0c08a6\">对白及上下文</a></p><p><strong>如果你是想像刚才《华尔街之狼》那样，挑一句配经典剧照，我首推第二句</strong>：短、有辨识度，配丁元英沉思或品茶的画面很合适。</p>", "publishedRevision": 1}, {"id": "mist", "time": "06:10", "title": "华尔街之狼", "html": "<img src=\"images/wolf-of-wall-street.jpg\" alt=\"华尔街之狼：乔丹在游艇上举杯\"><ol><li><p><strong>开场：富人的自我介绍</strong><br>乔丹用收入、豪宅、游艇和奢侈生活介绍自己。那种把炫耀当成日常的口气，迅速建立了这个人物的荒诞感。</p></li><li><p><strong>初入华尔街：前辈的午餐“教学”</strong><br>马修·麦康纳饰演的汉纳告诉他，这份工作围绕佣金和持续交易运转，客户最终是否赚钱并不是经纪人最关心的事。这段对白把行业讽刺直接摆上桌面。</p></li><li><p><strong>推销低价股：电话里的承诺</strong><br>乔丹把风险极高的股票包装成难得的投资机会。经典之处在于话术、语气与现实之间的反差：客户听见的是希望，经纪人看见的是佣金。</p></li><li><p><strong>向员工演讲：把经济窘迫变成销售动力</strong><br>他拿账单、房租和生活压力刺激员工，鼓动他们拿起电话。这些演讲很有感染力，也暴露了他如何利用别人的焦虑。</p></li><li><p><strong>谈论财富：金钱成为衡量一切的尺度</strong><br>乔丹反复把财富与自由、地位、解决问题的能力绑定。结合全片来看，这些话既是他的信仰，也是他不断越界的借口。</p></li><li><p><strong>宣布留下：“我他妈的不走了！”</strong><br>原本像是一场告别，最后却变成集体狂欢。这句最经典的地方，是他把个人的决定演成了所有人的胜利。</p></li><li><p><strong>游艇上与探员交锋：试探与傲慢</strong><br>乔丹试图用财富和生活方式压过对方，探员则没有接受他的价值尺度。这场戏的对白张力，来自两个人都知道对方在试探什么。</p></li><li><p><strong>结尾：“把这支笔卖给我。”</strong><br>电影最后重新抛出销售问题，并把镜头转向听众。它留下的意味不只关乎销售技巧，也关乎人们为什么依然愿意向这样的人学习成功。</p></li></ol>", "publishedRevision": 2}, {"id": "gold", "time": "17:42", "title": "一湖橘子汽水", "html": "<p>夕阳落到山脊上，风忽然跑过湖面。细碎的光一颗颗冒上来，像小时候拧开玻璃瓶盖，汽水扑到手背上的那一瞬。</p><p>我在长椅上多坐了一会儿，等最后一点橘色沉到瓶底。</p><img src=\"gold.svg\" alt=\"一湖橘子汽水\">"}];
 (()=>{
  const editId=new URLSearchParams(location.search).get('edit');
  const storageKey='milkbeeno.journal.v1', draftKey='milkbeeno.journal.draft.v1'+(editId?'.'+editId:'');
@@ -8,12 +8,10 @@ const journalSeeds=[{"id": "mist", "time": "06:10", "title": "华尔街之狼", 
   const raw=localStorage.getItem(storageKey);
   if(raw===null)return journalSeeds;
   const data=JSON.parse(raw);if(!Array.isArray(data))throw Error();
-  const published=journalSeeds.find(item=>item.id==='mist');
-  const previous=data.find(item=>item.id===published.id);
-  if(previous&&previous.publishedRevision!==published.publishedRevision){
-   const updated={...previous,title:published.title,html:published.html,publishedRevision:published.publishedRevision};
-   const migrated=[updated,...data.filter(item=>item.id!==published.id)];
-   // Persist this revision once so subsequent article edits remain intact.
+  const updates=journalSeeds.filter(published=>published.publishedRevision&&data.some(item=>item.id===published.id&&item.publishedRevision!==published.publishedRevision));
+  if(updates.length){
+   const updatedIds=new Set(updates.map(item=>item.id));
+   const migrated=[...updates.map(published=>({...data.find(item=>item.id===published.id),title:published.title,html:published.html,publishedRevision:published.publishedRevision})),...data.filter(item=>!updatedIds.has(item.id))];
    try{localStorage.setItem(storageKey,JSON.stringify(migrated))}catch{}
    return migrated;
   }
@@ -44,7 +42,7 @@ const journalSeeds=[{"id": "mist", "time": "06:10", "title": "华尔街之狼", 
     if(indent==='2em')el.style.textIndent=indent;
    }
    if(el.tagName==='A'&&href&&/^https?:\/\//i.test(href)){el.href=href;el.rel='noopener noreferrer'}
-   if(el.tagName==='IMG'){if(src&&(/^(https?:\/\/)/i.test(src)||['blue.svg','gold.svg','mist.svg','images/wolf-of-wall-street.jpg'].includes(src))){el.src=src;el.alt=alt||'文章图片';el.loading='lazy'}else el.remove()}
+   if(el.tagName==='IMG'){if(src&&(/^(https?:\/\/)/i.test(src)||['blue.svg','gold.svg','mist.svg','images/wolf-of-wall-street.jpg','images/tiandao-tea.jpg'].includes(src))){el.src=src;el.alt=alt||'文章图片';el.loading='lazy'}else el.remove()}
   }}walk(template.content);flattenQuotes(template.content);return template.innerHTML;
  }
  function plain(html){const el=document.createElement('div');el.innerHTML=clean(html);el.querySelectorAll('p,div,h1,h2,h3,li,blockquote,br').forEach(node=>node.append(document.createTextNode('\n')));return el.textContent.trim()}
