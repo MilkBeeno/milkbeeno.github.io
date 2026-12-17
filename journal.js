@@ -3,7 +3,13 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
  const editId=new URLSearchParams(location.search).get('edit');
  const storageKey='milkbeeno.journal.v1', draftKey='milkbeeno.journal.draft.v1'+(editId?'.'+editId:'');
  const $=s=>document.querySelector(s), mode=document.body.dataset.journal;
- const status=message=>{const el=$('#journal-status');if(el)el.textContent=message};
+ let statusTimer;
+ const status=(message,duration=0)=>{
+  clearTimeout(statusTimer);
+  const el=$('#journal-status');if(!el)return;
+  el.textContent=message;
+  if(duration)statusTimer=setTimeout(()=>{el.textContent=''},duration);
+ };
  function normalizeRecordDate(item){
   if(!/^\d{1,2}:\d{2}(?::\d{2})?$/.test(item.time||''))return item;
   const seed=journalSeeds.find(seed=>seed.id===item.id);
@@ -64,7 +70,7 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
   const share=document.createElement('button');share.type='button';share.className='share-note';share.textContent='分享';share.setAttribute('aria-label','分享「'+item.title+'」');
   share.onclick=async()=>{
    const url=new URL('article.html',location.href);url.searchParams.set('id',item.id);
-   try{await navigator.clipboard.writeText(url.href);share.textContent='已复制';status('文章链接已复制');setTimeout(()=>share.textContent='分享',1800)}
+   try{await navigator.clipboard.writeText(url.href);share.textContent='已复制';status('文章链接已复制',3000);setTimeout(()=>share.textContent='分享',3000)}
    catch{prompt('复制文章链接',url.href)}
   };
   return share;

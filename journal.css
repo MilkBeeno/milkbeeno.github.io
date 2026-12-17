@@ -102,3 +102,7 @@ body[data-journal="list"] #journal-status:empty{display:none}
 .journal-compose-entry.is-attention::after{animation:compose-sheen 1.8s ease-in-out}
 .journal-compose-entry.is-attention:hover,.journal-compose-entry.is-attention:focus-visible,.journal-compose-entry.is-attention:hover::after,.journal-compose-entry.is-attention:focus-visible::after{animation:none}
 @media(prefers-reduced-motion:reduce){.journal-compose-entry.is-attention,.journal-compose-entry.is-attention::after{animation:none}}
+
+.journal-list>.journal-card:first-child .journal-timeline-content{border-left-color:transparent}
+.journal-list>.journal-card:first-child .journal-timeline-content::after{content:"";position:absolute;left:-1px;top:18px;bottom:0;width:1px;background:#244f62;pointer-events:none}
+.journal-list>.journal-card:first-child .journal-timeline-content::before{z-index:1}
