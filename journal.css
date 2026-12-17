@@ -106,3 +106,11 @@ body[data-journal="list"] #journal-status:empty{display:none}
 .journal-list>.journal-card:first-child .journal-timeline-content{border-left-color:transparent}
 .journal-list>.journal-card:first-child .journal-timeline-content::after{content:"";position:absolute;left:-1px;top:18px;bottom:0;width:1px;background:#244f62;pointer-events:none}
 .journal-list>.journal-card:first-child .journal-timeline-content::before{z-index:1}
+
+.submission-intro{font-size:13px;color:#95a8bf;margin:0 0 14px;line-height:1.8}
+.submission-panel{margin:24px 0;padding:22px;border:1px solid #31536a;border-radius:12px;background:#102132;overflow-wrap:anywhere}
+.submission-panel h2{font-size:20px;text-align:left;margin:0 0 12px}
+.submission-panel p{font-size:14px;margin:12px 0;line-height:1.8}
+.submission-panel a{display:inline-block;color:#5be8f6;padding:8px 0}
+.submission-panel textarea{display:block;width:100%;margin:12px 0;background:#091420;color:#b6c7da;border:1px solid #31536a;padding:12px;border-radius:8px}
+.submission-panel button{background:#19374a;color:#d0e7ef;border:1px solid #31536a;border-radius:8px;padding:8px 12px;cursor:pointer}

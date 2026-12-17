@@ -1,7 +1,7 @@
 const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道", "html": "<img src=\"images/tiandao-tea.jpg\" alt=\"《天道》丁元英品茶剧照\"><p><strong>1．看社会，有层次感</strong></p><blockquote><p>“透视社会依次有三个层面：技术、制度和文化。”</p></blockquote><p>这句适合配读书、工作思考类内容。值得琢磨的是：一个问题，除了方法和规则，还可能与人们习惯怎样思考、选择有关。<a href=\"https://www.guaze.com/taici/4795.html\">台词整理</a></p><p><strong>2．简短，适合做图片主文案</strong></p><blockquote><p>“神即道，道法自然，如来。”</p></blockquote><p>这句最有《天道》的哲思气质。结合剧中语境，可以理解为尊重事物自身的规律，减少一厢情愿。<a href=\"https://www.bilibili.com/read/cv14742431/\">相关对白整理</a></p><p><strong>3．关于做事，意思最直接</strong></p><blockquote><p>“强势文化就是遵循事物规律的文化。”</p></blockquote><p>这句的重点在“遵循规律”：判断和行动要有现实依据，光靠愿望不够。这里的“强势”是剧中特定的概念。<a href=\"https://wapbaike.baidu.com/tashuo/browse/content?id=f24f0a802c9572347f0c08a6\">对白及上下文</a></p><p><strong>如果你是想像刚才《华尔街之狼》那样，挑一句配经典剧照，我首推第二句</strong>：短、有辨识度，配丁元英沉思或品茶的画面很合适。</p>", "publishedRevision": 1}, {"id": "mist", "time": "2026/12/17 06:10", "title": "华尔街之狼", "html": "<img src=\"images/wolf-of-wall-street.jpg\" alt=\"华尔街之狼：乔丹在游艇上举杯\"><ol><li><p><strong>开场：富人的自我介绍</strong><br>乔丹用收入、豪宅、游艇和奢侈生活介绍自己。那种把炫耀当成日常的口气，迅速建立了这个人物的荒诞感。</p></li><li><p><strong>初入华尔街：前辈的午餐“教学”</strong><br>马修·麦康纳饰演的汉纳告诉他，这份工作围绕佣金和持续交易运转，客户最终是否赚钱并不是经纪人最关心的事。这段对白把行业讽刺直接摆上桌面。</p></li><li><p><strong>推销低价股：电话里的承诺</strong><br>乔丹把风险极高的股票包装成难得的投资机会。经典之处在于话术、语气与现实之间的反差：客户听见的是希望，经纪人看见的是佣金。</p></li><li><p><strong>向员工演讲：把经济窘迫变成销售动力</strong><br>他拿账单、房租和生活压力刺激员工，鼓动他们拿起电话。这些演讲很有感染力，也暴露了他如何利用别人的焦虑。</p></li><li><p><strong>谈论财富：金钱成为衡量一切的尺度</strong><br>乔丹反复把财富与自由、地位、解决问题的能力绑定。结合全片来看，这些话既是他的信仰，也是他不断越界的借口。</p></li><li><p><strong>宣布留下：“我他妈的不走了！”</strong><br>原本像是一场告别，最后却变成集体狂欢。这句最经典的地方，是他把个人的决定演成了所有人的胜利。</p></li><li><p><strong>游艇上与探员交锋：试探与傲慢</strong><br>乔丹试图用财富和生活方式压过对方，探员则没有接受他的价值尺度。这场戏的对白张力，来自两个人都知道对方在试探什么。</p></li><li><p><strong>结尾：“把这支笔卖给我。”</strong><br>电影最后重新抛出销售问题，并把镜头转向听众。它留下的意味不只关乎销售技巧，也关乎人们为什么依然愿意向这样的人学习成功。</p></li></ol>", "publishedRevision": 2}, {"id": "gold", "time": "2026/12/17 17:42", "title": "一湖橘子汽水", "html": "<p>夕阳落到山脊上，风忽然跑过湖面。细碎的光一颗颗冒上来，像小时候拧开玻璃瓶盖，汽水扑到手背上的那一瞬。</p><p>我在长椅上多坐了一会儿，等最后一点橘色沉到瓶底。</p><img src=\"gold.svg\" alt=\"一湖橘子汽水\">"}];
-(()=>{
+(async()=>{
  const editId=new URLSearchParams(location.search).get('edit');
- const storageKey='milkbeeno.journal.v1', draftKey='milkbeeno.journal.draft.v1'+(editId?'.'+editId:'');
+ const draftKey='milkbeeno.journal.draft.v1'+(editId?'.'+editId:'');
  const $=s=>document.querySelector(s), mode=document.body.dataset.journal;
  let statusTimer;
  const status=(message,duration=0)=>{
@@ -10,31 +10,42 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
   el.textContent=message;
   if(duration)statusTimer=setTimeout(()=>{el.textContent=''},duration);
  };
- function normalizeRecordDate(item){
-  if(!/^\d{1,2}:\d{2}(?::\d{2})?$/.test(item.time||''))return item;
-  const seed=journalSeeds.find(seed=>seed.id===item.id);
-  const date=seed?seed.time.split(' ')[0]:'2026/12/17';
-  return {...item,time:date+' '+item.time};
- }
+ let publishedRecords=journalSeeds;
+ try{
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),10000);
+  try{
+   const response=await fetch('data/articles.json',{cache:'no-store',signal:controller.signal});
+   if(!response.ok)throw Error();
+   const records=await response.json();
+   if(!Array.isArray(records)||!records.every(item=>typeof item.id==='string'&&typeof item.title==='string'&&typeof item.html==='string'&&typeof item.time==='string'))throw Error();
+   publishedRecords=records;
+  }finally{clearTimeout(timer)}
+ }catch{status('暂时无法获取最新文章，请稍后刷新。')}
  function timelineTime(value){
   const match=/^(\d{4})[/-](\d{1,2})[/-](\d{1,2})\s+(\d{1,2}):(\d{2})/.exec(value);
   if(!match)return {date:'',clock:value};
   return {date:match[1]+'/'+match[2].padStart(2,'0')+'/'+match[3].padStart(2,'0'),clock:match[4].padStart(2,'0')+':'+match[5]};
  }
- function read(){
-  const raw=localStorage.getItem(storageKey);
-  if(raw===null)return journalSeeds;
-  const parsed=JSON.parse(raw);if(!Array.isArray(parsed))throw Error();
-  const data=parsed.map(normalizeRecordDate);
-  const updates=journalSeeds.filter(published=>published.publishedRevision&&data.some(item=>item.id===published.id&&item.publishedRevision!==published.publishedRevision));
-  if(updates.length){
-   const updatedIds=new Set(updates.map(item=>item.id));
-   const migrated=[...updates.map(published=>({...data.find(item=>item.id===published.id),title:published.title,html:published.html,publishedRevision:published.publishedRevision})),...data.filter(item=>!updatedIds.has(item.id))];
-   try{localStorage.setItem(storageKey,JSON.stringify(migrated))}catch{}
-   return migrated;
+ function read(){return publishedRecords}
+ function prepareSubmission(data){
+  const payload='<!-- milkbeeno-submission:v1 -->\n```json\n'+JSON.stringify(data,null,2)+'\n```';
+  if(payload.length>65000){status('文章过长，请缩短内容后再提交。');return false}
+  const url=new URL('https://github.com/MilkBeeno/milkbeeno.github.io/issues/new');
+  url.searchParams.set('title','[日常'+(data.action==='delete'?'删除申请':data.action==='update'?'修改投稿':'投稿')+'] '+(data.title||data.id));
+  url.searchParams.set('body',payload);
+  document.querySelector('.submission-panel')?.remove();
+  const panel=document.createElement('section');panel.className='submission-panel';panel.setAttribute('aria-label','提交审核');
+  const heading=document.createElement('h2');heading.textContent='稿件已准备好，尚未提交';
+  const note=document.createElement('p');note.textContent='请登录 GitHub 并确认提交 Issue。经站主审核通过后才在网站展示；待审核内容在公开 GitHub 仓库中可见。草稿会继续保留。';
+  panel.append(heading,note);
+  if(url.href.length<=7500){const go=link('前往 GitHub 提交审核',url.href);go.target='_blank';go.rel='noopener noreferrer';panel.append(go)}
+  else{
+   const field=document.createElement('textarea');field.readOnly=true;field.value=payload;field.rows=5;field.setAttribute('aria-label','待复制的投稿内容');
+   const copy=document.createElement('button');copy.type='button';copy.textContent='复制投稿内容';copy.onclick=async()=>{try{await navigator.clipboard.writeText(payload);copy.textContent='已复制，请粘贴到 GitHub 正文'}catch{field.focus();field.select();copy.textContent='请手动复制下方内容'}};
+   url.searchParams.delete('body');const go=link('打开 GitHub 并粘贴提交',url.href);go.target='_blank';go.rel='noopener noreferrer';panel.append(copy,field,go);
   }
-  if(data.some((item,index)=>item!==parsed[index])){try{localStorage.setItem(storageKey,JSON.stringify(data))}catch{}}
-  return data;
+  const hint=document.createElement('p');hint.textContent='提交后可在 GitHub 查看审核状态。';panel.append(hint);
+  document.querySelector('main').append(panel);panel.scrollIntoView({behavior:'smooth',block:'nearest'});return true;
  }
 
  function flattenQuotes(root){
@@ -75,7 +86,12 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
   };
   return share;
  }
- function remove(id){if(!confirm('确定删除这篇文章？删除后无法恢复。'))return;try{localStorage.setItem(storageKey,JSON.stringify(read().filter(item=>item.id!==id)));if(mode==='detail')location.href='feed.html';else render();status('文章已删除')}catch{status('删除失败，请检查浏览器存储设置。')}}
+ function remove(id){
+  const item=read().find(item=>item.id===id);if(!item)return;
+  if(!confirm('提交这篇文章的删除申请？审核通过后才会从网站移除。'))return;
+  prepareSubmission({action:'delete',id:item.id,title:item.title});
+ }
+
  function render(){
   const container=$('#journal-list')||$('#notes .links');if(!container)return;
   let records;try{records=read()}catch{status('无法读取文章，请检查浏览器存储设置。');return}
@@ -278,7 +294,9 @@ const journalSeeds=[{"id": "blue", "time": "2026/12/17 20:16", "title": "天道"
  for(const kind of ['link','image']){$('#insert-'+kind).onmousedown=e=>e.preventDefault();$('#insert-'+kind).onclick=()=>insert(kind)}
  body.addEventListener('paste',e=>{e.preventDefault();const text=e.clipboardData.getData('text/plain');const fragment=document.createElement('div');fragment.textContent=text;command('insertHTML',fragment.innerHTML.replace(/\n/g,'<br>'))});
  $('#journal-form').onsubmit=e=>{e.preventDefault();if(saving)return;const heading=title.value.trim(),html=clean(body.innerHTML);if(!heading){title.focus();status('请填写文章标题');return}if(!plain(html)&&!html.includes('<img')){body.focus();status('请填写文章内容');return}
-  saving=true;count();try{const records=read();const original=editId?records.find(item=>item.id===editId):null;if(editId&&!original){saving=false;count();status('文章已被删除，无法保存修改。');return}const item={...(original||{}),id:editId||crypto.randomUUID(),title:heading,html,time:original?original.time:new Date().toLocaleString('zh-CN',{hour12:false})};localStorage.setItem(storageKey,JSON.stringify(editId?records.map(record=>record.id===editId?item:record):[item,...records]));dirty=false;try{localStorage.removeItem(draftKey)}catch{}location.href='article.html?id='+encodeURIComponent(item.id)}catch{saving=false;count();status('保存失败，请检查浏览器存储空间和权限，内容仍保留在编辑器中。')}
+  if(editId&&!read().some(item=>item.id===editId)){status('文章已被删除，无法提交修改。');return}
+  prepareSubmission({action:editId?'update':'create',...(editId?{id:editId}:{}),title:heading,html});
+
  };
  window.addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=true}});
 })();

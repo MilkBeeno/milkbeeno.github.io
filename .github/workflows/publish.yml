@@ -1,0 +1,71 @@
+name: Review and publish journal
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  issue_comment:
+    types: [created]
+permissions:
+  contents: read
+concurrency:
+  group: journal-publication
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (github.event.issue.pull_request == null &&
+       github.event.sender.login == github.repository_owner &&
+       (github.event.comment.body == '/publish' || github.event.comment.body == '/reject'))
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check moderation rules
+        run: node --test tests/moderation.test.cjs
+      - name: Review submission
+        if: github.event_name == 'issue_comment'
+        id: review
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/moderate.cjs
+      - name: Save approved article
+        if: steps.review.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/articles.json
+          git commit -m "Publish reviewed journal submission"
+          git push origin HEAD:main
+      - name: Stage public website
+        if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
+        run: |
+          mkdir -p _site
+          cp ./*.html ./*.css ./*.js ./*.svg .nojekyll _site/
+          cp -R images thumbs fonts data _site/
+      - uses: actions/configure-pages@v5
+        if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
+      - uses: actions/upload-pages-artifact@v4
+        if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
+        with:
+          path: _site
+      - uses: actions/deploy-pages@v4
+        if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
+        id: deployment
+      - name: Close successfully reviewed submission
+        if: github.event_name == 'issue_comment'
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/moderate.cjs close
