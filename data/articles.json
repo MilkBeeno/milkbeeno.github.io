@@ -1,5 +1,16 @@
 [
   {
+    "id": "issue-1",
+    "title": "洛神赋",
+    "html": "<p>提交洛神赋</p>",
+    "time": "2026/12/17 18:48:51",
+    "author": "MilkBeeno",
+    "sourceIssue": 1,
+    "submissionRevision": "3a0e092573bf3a39554b84ef0b8dc3943616fa54068c9c8c4fec9a5b7d503d01",
+    "reviewedBy": "MilkBeeno",
+    "reviewedAt": "2026-12-17T10:48:51.113Z"
+  },
+  {
     "id": "blue",
     "time": "2026/12/17 20:16",
     "title": "天道",
