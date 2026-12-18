@@ -45,7 +45,6 @@ i{font:20px/1.5 var(--mono);transition:transform .22s}
 #tools{margin-top:38px}
 #tools .links{grid-template-columns:repeat(4,minmax(0,1fr));border-radius:18px;background:#0b1525ed;border:1px solid var(--line);overflow:hidden}
 #tools .entry{gap:12px;padding:24px 17px}
-#tools .entry+.entry:before{content:"";height:48%;width:1px;background:var(--line);position:absolute;left:0}
 #tools h3{font-size:18px;margin:0 0 2px}
 #tools span{font-size:13px;color:var(--muted)}
 #tools i{margin-left:auto;color:var(--muted);font-size:17px}
@@ -57,7 +56,6 @@ footer{margin-top:46px;border-top:1px solid var(--line);padding:22px 0 32px;colo
 main,footer{width:92%}
 #tools .entry{gap:11px;padding:22px 14px}
 #tools .links{grid-template-columns:repeat(2,minmax(0,1fr))}
-#tools .entry:nth-child(3):before{display:none}
 #tools i{display:none}
 #notes .links{gap:12px}
 #notes .entry{padding:16px;aspect-ratio:1.55}
@@ -82,7 +80,6 @@ h3{font-size:clamp(14px,4vw,18px)}
 #tools{margin-top:28px}
 #tools .links{display:block}
 #tools .entry{gap:15px;padding:16px 18px}
-#tools .entry+.entry:before{left:18px;top:0;height:1px;width:calc(100% - 36px)}
 #tools i{display:block}
 #tools h3{font-size:16px}
 b{width:42px;height:42px}
