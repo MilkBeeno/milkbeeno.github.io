@@ -3,6 +3,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: "*/5 1-7 * * 1-5"
   issue_comment:
     types: [created]
 permissions:
@@ -34,7 +36,7 @@ jobs:
         with:
           node-version: '22'
       - name: Check moderation rules
-        run: node --test tests/moderation.test.cjs
+        run: node --test tests/*.test.cjs
       - name: Review submission
         if: github.event_name == 'issue_comment'
         id: review
@@ -49,6 +51,15 @@ jobs:
           git add data/articles.json images/
           git commit -m "Publish reviewed journal submission"
           git push origin HEAD:main
+      - name: Refresh real A-share snapshots
+        if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
+        # Keep the previous real snapshot if the upstream is unavailable.
+        continue-on-error: true
+        run: node scripts/update-stocks.cjs
+      - name: Refresh real sector fund flows
+        if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
+        continue-on-error: true
+        run: node scripts/update-sectors.cjs
       - name: Stage public website
         if: github.event_name != 'issue_comment' || github.event.comment.body == '/publish'
         run: |

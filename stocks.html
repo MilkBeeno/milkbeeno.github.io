@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>奶盖配红茶 · 股票</title>
+<link rel="stylesheet" href="desk.css?v=20">
+<link rel="stylesheet" href="stocks.css?v=10">
+<script defer src="daily.js?v=33"></script>
+<script defer src="stocks-source.js?v=4"></script>
+<script defer src="stocks.js?v=5"></script>
+<script defer src="sectors.js?v=11"></script>
+</head>
+<body data-page="stocks">
+<header><a href="index.html?v=desk3" aria-label="返回首页"><svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首页</a><a class="directory" href="tools.html?v=desk3">全部工具</a><h1>股票</h1><time></time></header>
+<nav class="stock-module-nav" aria-label="股票工具模块"><a href="#sector-flows">01 板块资金流</a><a href="#ranking-heading">02 A 股榜单</a></nav>
+<main>
+<section id="sector-flows" class="stock-panel sector-panel" aria-labelledby="sector-heading">
+<div class="stock-heading"><div><span class="stock-eyebrow">01 / SECTOR MONEY FLOW</span><h2 id="sector-heading">板块资金流</h2></div><button id="sector-refresh" class="outline-button" type="button">↻ 刷新资金流</button></div>
+<div class="stock-toolbar"><div class="stock-tabs" role="group" aria-label="板块分类"><button type="button" data-sector-category="subindustry" aria-pressed="true">细分行业</button><button type="button" data-sector-category="concept" aria-pressed="false">概念板块</button></div><label class="sector-search"><span class="sr-only">搜索板块名称或代码</span><input id="sector-search" type="search" placeholder="搜索板块名称或代码" maxlength="80" autocomplete="off"></label></div>
+
+<p id="sector-status" class="sector-status" role="status" aria-live="polite">正在加载板块资金流…</p>
+<div tabindex="0" role="region" aria-label="板块资金流列表，可横向滚动" aria-busy="true" id="sector-table-region">
+<div class="sector-list"><div class="sector-list-head"><div>排名</div><div>板块 / 查看详情</div><div>涨跌幅</div><div>今日主力流入</div><div>今日主力流出</div><div><button type="button" class="sector-sort-button" data-sector-field="today">今日主力净流入 ↓</button></div><div><button type="button" class="sector-sort-button" data-sector-field="five">5 日主力净流入</button></div><div><button type="button" class="sector-sort-button" data-sector-field="twenty">20 日主力净流入</button></div><div>领涨股</div></div><div id="sector-rows" role="list" aria-label="板块资金流"></div></div>
+<div id="sector-empty" class="stock-empty">正在获取真实板块资金流…</div></div>
+<div id="sector-detail" class="sector-detail" tabindex="-1" aria-label="板块资金流详情" hidden></div>
+</section>
+<section aria-labelledby="ranking-heading" class="stock-panel equity-panel">
+<div class="stock-heading"><div><span class="stock-eyebrow">02 / A-SHARE MARKET</span><h2 id="ranking-heading">A 股榜单</h2></div><button id="stock-refresh" type="button">↻ 刷新行情</button></div>
+<p id="stock-status" role="status" aria-live="polite">正在加载行情…</p>
+<div tabindex="0" role="region" aria-label="A 股榜单，可横向滚动" aria-busy="true" id="stock-table-region"><div class="equity-list"><div class="equity-list-head"><div>排名</div><div>股票</div><div>最新价</div><div><button type="button" class="sector-sort-button" data-field="change">涨跌幅</button></div><div><button type="button" class="sector-sort-button" data-field="amount">成交金额 ↓</button></div><div><button type="button" class="sector-sort-button" data-field="cap">总市值</button></div><div><button type="button" class="sector-sort-button" data-field="speed">涨速</button></div></div><div id="stock-rows" role="list" aria-label="A 股前 50 名"></div></div><div class="stock-empty" id="stock-empty">正在获取 A 股榜单…</div></div>
+</section>
+</main>
+<footer><span>奶盖配红茶 · 股票</span><a href="tools.html?v=desk3">更多工具 ↗</a></footer>
+</body>
+</html>

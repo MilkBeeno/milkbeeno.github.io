@@ -114,7 +114,7 @@ section{padding:18px;border-radius:18px}.month button{padding:0 5px}
 @media(max-width:380px){section{padding:14px}time{font-size:11px}h1{padding-left:9px;margin:0}#date{width:132px}.day{font-size:12px}.reading{gap:10px}.stats{gap:8px;font-size:12px}}
 main{display:block}
 header,main,footer{max-width:900px}
-body:not([data-page="weather"]):not([data-page="tools"]) :is(main,header,footer){max-width:700px}
+body:not([data-page="weather"]):not([data-page="tools"]):not([data-page="stocks"]) :is(main,header,footer){max-width:700px}
 .directory:before{content:"/";margin:0 4px;color:#708399}
 #weather .scene{min-height:265px}
 #forecast{margin-top:26px}
@@ -177,3 +177,5 @@ body:not([data-page="weather"]):not([data-page="tools"]) :is(main,header,footer)
 .day span{flex-direction:row;gap:6px}
 .day-temperatures{justify-self:end;white-space:nowrap}
 }
+
+.entry .stocks{color:#8be0b7}

@@ -273,6 +273,8 @@
     return
   }
 
+  if(!['calendar','memo'].includes(page))return
+
   const field=$('#date'),note=$('#note'),status=$('#status'),history=$('#history')
   const key=memoPrefix
   const pad=n=>String(n).padStart(2,'0')

@@ -1,0 +1,2546 @@
+{
+  "version": 1,
+  "generatedAt": "2026-12-18T04:32:21.174Z",
+  "rankings": {
+    "amount-desc": {
+      "rows": [
+        {
+          "code": "300308",
+          "market": "SZ",
+          "name": "中际旭创",
+          "price": 459.18,
+          "change": 0.26,
+          "amount": 11498290000,
+          "cap": 538277000000.00006,
+          "speed": -0.18
+        },
+        {
+          "code": "300502",
+          "market": "SZ",
+          "name": "新易盛",
+          "price": 201.23,
+          "change": -0.41,
+          "amount": 8545820000,
+          "cap": 280663000000,
+          "speed": -0.42
+        },
+        {
+          "code": "002384",
+          "market": "SZ",
+          "name": "东山精密",
+          "price": 79.46,
+          "change": -2.91,
+          "amount": 6888680000,
+          "cap": 154709000000,
+          "speed": -0.2
+        },
+        {
+          "code": "688825",
+          "market": "SH",
+          "name": "长鑫科技",
+          "price": 41.6,
+          "change": 2.67,
+          "amount": 6295860000,
+          "cap": 2823979000000,
+          "speed": 0.12
+        },
+        {
+          "code": "300394",
+          "market": "SZ",
+          "name": "天孚通信",
+          "price": 153.13,
+          "change": -0.69,
+          "amount": 4775610000,
+          "cap": 167038000000,
+          "speed": -0.3
+        },
+        {
+          "code": "603893",
+          "market": "SH",
+          "name": "瑞芯微",
+          "price": 240.38,
+          "change": 0.58,
+          "amount": 4215750000,
+          "cap": 101776000000,
+          "speed": -0.11
+        },
+        {
+          "code": "688347",
+          "market": "SH",
+          "name": "华虹宏力",
+          "price": 190.11,
+          "change": 4.74,
+          "amount": 4208750000,
+          "cap": 377844000000,
+          "speed": -0.42
+        },
+        {
+          "code": "300750",
+          "market": "SZ",
+          "name": "宁德时代",
+          "price": 207.22,
+          "change": 0.24,
+          "amount": 3952160000,
+          "cap": 958859000000,
+          "speed": -0.02
+        },
+        {
+          "code": "688498",
+          "market": "SH",
+          "name": "源杰科技",
+          "price": 814,
+          "change": 0.62,
+          "amount": 3788060000,
+          "cap": 101343000000,
+          "speed": -0.01
+        },
+        {
+          "code": "000158",
+          "market": "SZ",
+          "name": "常山北明",
+          "price": 19,
+          "change": 3.26,
+          "amount": 3770490000,
+          "cap": 30374000000,
+          "speed": 0.05
+        },
+        {
+          "code": "002268",
+          "market": "SZ",
+          "name": "电科网安",
+          "price": 28.17,
+          "change": 8.26,
+          "amount": 3652760000,
+          "cap": 23822000000,
+          "speed": -0.77
+        },
+        {
+          "code": "600410",
+          "market": "SH",
+          "name": "华胜天成",
+          "price": 21.5,
+          "change": 1.27,
+          "amount": 3364540000,
+          "cap": 23575000000,
+          "speed": -0.46
+        },
+        {
+          "code": "002467",
+          "market": "SZ",
+          "name": "二六三",
+          "price": 7.67,
+          "change": 2.95,
+          "amount": 3306090000,
+          "cap": 10626000000,
+          "speed": 0.79
+        },
+        {
+          "code": "603986",
+          "market": "SH",
+          "name": "兆易创新",
+          "price": 226.79,
+          "change": -0.07,
+          "amount": 3231220000,
+          "cap": 159654000000,
+          "speed": -0.15
+        },
+        {
+          "code": "002281",
+          "market": "SZ",
+          "name": "光迅科技",
+          "price": 104.38,
+          "change": -2.36,
+          "amount": 3145280000,
+          "cap": 86397000000,
+          "speed": -0.2
+        },
+        {
+          "code": "002371",
+          "market": "SZ",
+          "name": "北方华创",
+          "price": 558.16,
+          "change": 1.95,
+          "amount": 3092160000,
+          "cap": 406370000000,
+          "speed": -0.01
+        },
+        {
+          "code": "002432",
+          "market": "SZ",
+          "name": "九安医疗",
+          "price": 62.77,
+          "change": 3.75,
+          "amount": 2986210000,
+          "cap": 29267000000,
+          "speed": -0.17
+        },
+        {
+          "code": "002463",
+          "market": "SZ",
+          "name": "沪电股份",
+          "price": 82.83,
+          "change": 0.24,
+          "amount": 2956970000,
+          "cap": 160230000000,
+          "speed": -0.18
+        },
+        {
+          "code": "002475",
+          "market": "SZ",
+          "name": "立讯精密",
+          "price": 49.3,
+          "change": 0.84,
+          "amount": 2955040000,
+          "cap": 381938000000,
+          "speed": -0.12
+        },
+        {
+          "code": "601138",
+          "market": "SH",
+          "name": "工业富联",
+          "price": 38.71,
+          "change": 0.08,
+          "amount": 2892710000,
+          "cap": 768165000000,
+          "speed": -0.21
+        },
+        {
+          "code": "002242",
+          "market": "SZ",
+          "name": "九阳股份",
+          "price": 35.6,
+          "change": 8.7,
+          "amount": 2860350000,
+          "cap": 27163000000,
+          "speed": -1.19
+        },
+        {
+          "code": "688256",
+          "market": "SH",
+          "name": "寒武纪",
+          "price": 952.19,
+          "change": 0.54,
+          "amount": 2828790000,
+          "cap": 598788000000,
+          "speed": -0.14
+        },
+        {
+          "code": "002086",
+          "market": "SZ",
+          "name": "东方海洋",
+          "price": 6.67,
+          "change": -1.33,
+          "amount": 2752090000,
+          "cap": 13066000000,
+          "speed": 0
+        },
+        {
+          "code": "600641",
+          "market": "SH",
+          "name": "先导基电",
+          "price": 32.66,
+          "change": 2.45,
+          "amount": 2672420000,
+          "cap": 31068000000,
+          "speed": -0.37
+        },
+        {
+          "code": "603667",
+          "market": "SH",
+          "name": "五洲新春",
+          "price": 64.36,
+          "change": 0.08,
+          "amount": 2657970000,
+          "cap": 24660000000,
+          "speed": -0.23
+        },
+        {
+          "code": "688795",
+          "market": "SH",
+          "name": "摩尔线程-U",
+          "price": 331.59,
+          "change": 3.99,
+          "amount": 2559510000,
+          "cap": 155857000000,
+          "speed": 0.09
+        },
+        {
+          "code": "300476",
+          "market": "SZ",
+          "name": "胜宏科技",
+          "price": 131.58,
+          "change": 0.06,
+          "amount": 2415820000,
+          "cap": 129315000000.00002,
+          "speed": -0.3
+        },
+        {
+          "code": "688041",
+          "market": "SH",
+          "name": "海光信息",
+          "price": 197.69,
+          "change": 1.69,
+          "amount": 2339170000,
+          "cap": 459396000000,
+          "speed": -0.08
+        },
+        {
+          "code": "600183",
+          "market": "SH",
+          "name": "生益科技",
+          "price": 66.28,
+          "change": -0.6,
+          "amount": 2303730000,
+          "cap": 160994000000,
+          "speed": -0.24
+        },
+        {
+          "code": "600487",
+          "market": "SH",
+          "name": "亨通光电",
+          "price": 38.7,
+          "change": -1.68,
+          "amount": 2279110000,
+          "cap": 95449000000,
+          "speed": -0.21
+        },
+        {
+          "code": "600519",
+          "market": "SH",
+          "name": "XD贵州茅",
+          "price": 1506,
+          "change": 1.32,
+          "amount": 2247820000,
+          "cap": 1882623000000,
+          "speed": -0.17
+        },
+        {
+          "code": "688981",
+          "market": "SH",
+          "name": "中芯国际",
+          "price": 120.54,
+          "change": 1.08,
+          "amount": 2238630000,
+          "cap": 1032124000000,
+          "speed": -0.02
+        },
+        {
+          "code": "300570",
+          "market": "SZ",
+          "name": "太辰光",
+          "price": 128.65,
+          "change": -4.15,
+          "amount": 2200330000,
+          "cap": 29220000000,
+          "speed": -0.25
+        },
+        {
+          "code": "688012",
+          "market": "SH",
+          "name": "中微公司",
+          "price": 273.41,
+          "change": 0.89,
+          "amount": 2183510000,
+          "cap": 261884000000,
+          "speed": -0.17
+        },
+        {
+          "code": "000555",
+          "market": "SZ",
+          "name": "神州信息",
+          "price": 13.57,
+          "change": 3.67,
+          "amount": 2138900000,
+          "cap": 13241000000,
+          "speed": 1.95
+        },
+        {
+          "code": "000678",
+          "market": "SZ",
+          "name": "襄阳轴承",
+          "price": 19.15,
+          "change": 3.74,
+          "amount": 2044470000,
+          "cap": 8802000000,
+          "speed": 0.1
+        },
+        {
+          "code": "002642",
+          "market": "SZ",
+          "name": "荣联科技",
+          "price": 11.09,
+          "change": 10.02,
+          "amount": 2039980000,
+          "cap": 7337000000,
+          "speed": 0
+        },
+        {
+          "code": "002916",
+          "market": "SZ",
+          "name": "深南电路",
+          "price": 220.34,
+          "change": 0.8,
+          "amount": 2017450000,
+          "cap": 150081000000,
+          "speed": -0.5
+        },
+        {
+          "code": "300604",
+          "market": "SZ",
+          "name": "长川科技",
+          "price": 219.99,
+          "change": 1.61,
+          "amount": 1973710000,
+          "cap": 142759000000,
+          "speed": -0.18
+        },
+        {
+          "code": "002261",
+          "market": "SZ",
+          "name": "拓维信息",
+          "price": 26.19,
+          "change": 0.38,
+          "amount": 1962500000,
+          "cap": 33045000000,
+          "speed": -0.34
+        },
+        {
+          "code": "603083",
+          "market": "SH",
+          "name": "剑桥科技",
+          "price": 102.35,
+          "change": -2.85,
+          "amount": 1861620000,
+          "cap": 39578000000,
+          "speed": -0.39
+        },
+        {
+          "code": "600797",
+          "market": "SH",
+          "name": "浙大网新",
+          "price": 8.45,
+          "change": 1.44,
+          "amount": 1843340000,
+          "cap": 8683000000,
+          "speed": -1.05
+        },
+        {
+          "code": "603259",
+          "market": "SH",
+          "name": "药明康德",
+          "price": 152.81,
+          "change": 1.4,
+          "amount": 1832070000,
+          "cap": 463764000000.00006,
+          "speed": -0.24
+        },
+        {
+          "code": "600396",
+          "market": "SH",
+          "name": "华电辽能",
+          "price": 9.81,
+          "change": 9.98,
+          "amount": 1804840000,
+          "cap": 14447000000,
+          "speed": 0
+        },
+        {
+          "code": "300475",
+          "market": "SZ",
+          "name": "香农芯创",
+          "price": 97.72,
+          "change": -2.2,
+          "amount": 1796200000,
+          "cap": 45965000000,
+          "speed": -0.28
+        },
+        {
+          "code": "603009",
+          "market": "SH",
+          "name": "北特科技",
+          "price": 73.1,
+          "change": -8.46,
+          "amount": 1786370000,
+          "cap": 25321000000,
+          "speed": -0.34
+        },
+        {
+          "code": "301171",
+          "market": "SZ",
+          "name": "易点天下",
+          "price": 26.85,
+          "change": -8.36,
+          "amount": 1743720000,
+          "cap": 16624000000,
+          "speed": -0.26
+        },
+        {
+          "code": "688008",
+          "market": "SH",
+          "name": "澜起科技",
+          "price": 150.08,
+          "change": 0.09,
+          "amount": 1729910000,
+          "cap": 183178000000,
+          "speed": -0.2
+        },
+        {
+          "code": "000063",
+          "market": "SZ",
+          "name": "中兴通讯",
+          "price": 27.9,
+          "change": 1.42,
+          "amount": 1718280000,
+          "cap": 133460999999.99998,
+          "speed": -0.21
+        },
+        {
+          "code": "300058",
+          "market": "SZ",
+          "name": "蓝色光标",
+          "price": 11.9,
+          "change": -2.3,
+          "amount": 1701950000,
+          "cap": 42724000000,
+          "speed": -0.17
+        }
+      ],
+      "fetchedAt": "2026-12-18T04:32:20.996Z",
+      "updatedAt": null,
+      "source": "腾讯财经",
+      "sourceUrl": "https://stockapp.finance.qq.com/mstats/"
+    },
+    "cap-desc": {
+      "rows": [
+        {
+          "code": "601398",
+          "market": "SH",
+          "name": "工商银行",
+          "price": 8.68,
+          "change": -0.12,
+          "amount": 1683780000,
+          "cap": 3093606000000,
+          "speed": -0.12
+        },
+        {
+          "code": "601939",
+          "market": "SH",
+          "name": "建设银行",
+          "price": 11.47,
+          "change": 0.44,
+          "amount": 960700000,
+          "cap": 3000556000000,
+          "speed": 0
+        },
+        {
+          "code": "688825",
+          "market": "SH",
+          "name": "长鑫科技",
+          "price": 41.6,
+          "change": 2.67,
+          "amount": 6295860000,
+          "cap": 2823979000000,
+          "speed": 0.12
+        },
+        {
+          "code": "601288",
+          "market": "SH",
+          "name": "农业银行",
+          "price": 7.34,
+          "change": 0.27,
+          "amount": 1280240000,
+          "cap": 2568875000000,
+          "speed": 0
+        },
+        {
+          "code": "601857",
+          "market": "SH",
+          "name": "中国石油",
+          "price": 12.29,
+          "change": 1.57,
+          "amount": 949690000,
+          "cap": 2249328000000,
+          "speed": -0.24
+        },
+        {
+          "code": "600941",
+          "market": "SH",
+          "name": "中国移动",
+          "price": 103.29,
+          "change": 0.15,
+          "amount": 401220000,
+          "cap": 2242190000000,
+          "speed": 0.07
+        },
+        {
+          "code": "601988",
+          "market": "SH",
+          "name": "中国银行",
+          "price": 6.79,
+          "change": 0.44,
+          "amount": 875710000,
+          "cap": 2187822000000,
+          "speed": -0.15
+        },
+        {
+          "code": "600519",
+          "market": "SH",
+          "name": "XD贵州茅",
+          "price": 1506,
+          "change": 1.32,
+          "amount": 2247820000,
+          "cap": 1882623000000,
+          "speed": -0.17
+        },
+        {
+          "code": "600938",
+          "market": "SH",
+          "name": "中国海油",
+          "price": 29.8,
+          "change": 0.03,
+          "amount": 367600000,
+          "cap": 1416393000000,
+          "speed": -0.07
+        },
+        {
+          "code": "601088",
+          "market": "SH",
+          "name": "中国神华",
+          "price": 50.54,
+          "change": 0.68,
+          "amount": 737630000,
+          "cap": 1105130000000,
+          "speed": -0.08
+        },
+        {
+          "code": "600036",
+          "market": "SH",
+          "name": "招商银行",
+          "price": 42.39,
+          "change": 0.36,
+          "amount": 1403350000,
+          "cap": 1069069000000,
+          "speed": -0.05
+        },
+        {
+          "code": "688981",
+          "market": "SH",
+          "name": "中芯国际",
+          "price": 120.54,
+          "change": 1.08,
+          "amount": 2238630000,
+          "cap": 1032124000000,
+          "speed": -0.02
+        },
+        {
+          "code": "601318",
+          "market": "SH",
+          "name": "中国平安",
+          "price": 53.61,
+          "change": 0.28,
+          "amount": 1181120000,
+          "cap": 970751000000,
+          "speed": -0.09
+        },
+        {
+          "code": "601628",
+          "market": "SH",
+          "name": "中国人寿",
+          "price": 34.28,
+          "change": -0.41,
+          "amount": 148830000,
+          "cap": 968914000000,
+          "speed": -0.06
+        },
+        {
+          "code": "300750",
+          "market": "SZ",
+          "name": "宁德时代",
+          "price": 207.22,
+          "change": 0.24,
+          "amount": 3952160000,
+          "cap": 958859000000,
+          "speed": -0.02
+        },
+        {
+          "code": "601138",
+          "market": "SH",
+          "name": "工业富联",
+          "price": 38.71,
+          "change": 0.08,
+          "amount": 2892710000,
+          "cap": 768165000000,
+          "speed": -0.21
+        },
+        {
+          "code": "601328",
+          "market": "SH",
+          "name": "交通银行",
+          "price": 8.57,
+          "change": 1.3,
+          "amount": 609670000,
+          "cap": 757278000000,
+          "speed": 0
+        },
+        {
+          "code": "600900",
+          "market": "SH",
+          "name": "长江电力",
+          "price": 30.27,
+          "change": -0.33,
+          "amount": 1208600000,
+          "cap": 740653000000,
+          "speed": 0
+        },
+        {
+          "code": "000333",
+          "market": "SZ",
+          "name": "美的集团",
+          "price": 92.71,
+          "change": 0.19,
+          "amount": 1038780000,
+          "cap": 693667000000,
+          "speed": -0.13
+        },
+        {
+          "code": "600028",
+          "market": "SH",
+          "name": "中国石化",
+          "price": 5.66,
+          "change": 1.07,
+          "amount": 610180000,
+          "cap": 683244000000,
+          "speed": -0.18
+        },
+        {
+          "code": "002594",
+          "market": "SZ",
+          "name": "比亚迪",
+          "price": 74.57,
+          "change": -0.03,
+          "amount": 642320000,
+          "cap": 679869000000,
+          "speed": -0.11
+        },
+        {
+          "code": "601658",
+          "market": "SH",
+          "name": "邮储银行",
+          "price": 5.56,
+          "change": 0.91,
+          "amount": 522470000,
+          "cap": 667728000000,
+          "speed": 0
+        },
+        {
+          "code": "601899",
+          "market": "SH",
+          "name": "紫金矿业",
+          "price": 25,
+          "change": -0.99,
+          "amount": 1615790000,
+          "cap": 664885000000,
+          "speed": -0.12
+        },
+        {
+          "code": "601728",
+          "market": "SH",
+          "name": "中国电信",
+          "price": 6.93,
+          "change": 0,
+          "amount": 276090000,
+          "cap": 634144000000,
+          "speed": 0
+        },
+        {
+          "code": "688256",
+          "market": "SH",
+          "name": "寒武纪",
+          "price": 952.19,
+          "change": 0.54,
+          "amount": 2828790000,
+          "cap": 598788000000,
+          "speed": -0.14
+        },
+        {
+          "code": "300308",
+          "market": "SZ",
+          "name": "中际旭创",
+          "price": 459.18,
+          "change": 0.26,
+          "amount": 11498290000,
+          "cap": 538277000000.00006,
+          "speed": -0.18
+        },
+        {
+          "code": "601998",
+          "market": "SH",
+          "name": "中信银行",
+          "price": 9.31,
+          "change": 0.76,
+          "amount": 210250000,
+          "cap": 518056000000.00006,
+          "speed": -0.32
+        },
+        {
+          "code": "603259",
+          "market": "SH",
+          "name": "药明康德",
+          "price": 152.81,
+          "change": 1.4,
+          "amount": 1832070000,
+          "cap": 463764000000.00006,
+          "speed": -0.24
+        },
+        {
+          "code": "688041",
+          "market": "SH",
+          "name": "海光信息",
+          "price": 197.69,
+          "change": 1.69,
+          "amount": 2339170000,
+          "cap": 459396000000,
+          "speed": -0.08
+        },
+        {
+          "code": "688235",
+          "market": "SH",
+          "name": "百济神州",
+          "price": 289.94,
+          "change": 0.78,
+          "amount": 420620000,
+          "cap": 447170000000,
+          "speed": -0.11
+        },
+        {
+          "code": "601166",
+          "market": "SH",
+          "name": "兴业银行",
+          "price": 19.26,
+          "change": 0,
+          "amount": 605190000,
+          "cap": 407597000000,
+          "speed": -0.1
+        },
+        {
+          "code": "002371",
+          "market": "SZ",
+          "name": "北方华创",
+          "price": 558.16,
+          "change": 1.95,
+          "amount": 3092160000,
+          "cap": 406370000000,
+          "speed": -0.01
+        },
+        {
+          "code": "600030",
+          "market": "SH",
+          "name": "中信证券",
+          "price": 25.17,
+          "change": -0.08,
+          "amount": 671270000,
+          "cap": 393263000000,
+          "speed": -0.04
+        },
+        {
+          "code": "002475",
+          "market": "SZ",
+          "name": "立讯精密",
+          "price": 49.3,
+          "change": 0.84,
+          "amount": 2955040000,
+          "cap": 381938000000,
+          "speed": -0.12
+        },
+        {
+          "code": "688347",
+          "market": "SH",
+          "name": "华虹宏力",
+          "price": 190.11,
+          "change": 4.74,
+          "amount": 4208750000,
+          "cap": 377844000000,
+          "speed": -0.42
+        },
+        {
+          "code": "600000",
+          "market": "SH",
+          "name": "浦发银行",
+          "price": 10.42,
+          "change": -0.86,
+          "amount": 195970000,
+          "cap": 347047000000,
+          "speed": -0.1
+        },
+        {
+          "code": "002415",
+          "market": "SZ",
+          "name": "海康威视",
+          "price": 35.87,
+          "change": 0.99,
+          "amount": 530250000,
+          "cap": 328744000000,
+          "speed": -0.08
+        },
+        {
+          "code": "601319",
+          "market": "SH",
+          "name": "中国人保",
+          "price": 6.91,
+          "change": -0.72,
+          "amount": 165490000,
+          "cap": 305588000000,
+          "speed": 0
+        },
+        {
+          "code": "600276",
+          "market": "SH",
+          "name": "恒瑞医药",
+          "price": 45.55,
+          "change": 0,
+          "amount": 1445660000,
+          "cap": 302324000000,
+          "speed": -0.11
+        },
+        {
+          "code": "601601",
+          "market": "SH",
+          "name": "中国太保",
+          "price": 31.13,
+          "change": -1.17,
+          "amount": 365990000,
+          "cap": 299481000000,
+          "speed": -0.16
+        },
+        {
+          "code": "688836",
+          "market": "SH",
+          "name": "宇树科技-W",
+          "price": 734.43,
+          "change": -1.81,
+          "amount": 1147870000,
+          "cap": 297051000000,
+          "speed": -0.35
+        },
+        {
+          "code": "000858",
+          "market": "SZ",
+          "name": "五 粮 液",
+          "price": 76.03,
+          "change": 0.07,
+          "amount": 555870000,
+          "cap": 295119000000,
+          "speed": -0.12
+        },
+        {
+          "code": "300059",
+          "market": "SZ",
+          "name": "东方财富",
+          "price": 17.94,
+          "change": 0.34,
+          "amount": 802610000,
+          "cap": 283850000000,
+          "speed": 0
+        },
+        {
+          "code": "601225",
+          "market": "SH",
+          "name": "陕西煤业",
+          "price": 29.21,
+          "change": 0.03,
+          "amount": 285660000,
+          "cap": 283191000000,
+          "speed": -0.07
+        },
+        {
+          "code": "300502",
+          "market": "SZ",
+          "name": "新易盛",
+          "price": 201.23,
+          "change": -0.41,
+          "amount": 8545820000,
+          "cap": 280663000000,
+          "speed": -0.42
+        },
+        {
+          "code": "600150",
+          "market": "SH",
+          "name": "中国船舶",
+          "price": 36.06,
+          "change": 0.61,
+          "amount": 839710000,
+          "cap": 271373999999.99997,
+          "speed": -0.22
+        },
+        {
+          "code": "688820",
+          "market": "SH",
+          "name": "盛合晶微",
+          "price": 145.19,
+          "change": 1.57,
+          "amount": 1597390000,
+          "cap": 271369000000,
+          "speed": -0.42
+        },
+        {
+          "code": "601919",
+          "market": "SH",
+          "name": "中远海控",
+          "price": 17.69,
+          "change": 2.02,
+          "amount": 715310000,
+          "cap": 269212000000,
+          "speed": -0.11
+        },
+        {
+          "code": "603993",
+          "market": "SH",
+          "name": "洛阳钼业",
+          "price": 12.49,
+          "change": -0.08,
+          "amount": 684580000,
+          "cap": 267215000000,
+          "speed": -0.24
+        },
+        {
+          "code": "601211",
+          "market": "SH",
+          "name": "国泰海通",
+          "price": 14.93,
+          "change": -0.27,
+          "amount": 324130000,
+          "cap": 262485000000,
+          "speed": -0.07
+        }
+      ],
+      "fetchedAt": "2026-12-18T04:32:21.054Z",
+      "updatedAt": null,
+      "source": "腾讯财经",
+      "sourceUrl": "https://stockapp.finance.qq.com/mstats/"
+    },
+    "change-desc": {
+      "rows": [
+        {
+          "code": "920097",
+          "market": "BJ",
+          "name": "N泓毅",
+          "price": 16.59,
+          "change": 22.98,
+          "amount": 540850000,
+          "cap": 3429000000,
+          "speed": 0.55
+        },
+        {
+          "code": "300078",
+          "market": "SZ",
+          "name": "思创智联",
+          "price": 2.74,
+          "change": 20.18,
+          "amount": 321520000,
+          "cap": 3063000000,
+          "speed": 0
+        },
+        {
+          "code": "300086",
+          "market": "SZ",
+          "name": "康芝药业",
+          "price": 5.5,
+          "change": 20.09,
+          "amount": 452030000,
+          "cap": 2503000000,
+          "speed": 0
+        },
+        {
+          "code": "301030",
+          "market": "SZ",
+          "name": "*ST仕净",
+          "price": 2.96,
+          "change": 19.84,
+          "amount": 37770000,
+          "cap": 599000000,
+          "speed": 0
+        },
+        {
+          "code": "300730",
+          "market": "SZ",
+          "name": "科创信息",
+          "price": 10.93,
+          "change": 17.4,
+          "amount": 246780000,
+          "cap": 2636000000,
+          "speed": 0.92
+        },
+        {
+          "code": "300050",
+          "market": "SZ",
+          "name": "世纪鼎利",
+          "price": 6.23,
+          "change": 14.31,
+          "amount": 641310000,
+          "cap": 3394000000,
+          "speed": -0.32
+        },
+        {
+          "code": "300056",
+          "market": "SZ",
+          "name": "中创环保",
+          "price": 8.77,
+          "change": 13.31,
+          "amount": 299420000,
+          "cap": 3381000000,
+          "speed": 0.92
+        },
+        {
+          "code": "920268",
+          "market": "BJ",
+          "name": "百迈科",
+          "price": 23.45,
+          "change": 13.12,
+          "amount": 83030000,
+          "cap": 1271000000,
+          "speed": 0.26
+        },
+        {
+          "code": "688210",
+          "market": "SH",
+          "name": "统联精密",
+          "price": 29.32,
+          "change": 12.38,
+          "amount": 602230000,
+          "cap": 4769000000,
+          "speed": -0.68
+        },
+        {
+          "code": "688435",
+          "market": "SH",
+          "name": "英方软件",
+          "price": 27.24,
+          "change": 10.73,
+          "amount": 128570000,
+          "cap": 2275000000,
+          "speed": -0.84
+        },
+        {
+          "code": "002514",
+          "market": "SZ",
+          "name": "*ST宝馨",
+          "price": 1.83,
+          "change": 10.24,
+          "amount": 20020000,
+          "cap": 1318000000,
+          "speed": 0
+        },
+        {
+          "code": "600868",
+          "market": "SH",
+          "name": "梅雁吉祥",
+          "price": 2.6,
+          "change": 10.17,
+          "amount": 352740000,
+          "cap": 4935000000,
+          "speed": 0
+        },
+        {
+          "code": "000796",
+          "market": "SZ",
+          "name": "凯撒旅业",
+          "price": 3.38,
+          "change": 10.1,
+          "amount": 151650000,
+          "cap": 5421000000,
+          "speed": 0
+        },
+        {
+          "code": "002682",
+          "market": "SZ",
+          "name": "龙洲股份",
+          "price": 4.15,
+          "change": 10.08,
+          "amount": 121500000,
+          "cap": 2334000000,
+          "speed": 0
+        },
+        {
+          "code": "002031",
+          "market": "SZ",
+          "name": "巨轮智能",
+          "price": 5.57,
+          "change": 10.08,
+          "amount": 1164370000,
+          "cap": 12251000000,
+          "speed": 0
+        },
+        {
+          "code": "000881",
+          "market": "SZ",
+          "name": "中广核技",
+          "price": 6.88,
+          "change": 10.08,
+          "amount": 266320000,
+          "cap": 6505000000,
+          "speed": 0
+        },
+        {
+          "code": "002693",
+          "market": "SZ",
+          "name": "双成药业",
+          "price": 8.09,
+          "change": 10.07,
+          "amount": 341490000,
+          "cap": 3354999999.9999995,
+          "speed": 0
+        },
+        {
+          "code": "002609",
+          "market": "SZ",
+          "name": "捷顺科技",
+          "price": 8.2,
+          "change": 10.07,
+          "amount": 228440000,
+          "cap": 5276000000,
+          "speed": 0
+        },
+        {
+          "code": "603825",
+          "market": "SH",
+          "name": "ST华扬",
+          "price": 6.45,
+          "change": 10.07,
+          "amount": 4750000,
+          "cap": 1634000000,
+          "speed": 0
+        },
+        {
+          "code": "600719",
+          "market": "SH",
+          "name": "大连热电",
+          "price": 8.2,
+          "change": 10.07,
+          "amount": 763730000,
+          "cap": 3318000000,
+          "speed": 0
+        },
+        {
+          "code": "002320",
+          "market": "SZ",
+          "name": "海峡股份",
+          "price": 5.69,
+          "change": 10.06,
+          "amount": 262760000,
+          "cap": 12728000000,
+          "speed": 0
+        },
+        {
+          "code": "000572",
+          "market": "SZ",
+          "name": "海马汽车",
+          "price": 3.5,
+          "change": 10.06,
+          "amount": 578880000,
+          "cap": 5756000000,
+          "speed": 0
+        },
+        {
+          "code": "300665",
+          "market": "SZ",
+          "name": "飞鹿股份",
+          "price": 7.12,
+          "change": 10.05,
+          "amount": 127340000,
+          "cap": 1634000000,
+          "speed": -1.52
+        },
+        {
+          "code": "603360",
+          "market": "SH",
+          "name": "百傲化学",
+          "price": 11.94,
+          "change": 10.05,
+          "amount": 271160000,
+          "cap": 8431999999.999999,
+          "speed": 0
+        },
+        {
+          "code": "002617",
+          "market": "SZ",
+          "name": "露笑科技",
+          "price": 5.7,
+          "change": 10.04,
+          "amount": 545460000,
+          "cap": 10882000000,
+          "speed": 0
+        },
+        {
+          "code": "000586",
+          "market": "SZ",
+          "name": "汇源通信",
+          "price": 12.39,
+          "change": 10.04,
+          "amount": 455870000,
+          "cap": 2397000000,
+          "speed": 0
+        },
+        {
+          "code": "605188",
+          "market": "SH",
+          "name": "国光连锁",
+          "price": 11.07,
+          "change": 10.04,
+          "amount": 106970000,
+          "cap": 5631000000,
+          "speed": 0
+        },
+        {
+          "code": "600785",
+          "market": "SH",
+          "name": "新华百货",
+          "price": 12.06,
+          "change": 10.04,
+          "amount": 314240000,
+          "cap": 3810000000,
+          "speed": 0
+        },
+        {
+          "code": "000955",
+          "market": "SZ",
+          "name": "欣龙控股",
+          "price": 3.4,
+          "change": 10.03,
+          "amount": 135550000,
+          "cap": 1830999999.9999998,
+          "speed": 0
+        },
+        {
+          "code": "002642",
+          "market": "SZ",
+          "name": "荣联科技",
+          "price": 11.09,
+          "change": 10.02,
+          "amount": 2039980000,
+          "cap": 7337000000,
+          "speed": 0
+        },
+        {
+          "code": "000721",
+          "market": "SZ",
+          "name": "西安饮食",
+          "price": 10.43,
+          "change": 10.02,
+          "amount": 1491620000,
+          "cap": 5986000000,
+          "speed": 0
+        },
+        {
+          "code": "002660",
+          "market": "SZ",
+          "name": "茂硕电源",
+          "price": 8.02,
+          "change": 10.01,
+          "amount": 137860000,
+          "cap": 2860000000,
+          "speed": 0
+        },
+        {
+          "code": "002017",
+          "market": "SZ",
+          "name": "东信和平",
+          "price": 18.46,
+          "change": 10.01,
+          "amount": 1382380000,
+          "cap": 10715000000,
+          "speed": 0
+        },
+        {
+          "code": "001317",
+          "market": "SZ",
+          "name": "三羊马",
+          "price": 44.96,
+          "change": 10.01,
+          "amount": 491040000,
+          "cap": 3847000000,
+          "speed": 0
+        },
+        {
+          "code": "603109",
+          "market": "SH",
+          "name": "神驰机电",
+          "price": 17.92,
+          "change": 10.01,
+          "amount": 204390000,
+          "cap": 3743000000,
+          "speed": 0
+        },
+        {
+          "code": "603080",
+          "market": "SH",
+          "name": "新疆火炬",
+          "price": 32.42,
+          "change": 10.01,
+          "amount": 604990000,
+          "cap": 4587000000,
+          "speed": 0
+        },
+        {
+          "code": "000888",
+          "market": "SZ",
+          "name": "峨眉山Ａ",
+          "price": 14.96,
+          "change": 10,
+          "amount": 765820000,
+          "cap": 7883000000,
+          "speed": 0
+        },
+        {
+          "code": "603843",
+          "market": "SH",
+          "name": "*ST正平",
+          "price": 2.97,
+          "change": 10,
+          "amount": 56670000,
+          "cap": 2078000000,
+          "speed": 0
+        },
+        {
+          "code": "603307",
+          "market": "SH",
+          "name": "扬州金泉",
+          "price": 28.83,
+          "change": 10,
+          "amount": 85480000,
+          "cap": 2828000000,
+          "speed": 0
+        },
+        {
+          "code": "603163",
+          "market": "SH",
+          "name": "圣晖集成",
+          "price": 64.79,
+          "change": 10,
+          "amount": 160830000,
+          "cap": 6479000000.000001,
+          "speed": 0
+        },
+        {
+          "code": "603069",
+          "market": "SH",
+          "name": "海汽集团",
+          "price": 11.78,
+          "change": 9.99,
+          "amount": 43020000,
+          "cap": 3722000000,
+          "speed": 0
+        },
+        {
+          "code": "002696",
+          "market": "SZ",
+          "name": "百洋股份",
+          "price": 7.27,
+          "change": 9.98,
+          "amount": 335290000,
+          "cap": 2514000000,
+          "speed": 0
+        },
+        {
+          "code": "002583",
+          "market": "SZ",
+          "name": "海能达",
+          "price": 10.25,
+          "change": 9.98,
+          "amount": 192130000,
+          "cap": 18760000000,
+          "speed": 0
+        },
+        {
+          "code": "002368",
+          "market": "SZ",
+          "name": "太极股份",
+          "price": 14.32,
+          "change": 9.98,
+          "amount": 822410000,
+          "cap": 8925000000,
+          "speed": 0
+        },
+        {
+          "code": "002119",
+          "market": "SZ",
+          "name": "康强电子",
+          "price": 21.92,
+          "change": 9.98,
+          "amount": 1601590000,
+          "cap": 8226000000.000001,
+          "speed": 0
+        },
+        {
+          "code": "000573",
+          "market": "SZ",
+          "name": "粤宏远Ａ",
+          "price": 5.07,
+          "change": 9.98,
+          "amount": 395110000,
+          "cap": 3236000000,
+          "speed": 0
+        },
+        {
+          "code": "600396",
+          "market": "SH",
+          "name": "华电辽能",
+          "price": 9.81,
+          "change": 9.98,
+          "amount": 1804840000,
+          "cap": 14447000000,
+          "speed": 0
+        },
+        {
+          "code": "002248",
+          "market": "SZ",
+          "name": "华东数控",
+          "price": 10.37,
+          "change": 9.97,
+          "amount": 439320000,
+          "cap": 3189000000,
+          "speed": 0
+        },
+        {
+          "code": "002045",
+          "market": "SZ",
+          "name": "国光电器",
+          "price": 13.46,
+          "change": 9.97,
+          "amount": 475440000,
+          "cap": 7570999999.999999,
+          "speed": 0
+        },
+        {
+          "code": "002724",
+          "market": "SZ",
+          "name": "海洋王",
+          "price": 11.59,
+          "change": 9.96,
+          "amount": 657100000,
+          "cap": 8942000000,
+          "speed": 0
+        }
+      ],
+      "fetchedAt": "2026-12-18T04:32:21.100Z",
+      "updatedAt": null,
+      "source": "腾讯财经",
+      "sourceUrl": "https://stockapp.finance.qq.com/mstats/"
+    },
+    "change-asc": {
+      "rows": [
+        {
+          "code": "300427",
+          "market": "SZ",
+          "name": "红相股份",
+          "price": 4.18,
+          "change": -20.08,
+          "amount": 180790000,
+          "cap": 2126000000.0000002,
+          "speed": 0
+        },
+        {
+          "code": "688130",
+          "market": "SH",
+          "name": "*ST晶华",
+          "price": 5.85,
+          "change": -19.97,
+          "amount": 1320000,
+          "cap": 707000000,
+          "speed": 0
+        },
+        {
+          "code": "301287",
+          "market": "SZ",
+          "name": "康力源",
+          "price": 45.33,
+          "change": -17.43,
+          "amount": 391500000,
+          "cap": 3022000000,
+          "speed": -0.31
+        },
+        {
+          "code": "300044",
+          "market": "SZ",
+          "name": "*ST赛为",
+          "price": 0.83,
+          "change": -12.63,
+          "amount": 92290000,
+          "cap": 634000000,
+          "speed": -1.19
+        },
+        {
+          "code": "920876",
+          "market": "BJ",
+          "name": "慧为智能",
+          "price": 17.2,
+          "change": -10.6,
+          "amount": 131540000,
+          "cap": 1104000000,
+          "speed": -0.06
+        },
+        {
+          "code": "000656",
+          "market": "SZ",
+          "name": "金科股份",
+          "price": 0.51,
+          "change": -10.53,
+          "amount": 3690000,
+          "cap": 5400000000,
+          "speed": 0
+        },
+        {
+          "code": "000926",
+          "market": "SZ",
+          "name": "福星股份",
+          "price": 0.86,
+          "change": -10.42,
+          "amount": 37440000,
+          "cap": 1370000000,
+          "speed": 0
+        },
+        {
+          "code": "600537",
+          "market": "SH",
+          "name": "*ST亿晶",
+          "price": 0.53,
+          "change": -10.17,
+          "amount": 4390000,
+          "cap": 627000000,
+          "speed": 0
+        },
+        {
+          "code": "000838",
+          "market": "SZ",
+          "name": "*ST发展",
+          "price": 0.53,
+          "change": -10.17,
+          "amount": 1270000,
+          "cap": 583000000,
+          "speed": 0
+        },
+        {
+          "code": "600606",
+          "market": "SH",
+          "name": "绿地控股",
+          "price": 0.98,
+          "change": -10.09,
+          "amount": 285790000,
+          "cap": 13772999999.999998,
+          "speed": -1.01
+        },
+        {
+          "code": "002856",
+          "market": "SZ",
+          "name": "*ST美芝",
+          "price": 14,
+          "change": -10.03,
+          "amount": 41420000,
+          "cap": 1894000000.0000002,
+          "speed": 0
+        },
+        {
+          "code": "000811",
+          "market": "SZ",
+          "name": "冰轮环境",
+          "price": 21.91,
+          "change": -9.91,
+          "amount": 1684110000,
+          "cap": 21742000000,
+          "speed": -0.5
+        },
+        {
+          "code": "000048",
+          "market": "SZ",
+          "name": "京基智农",
+          "price": 10.93,
+          "change": -9.89,
+          "amount": 301390000,
+          "cap": 5795000000,
+          "speed": -0.36
+        },
+        {
+          "code": "002506",
+          "market": "SZ",
+          "name": "协鑫集成",
+          "price": 1.47,
+          "change": -9.82,
+          "amount": 56800000,
+          "cap": 8600000000,
+          "speed": 0
+        },
+        {
+          "code": "002269",
+          "market": "SZ",
+          "name": "美邦服饰",
+          "price": 0.93,
+          "change": -9.71,
+          "amount": 115810000,
+          "cap": 2337000000,
+          "speed": 0
+        },
+        {
+          "code": "000078",
+          "market": "SZ",
+          "name": "ST海王",
+          "price": 0.84,
+          "change": -9.68,
+          "amount": 19070000,
+          "cap": 2210000000,
+          "speed": 0
+        },
+        {
+          "code": "002306",
+          "market": "SZ",
+          "name": "ST云网",
+          "price": 1.03,
+          "change": -9.65,
+          "amount": 24060000,
+          "cap": 896000000.0000001,
+          "speed": 0
+        },
+        {
+          "code": "920023",
+          "market": "BJ",
+          "name": "*ST田野",
+          "price": 0.48,
+          "change": -9.43,
+          "amount": 7980000,
+          "cap": 157000000,
+          "speed": 4.35
+        },
+        {
+          "code": "600239",
+          "market": "SH",
+          "name": "ST云城",
+          "price": 0.97,
+          "change": -9.35,
+          "amount": 65700000,
+          "cap": 1558000000,
+          "speed": 0
+        },
+        {
+          "code": "002146",
+          "market": "SZ",
+          "name": "荣盛发展",
+          "price": 0.68,
+          "change": -9.33,
+          "amount": 263020000,
+          "cap": 2957000000,
+          "speed": 0
+        },
+        {
+          "code": "000826",
+          "market": "SZ",
+          "name": "*ST启环",
+          "price": 0.39,
+          "change": -9.3,
+          "amount": 720000,
+          "cap": 556000000,
+          "speed": 0
+        },
+        {
+          "code": "603009",
+          "market": "SH",
+          "name": "北特科技",
+          "price": 73.1,
+          "change": -8.46,
+          "amount": 1786370000,
+          "cap": 25321000000,
+          "speed": -0.34
+        },
+        {
+          "code": "300949",
+          "market": "SZ",
+          "name": "奥雅股份",
+          "price": 39.04,
+          "change": -8.46,
+          "amount": 286740000,
+          "cap": 3396000000,
+          "speed": 0.62
+        },
+        {
+          "code": "301171",
+          "market": "SZ",
+          "name": "易点天下",
+          "price": 26.85,
+          "change": -8.36,
+          "amount": 1743720000,
+          "cap": 16624000000,
+          "speed": -0.26
+        },
+        {
+          "code": "002099",
+          "market": "SZ",
+          "name": "海翔药业",
+          "price": 5.92,
+          "change": -7.93,
+          "amount": 157670000,
+          "cap": 9583000000,
+          "speed": -1.99
+        },
+        {
+          "code": "300602",
+          "market": "SZ",
+          "name": "飞荣达",
+          "price": 28.89,
+          "change": -7.58,
+          "amount": 954180000,
+          "cap": 16941999999.999998,
+          "speed": 0
+        },
+        {
+          "code": "301210",
+          "market": "SZ",
+          "name": "金杨精密",
+          "price": 32.16,
+          "change": -7.48,
+          "amount": 420000000,
+          "cap": 5183000000,
+          "speed": -0.16
+        },
+        {
+          "code": "603718",
+          "market": "SH",
+          "name": "*ST海利",
+          "price": 2.43,
+          "change": -6.9,
+          "amount": 54660000,
+          "cap": 1577000000,
+          "speed": -0.41
+        },
+        {
+          "code": "600622",
+          "market": "SH",
+          "name": "光大嘉宝",
+          "price": 1.79,
+          "change": -6.77,
+          "amount": 89800000,
+          "cap": 2684000000,
+          "speed": 0
+        },
+        {
+          "code": "603955",
+          "market": "SH",
+          "name": "灵动股份",
+          "price": 29.4,
+          "change": -6.52,
+          "amount": 234780000,
+          "cap": 4819000000,
+          "speed": -0.54
+        },
+        {
+          "code": "301391",
+          "market": "SZ",
+          "name": "卡莱特",
+          "price": 69.3,
+          "change": -6.29,
+          "amount": 752200000,
+          "cap": 6584999999.999999,
+          "speed": -1.42
+        },
+        {
+          "code": "920220",
+          "market": "BJ",
+          "name": "朗信电气",
+          "price": 52.21,
+          "change": -6.23,
+          "amount": 94530000,
+          "cap": 3457000000,
+          "speed": 0.25
+        },
+        {
+          "code": "603778",
+          "market": "SH",
+          "name": "ST国晟",
+          "price": 2.41,
+          "change": -6.23,
+          "amount": 183570000,
+          "cap": 1591000000,
+          "speed": 0.42
+        },
+        {
+          "code": "688827",
+          "market": "SH",
+          "name": "钶锐锶",
+          "price": 100.51,
+          "change": -6.15,
+          "amount": 252820000,
+          "cap": 6886000000,
+          "speed": -0.22
+        },
+        {
+          "code": "000810",
+          "market": "SZ",
+          "name": "创维数字",
+          "price": 9.92,
+          "change": -6.15,
+          "amount": 430190000,
+          "cap": 11409000000,
+          "speed": -0.3
+        },
+        {
+          "code": "002323",
+          "market": "SZ",
+          "name": "*ST雅博",
+          "price": 1.09,
+          "change": -6.03,
+          "amount": 47940000,
+          "cap": 2312000000,
+          "speed": 0
+        },
+        {
+          "code": "001259",
+          "market": "SZ",
+          "name": "利仁科技",
+          "price": 36.99,
+          "change": -5.9,
+          "amount": 110060000,
+          "cap": 2722000000,
+          "speed": 0.35
+        },
+        {
+          "code": "600165",
+          "market": "SH",
+          "name": "宁科生物",
+          "price": 2.41,
+          "change": -5.86,
+          "amount": 62540000,
+          "cap": 3894000000,
+          "speed": 0
+        },
+        {
+          "code": "688781",
+          "market": "SH",
+          "name": "视涯科技-UW",
+          "price": 45.17,
+          "change": -5.78,
+          "amount": 137430000,
+          "cap": 45170000000,
+          "speed": 0.04
+        },
+        {
+          "code": "600745",
+          "market": "SH",
+          "name": "*ST闻泰",
+          "price": 9.31,
+          "change": -5.77,
+          "amount": 210350000,
+          "cap": 12295000000,
+          "speed": 1.09
+        },
+        {
+          "code": "300767",
+          "market": "SZ",
+          "name": "震安科技",
+          "price": 15.16,
+          "change": -5.66,
+          "amount": 160100000,
+          "cap": 4189000000,
+          "speed": -0.2
+        },
+        {
+          "code": "301488",
+          "market": "SZ",
+          "name": "豪恩汽电",
+          "price": 82.53,
+          "change": -5.62,
+          "amount": 285330000,
+          "cap": 8398000000,
+          "speed": -0.11
+        },
+        {
+          "code": "300638",
+          "market": "SZ",
+          "name": "广和通",
+          "price": 20.06,
+          "change": -5.6,
+          "amount": 1691100000,
+          "cap": 18023000000,
+          "speed": 0.15
+        },
+        {
+          "code": "603183",
+          "market": "SH",
+          "name": "建研院",
+          "price": 3.9,
+          "change": -5.57,
+          "amount": 145210000,
+          "cap": 1939000000,
+          "speed": 0.26
+        },
+        {
+          "code": "301459",
+          "market": "SZ",
+          "name": "丰茂股份",
+          "price": 32.63,
+          "change": -5.5,
+          "amount": 86880000,
+          "cap": 3397000000,
+          "speed": -0.37
+        },
+        {
+          "code": "002164",
+          "market": "SZ",
+          "name": "宁波东力",
+          "price": 24.91,
+          "change": -5.43,
+          "amount": 1220660000,
+          "cap": 13256000000,
+          "speed": 0
+        },
+        {
+          "code": "300338",
+          "market": "SZ",
+          "name": "*ST开元",
+          "price": 1.24,
+          "change": -5.34,
+          "amount": 15590000,
+          "cap": 499000000,
+          "speed": -1.59
+        },
+        {
+          "code": "300382",
+          "market": "SZ",
+          "name": "斯莱克",
+          "price": 10.91,
+          "change": -5.3,
+          "amount": 331850000,
+          "cap": 7073999999.999999,
+          "speed": -0.18
+        },
+        {
+          "code": "300969",
+          "market": "SZ",
+          "name": "恒帅股份",
+          "price": 96.48,
+          "change": -5.3,
+          "amount": 246640000,
+          "cap": 15834000000,
+          "speed": -0.58
+        },
+        {
+          "code": "605488",
+          "market": "SH",
+          "name": "福莱新材",
+          "price": 52.4,
+          "change": -5.28,
+          "amount": 1232210000,
+          "cap": 15719999999.999998,
+          "speed": -0.85
+        }
+      ],
+      "fetchedAt": "2026-12-18T04:32:21.135Z",
+      "updatedAt": null,
+      "source": "腾讯财经",
+      "sourceUrl": "https://stockapp.finance.qq.com/mstats/"
+    },
+    "speed-desc": {
+      "rows": [
+        {
+          "code": "920023",
+          "market": "BJ",
+          "name": "*ST田野",
+          "price": 0.48,
+          "change": -9.43,
+          "amount": 7980000,
+          "cap": 157000000,
+          "speed": 4.35
+        },
+        {
+          "code": "603357",
+          "market": "SH",
+          "name": "设计总院",
+          "price": 6.52,
+          "change": 7.41,
+          "amount": 204390000,
+          "cap": 3654999999.9999995,
+          "speed": 4.32
+        },
+        {
+          "code": "000555",
+          "market": "SZ",
+          "name": "神州信息",
+          "price": 13.57,
+          "change": 3.67,
+          "amount": 2138900000,
+          "cap": 13241000000,
+          "speed": 1.95
+        },
+        {
+          "code": "300444",
+          "market": "SZ",
+          "name": "双杰电气",
+          "price": 7.93,
+          "change": 5.87,
+          "amount": 324330000,
+          "cap": 6381000000,
+          "speed": 1.93
+        },
+        {
+          "code": "601010",
+          "market": "SH",
+          "name": "ST文峰",
+          "price": 1.17,
+          "change": 1.74,
+          "amount": 11110000,
+          "cap": 2116000000,
+          "speed": 1.74
+        },
+        {
+          "code": "603585",
+          "market": "SH",
+          "name": "苏利股份",
+          "price": 8.62,
+          "change": 2.38,
+          "amount": 12580000,
+          "cap": 2374000000,
+          "speed": 1.65
+        },
+        {
+          "code": "002501",
+          "market": "SZ",
+          "name": "*ST利源",
+          "price": 0.69,
+          "change": -4.17,
+          "amount": 103290000,
+          "cap": 2449000000,
+          "speed": 1.47
+        },
+        {
+          "code": "603169",
+          "market": "SH",
+          "name": "兰石重装",
+          "price": 6.62,
+          "change": 7.82,
+          "amount": 871870000,
+          "cap": 8648000000,
+          "speed": 1.38
+        },
+        {
+          "code": "603030",
+          "market": "SH",
+          "name": "全筑股份",
+          "price": 2.24,
+          "change": 4.67,
+          "amount": 412900000,
+          "cap": 2950000000,
+          "speed": 1.36
+        },
+        {
+          "code": "301307",
+          "market": "SZ",
+          "name": "美利信",
+          "price": 50.75,
+          "change": 6.08,
+          "amount": 317550000,
+          "cap": 10688000000,
+          "speed": 1.3
+        },
+        {
+          "code": "001231",
+          "market": "SZ",
+          "name": "农心科技",
+          "price": 16.75,
+          "change": 2.26,
+          "amount": 20970000,
+          "cap": 1670000000,
+          "speed": 1.27
+        },
+        {
+          "code": "300716",
+          "market": "SZ",
+          "name": "*ST泉为",
+          "price": 13.66,
+          "change": 1.94,
+          "amount": 14310000,
+          "cap": 2186000000,
+          "speed": 1.26
+        },
+        {
+          "code": "688330",
+          "market": "SH",
+          "name": "宏力达",
+          "price": 29.38,
+          "change": 1.42,
+          "amount": 26760000,
+          "cap": 4113000000.0000005,
+          "speed": 1.14
+        },
+        {
+          "code": "600491",
+          "market": "SH",
+          "name": "ST龙元",
+          "price": 0.91,
+          "change": -5.21,
+          "amount": 77810000,
+          "cap": 1392000000,
+          "speed": 1.11
+        },
+        {
+          "code": "600567",
+          "market": "SH",
+          "name": "山鹰国际",
+          "price": 0.92,
+          "change": -3.16,
+          "amount": 181730000,
+          "cap": 5709000000,
+          "speed": 1.1
+        },
+        {
+          "code": "002198",
+          "market": "SZ",
+          "name": "ST嘉应",
+          "price": 2.78,
+          "change": 1.83,
+          "amount": 5610000,
+          "cap": 1411000000,
+          "speed": 1.09
+        },
+        {
+          "code": "600745",
+          "market": "SH",
+          "name": "*ST闻泰",
+          "price": 9.31,
+          "change": -5.77,
+          "amount": 210350000,
+          "cap": 12295000000,
+          "speed": 1.09
+        },
+        {
+          "code": "002431",
+          "market": "SZ",
+          "name": "ST棕榈",
+          "price": 0.94,
+          "change": -3.09,
+          "amount": 47110000,
+          "cap": 1694000000.0000002,
+          "speed": 1.08
+        },
+        {
+          "code": "688253",
+          "market": "SH",
+          "name": "英诺特",
+          "price": 58.59,
+          "change": 4.48,
+          "amount": 42860000,
+          "cap": 8084000000,
+          "speed": 1.05
+        },
+        {
+          "code": "920469",
+          "market": "BJ",
+          "name": "富恒新材",
+          "price": 3.9,
+          "change": -3.7,
+          "amount": 13080000,
+          "cap": 550000000,
+          "speed": 1.04
+        },
+        {
+          "code": "300215",
+          "market": "SZ",
+          "name": "电科院",
+          "price": 6.36,
+          "change": 8.35,
+          "amount": 252500000,
+          "cap": 4764000000,
+          "speed": 0.95
+        },
+        {
+          "code": "002217",
+          "market": "SZ",
+          "name": "ST合力泰",
+          "price": 1.07,
+          "change": -3.6,
+          "amount": 91010000,
+          "cap": 8003000000,
+          "speed": 0.94
+        },
+        {
+          "code": "600620",
+          "market": "SH",
+          "name": "天宸股份",
+          "price": 3.26,
+          "change": 4.49,
+          "amount": 34450000,
+          "cap": 2239000000,
+          "speed": 0.93
+        },
+        {
+          "code": "300730",
+          "market": "SZ",
+          "name": "科创信息",
+          "price": 10.93,
+          "change": 17.4,
+          "amount": 246780000,
+          "cap": 2636000000,
+          "speed": 0.92
+        },
+        {
+          "code": "300056",
+          "market": "SZ",
+          "name": "中创环保",
+          "price": 8.77,
+          "change": 13.31,
+          "amount": 299420000,
+          "cap": 3381000000,
+          "speed": 0.92
+        },
+        {
+          "code": "600340",
+          "market": "SH",
+          "name": "*ST华幸",
+          "price": 1.16,
+          "change": -4.13,
+          "amount": 62220000,
+          "cap": 4516000000,
+          "speed": 0.87
+        },
+        {
+          "code": "688667",
+          "market": "SH",
+          "name": "菱电电控",
+          "price": 130.49,
+          "change": 4.9,
+          "amount": 73160000,
+          "cap": 6952000000,
+          "speed": 0.85
+        },
+        {
+          "code": "688066",
+          "market": "SH",
+          "name": "*ST航图",
+          "price": 1.2,
+          "change": -0.83,
+          "amount": 12920000,
+          "cap": 368000000,
+          "speed": 0.84
+        },
+        {
+          "code": "600103",
+          "market": "SH",
+          "name": "青山纸业",
+          "price": 3.61,
+          "change": -0.55,
+          "amount": 935920000,
+          "cap": 7987000000,
+          "speed": 0.84
+        },
+        {
+          "code": "300963",
+          "market": "SZ",
+          "name": "中洲特材",
+          "price": 11.27,
+          "change": 6.52,
+          "amount": 354770000,
+          "cap": 5169000000,
+          "speed": 0.81
+        },
+        {
+          "code": "301667",
+          "market": "SZ",
+          "name": "纳百川",
+          "price": 41.35,
+          "change": -2.38,
+          "amount": 102150000,
+          "cap": 4618000000,
+          "speed": 0.8
+        },
+        {
+          "code": "920950",
+          "market": "BJ",
+          "name": "迅安科技",
+          "price": 11.34,
+          "change": -0.44,
+          "amount": 510000,
+          "cap": 839000000,
+          "speed": 0.8
+        },
+        {
+          "code": "002467",
+          "market": "SZ",
+          "name": "二六三",
+          "price": 7.67,
+          "change": 2.95,
+          "amount": 3306090000,
+          "cap": 10626000000,
+          "speed": 0.79
+        },
+        {
+          "code": "000890",
+          "market": "SZ",
+          "name": "法尔胜",
+          "price": 5.09,
+          "change": -2.86,
+          "amount": 191420000,
+          "cap": 2135000000.0000002,
+          "speed": 0.79
+        },
+        {
+          "code": "000564",
+          "market": "SZ",
+          "name": "供销大集",
+          "price": 1.28,
+          "change": 1.59,
+          "amount": 121230000,
+          "cap": 23114000000,
+          "speed": 0.79
+        },
+        {
+          "code": "600939",
+          "market": "SH",
+          "name": "重庆建工",
+          "price": 2.55,
+          "change": -1.54,
+          "amount": 17050000,
+          "cap": 4851000000,
+          "speed": 0.79
+        },
+        {
+          "code": "688184",
+          "market": "SH",
+          "name": "ST帕瓦",
+          "price": 9.13,
+          "change": 0.11,
+          "amount": 2340000,
+          "cap": 1431000000,
+          "speed": 0.77
+        },
+        {
+          "code": "000639",
+          "market": "SZ",
+          "name": "ST西王",
+          "price": 1.33,
+          "change": 0,
+          "amount": 12180000,
+          "cap": 1436000000,
+          "speed": 0.76
+        },
+        {
+          "code": "920260",
+          "market": "BJ",
+          "name": "中寰股份",
+          "price": 6.67,
+          "change": 0.76,
+          "amount": 290000,
+          "cap": 691000000,
+          "speed": 0.76
+        },
+        {
+          "code": "603316",
+          "market": "SH",
+          "name": "诚邦股份",
+          "price": 13.68,
+          "change": 4.43,
+          "amount": 591040000,
+          "cap": 3804000000,
+          "speed": 0.74
+        },
+        {
+          "code": "002542",
+          "market": "SZ",
+          "name": "*ST中岩",
+          "price": 1.39,
+          "change": -0.71,
+          "amount": 37140000,
+          "cap": 2511000000,
+          "speed": 0.72
+        },
+        {
+          "code": "920407",
+          "market": "BJ",
+          "name": "驰诚股份",
+          "price": 8.57,
+          "change": 1.06,
+          "amount": 1930000,
+          "cap": 951000000,
+          "speed": 0.71
+        },
+        {
+          "code": "920035",
+          "market": "BJ",
+          "name": "精创电气",
+          "price": 18.74,
+          "change": 0.16,
+          "amount": 2310000,
+          "cap": 1301000000,
+          "speed": 0.7
+        },
+        {
+          "code": "688026",
+          "market": "SH",
+          "name": "洁特生物",
+          "price": 20.3,
+          "change": 0.4,
+          "amount": 47870000,
+          "cap": 2849000000,
+          "speed": 0.69
+        },
+        {
+          "code": "605577",
+          "market": "SH",
+          "name": "龙版传媒",
+          "price": 16.22,
+          "change": 0,
+          "amount": 283740000,
+          "cap": 7209000000,
+          "speed": 0.68
+        },
+        {
+          "code": "300310",
+          "market": "SZ",
+          "name": "宜通世纪",
+          "price": 4.53,
+          "change": 2.49,
+          "amount": 117320000,
+          "cap": 3979999999.9999995,
+          "speed": 0.67
+        },
+        {
+          "code": "601718",
+          "market": "SH",
+          "name": "ST际华",
+          "price": 1.56,
+          "change": 1.3,
+          "amount": 10240000,
+          "cap": 6803000000,
+          "speed": 0.65
+        },
+        {
+          "code": "920689",
+          "market": "BJ",
+          "name": "克莱特",
+          "price": 15.76,
+          "change": 1.81,
+          "amount": 13210000,
+          "cap": 1157000000,
+          "speed": 0.64
+        },
+        {
+          "code": "920275",
+          "market": "BJ",
+          "name": "驱动力",
+          "price": 4.71,
+          "change": 0.43,
+          "amount": 1320000,
+          "cap": 751000000,
+          "speed": 0.64
+        },
+        {
+          "code": "002172",
+          "market": "SZ",
+          "name": "澳洋健康",
+          "price": 4.81,
+          "change": 6.42,
+          "amount": 611210000,
+          "cap": 3683000000,
+          "speed": 0.63
+        }
+      ],
+      "fetchedAt": "2026-12-18T04:32:21.174Z",
+      "updatedAt": null,
+      "source": "腾讯财经",
+      "sourceUrl": "https://stockapp.finance.qq.com/mstats/"
+    }
+  }
+}
